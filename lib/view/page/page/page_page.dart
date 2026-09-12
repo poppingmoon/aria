@@ -208,6 +208,14 @@ class const PagePage({
         actions: [
           PopupMenuButton<void>(
             itemBuilder: (context) => [
+              if (page.value?.user case final user?
+                  when !account.isGuest && i?.id == user.id)
+                PopupMenuItem(
+                  onTap: () => context.push(
+                    '/$account/pages/${page.value?.id ?? pageId}/edit',
+                  ),
+                  child: Text(t.misskey.edit),
+                ),
               if (!account.isGuest)
                 PopupMenuItem(
                   onTap: () {
