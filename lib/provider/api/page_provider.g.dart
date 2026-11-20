@@ -51,7 +51,7 @@ final class PageNotifierProvider
   }
 }
 
-String _$pageNotifierHash() => r'a6e65ee4f1fb70934c7735027ab89b7939ed2e47';
+String _$pageNotifierHash() => r'b1cfa4c72f6b93d66fc1543e6df4e66321029d15';
 
 final class PageNotifierFamily extends $Family
     with

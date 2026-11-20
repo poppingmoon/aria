@@ -54,7 +54,7 @@ class const PagePage({
   Widget _buildBlock(
     BuildContext context,
     Page page,
-    AbstractPageContent block, {
+    PageContent block, {
     String? serifFontFamily,
     bool topLevel = true,
   }) {
@@ -138,18 +138,17 @@ class const PagePage({
         } else {
           return NoteWidget(account: account, noteId: noteId);
         }
-      case AbstractPageContent(
-        type: PageContentType.button ||
-            PageContentType.condition ||
-            PageContentType.textarea ||
-            PageContentType.post ||
-            PageContentType.canvas ||
-            PageContentType.numberInput ||
-            PageContentType.textInput ||
-            PageContentType.switcher ||
-            PageContentType.radioButton ||
-            PageContentType.counter ||
-            PageContentType.textareaInput,
+      case PageUnknown(
+        type: 'button' ||
+            'if' ||
+            'textarea' ||
+            'post' ||
+            'canvas' ||
+            'numberInput' ||
+            'textInput' ||
+            'switch' ||
+            'radioButton' ||
+            'counter',
       ):
         return DecoratedBox(
           decoration: BoxDecoration(

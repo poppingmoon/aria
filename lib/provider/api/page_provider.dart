@@ -44,7 +44,7 @@ class PageNotifier extends _$PageNotifier {
 
   String get _pageId => pageId ?? state.value!.id;
 
-  Iterable<String> _getNoteIds(AbstractPageContent block) {
+  Iterable<String> _getNoteIds(PageContent block) {
     return switch (block) {
       PageSection(:final children?) =>
         children.map(_getNoteIds).flattenedToList,
