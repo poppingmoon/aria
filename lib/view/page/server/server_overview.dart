@@ -303,13 +303,13 @@ class const ServerOverview({
               ),
               child: Text(t.misskey.statistics),
             ),
-            Padding(
-              padding: const EdgeInsets.symmetric(
-                vertical: 8.0,
-                horizontal: 16.0,
-              ),
-              child: switch (stats) {
-                AsyncValue(value: final stats?) => Row(
+            switch (stats) {
+              AsyncValue(value: final stats?) => Padding(
+                padding: const EdgeInsets.symmetric(
+                  vertical: 8.0,
+                  horizontal: 16.0,
+                ),
+                child: Row(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   spacing: 8.0,
                   children: [
@@ -327,13 +327,13 @@ class const ServerOverview({
                     ),
                   ],
                 ),
-                AsyncValue(:final error?, :final stackTrace) => ErrorMessage(
-                  error: error,
-                  stackTrace: stackTrace,
-                ),
-                _ => const Center(child: CircularProgressIndicator()),
-              },
-            ),
+              ),
+              AsyncValue(:final error?, :final stackTrace) => ErrorMessage(
+                error: error,
+                stackTrace: stackTrace,
+              ),
+              _ => const Center(child: CircularProgressIndicator()),
+            },
           ],
         ],
       ),

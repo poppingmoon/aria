@@ -237,9 +237,14 @@ class const PlayPage({
             ),
           ),
         ),
-        AsyncValue(:final error?, :final stackTrace) => ErrorMessage(
-          error: error,
-          stackTrace: stackTrace,
+        AsyncValue(:final error?, :final stackTrace) => SingleChildScrollView(
+          child: Center(
+            child: Container(
+              margin: const EdgeInsets.symmetric(horizontal: 8.0),
+              width: 700.0,
+              child: ErrorMessage(error: error, stackTrace: stackTrace),
+            ),
+          ),
         ),
         _ => const Center(child: CircularProgressIndicator()),
       },

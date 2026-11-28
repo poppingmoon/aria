@@ -3,6 +3,7 @@ import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:misskey_dart/misskey_dart.dart' hide Clip;
 
+import '../../constant/max_content_width.dart';
 import '../../i18n/strings.g.dart';
 import '../../model/account.dart';
 import '../../provider/api/avatar_decorations_provider.dart';
@@ -221,9 +222,14 @@ class const AvatarDecorationsPage({super.key, required final Account account})
               SliverToBoxAdapter(child: Center(child: Text(t.misskey.nothing))),
           ],
         ),
-        AsyncValue(:final error?, :final stackTrace) => ErrorMessage(
-          error: error,
-          stackTrace: stackTrace,
+        AsyncValue(:final error?, :final stackTrace) => SingleChildScrollView(
+          child: Center(
+            child: Container(
+              margin: const EdgeInsets.symmetric(horizontal: 8.0),
+              width: maxContentWidth,
+              child: ErrorMessage(error: error, stackTrace: stackTrace),
+            ),
+          ),
         ),
         _ => const Center(child: CircularProgressIndicator()),
       },

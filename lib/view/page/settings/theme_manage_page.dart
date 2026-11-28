@@ -62,6 +62,7 @@ class const ThemeManagePage({super.key}) extends ConsumerWidget {
         builder: (context) => AlertDialog(
           title: Text(t.misskey.theme_.invalid),
           content: ErrorMessage(error: e, stackTrace: st),
+          scrollable: true,
         ),
       );
     }

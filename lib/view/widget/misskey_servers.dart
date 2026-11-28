@@ -50,10 +50,11 @@ class const MisskeyServers({
                 ),
                 itemCount: servers.length,
               ),
-              AsyncValue(:final error?, :final stackTrace) => ErrorMessage(
-                error: error,
-                stackTrace: stackTrace,
-              ),
+              AsyncValue(:final error?, :final stackTrace) =>
+                SingleChildScrollView(
+                  physics: const AlwaysScrollableScrollPhysics(),
+                  child: ErrorMessage(error: error, stackTrace: stackTrace),
+                ),
               _ => const Center(child: CircularProgressIndicator()),
             },
           ),
@@ -90,7 +91,8 @@ class const _ServerPreview({
                     if (server.banner)
                       ImageWidget(
                         url:
-                            'https://instanceapp.misskey.page/instance-banners/${server.url}.webp',
+                            'https://instanceapp.misskey.page/'
+                            'instance-banners/${server.url}.webp',
                         height: 200,
                         width: double.infinity,
                         fit: BoxFit.cover,
@@ -117,7 +119,8 @@ class const _ServerPreview({
                               ),
                               child: ImageWidget(
                                 url:
-                                    'https://instanceapp.misskey.page/instance-icons/${server.url}.webp',
+                                    'https://instanceapp.misskey.page/'
+                                    'instance-icons/${server.url}.webp',
                                 width: 40.0,
                                 height: 40.0,
                               ),
@@ -143,14 +146,13 @@ class const _ServerPreview({
                                     server.url,
                                     if (server.langs.isNotEmpty)
                                       if (server.langs.length > 4)
-                                        '${server.langs.sublist(0, 3).join(', ')}, ...'
+                                        [
+                                          ...server.langs.take(3),
+                                          '...',
+                                        ].join(', ')
                                       else
                                         server.langs.join(', '),
-                                    if (server.nodeInfo?.software
-                                        case JoinMisskeyNodeInfoSoftware(
-                                          :final version?,
-                                        ))
-                                      version,
+                                    ?server.nodeInfo?.software?.version,
                                   ].join(' / '),
                                   style: const TextStyle(
                                     color: Colors.white,
@@ -166,7 +168,7 @@ class const _ServerPreview({
                     ),
                   ],
                 ),
-                if (server case JoinMisskeyInstanceInfo(:final description?))
+                if (server.description case final description?)
                   Html(
                     data: description,
                     onLinkTap: (url, _, _) =>
@@ -182,9 +184,8 @@ class const _ServerPreview({
                   padding: const EdgeInsets.all(8.0),
                   child: Row(
                     children: [
-                      if (server.nodeInfo?.usage case JoinMisskeyNodeInfoUsage(
-                        :final localPosts?,
-                      ))
+                      if (server.nodeInfo?.usage?.localPosts
+                          case final localPosts?)
                         Expanded(
                           child: Column(
                             children: [
@@ -199,8 +200,8 @@ class const _ServerPreview({
                             ],
                           ),
                         ),
-                      if (server.nodeInfo?.usage?.users
-                          case JoinMisskeyNodeInfoUsageUsers(:final total?))
+                      if (server.nodeInfo?.usage?.users?.total
+                          case final total?)
                         Expanded(
                           child: Column(
                             children: [
