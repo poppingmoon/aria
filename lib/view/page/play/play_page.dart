@@ -191,7 +191,8 @@ class const PlayPage({
                           onTap: () => context.push(
                             this.account == account.value
                                 ? '/${this.account}/users/${play.userId}'
-                                : '/${account.value}/@${play.user.username}@${this.account.host}',
+                                : '/${account.value}/@${play.user.username}'
+                                      '@${this.account.host}',
                           ),
                           onLongPress: this.account == account.value
                               ? () => showUserSheet(
@@ -237,9 +238,17 @@ class const PlayPage({
             ),
           ),
         ),
-        AsyncValue(:final error?, :final stackTrace) => ErrorMessage(
-          error: error,
-          stackTrace: stackTrace,
+        AsyncValue(:final error?, :final stackTrace) => SingleChildScrollView(
+          child: SafeArea(
+            minimum: const EdgeInsets.only(bottom: 16.0),
+            child: Center(
+              child: Container(
+                margin: const EdgeInsets.symmetric(horizontal: 8.0),
+                width: 700.0,
+                child: ErrorMessage(error: error, stackTrace: stackTrace),
+              ),
+            ),
+          ),
         ),
         _ => const Center(child: CircularProgressIndicator()),
       },

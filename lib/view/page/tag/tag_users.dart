@@ -33,22 +33,28 @@ class const TagUsers({
     final theme = Theme.of(context);
 
     return NestedScrollView(
-      headerSliverBuilder: (context, _) => [
+      headerSliverBuilder: (context, innerBoxIsScrolled) => [
+        const SliverToBoxAdapter(child: SizedBox(height: 8.0)),
         SliverToBoxAdapter(
           child: Center(
             child: Container(
               margin: const EdgeInsets.symmetric(horizontal: 8.0),
               width: maxContentWidth,
-              padding: const EdgeInsets.symmetric(vertical: 8.0),
               child: ExpansionTile(
                 leading: const Icon(Icons.tune),
                 title: Text(t.misskey.options),
                 backgroundColor: theme.colorScheme.surface,
                 collapsedBackgroundColor: theme.colorScheme.surface,
                 shape: RoundedRectangleBorder(
+                  side: innerBoxIsScrolled
+                      ? BorderSide(color: theme.colorScheme.outlineVariant)
+                      : BorderSide.none,
                   borderRadius: BorderRadius.circular(8.0),
                 ),
                 collapsedShape: RoundedRectangleBorder(
+                  side: innerBoxIsScrolled
+                      ? BorderSide(color: theme.colorScheme.outlineVariant)
+                      : BorderSide.none,
                   borderRadius: BorderRadius.circular(8.0),
                 ),
                 children: [
@@ -93,9 +99,10 @@ class const TagUsers({
                       child: Container(
                         margin: const EdgeInsets.symmetric(horizontal: 8.0),
                         width: maxContentWidth,
-                        padding: index == users.length - 1
-                            ? const EdgeInsets.only(bottom: 120.0)
-                            : null,
+                        padding: EdgeInsets.only(
+                          top: index == 0 ? 8.0 : 0.0,
+                          bottom: index == users.length - 1 ? 120.0 : 0.0,
+                        ),
                         child: UserInfo(account: account, user: users[index]),
                       ),
                     ),
@@ -104,14 +111,22 @@ class const TagUsers({
                     itemCount: users.length,
                   ),
           AsyncValue(:final error?, :final stackTrace) => SingleChildScrollView(
-            child: ErrorMessage(error: error, stackTrace: stackTrace),
+            physics: const AlwaysScrollableScrollPhysics(),
+            child: SafeArea(
+              minimum: const EdgeInsets.only(bottom: 120.0),
+              child: Center(
+                child: Container(
+                  margin: const EdgeInsets.all(8.0),
+                  width: maxContentWidth,
+                  child: ErrorMessage(error: error, stackTrace: stackTrace),
+                ),
+              ),
+            ),
           ),
           _ => const Center(child: CircularProgressIndicator()),
         },
       ),
-      physics: users.value?.isEmpty ?? true
-          ? const NeverScrollableScrollPhysics()
-          : null,
+      floatHeaderSlivers: true,
     );
   }
 }

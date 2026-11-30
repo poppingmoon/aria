@@ -104,11 +104,14 @@ class const ExploreUsers({
                         ),
                       ],
               AsyncValue(:final error?, :final stackTrace) => [
-                Center(
-                  child: Container(
-                    margin: const EdgeInsets.symmetric(horizontal: 8.0),
-                    width: maxContentWidth,
-                    child: ErrorMessage(error: error, stackTrace: stackTrace),
+                SafeArea(
+                  minimum: const EdgeInsets.only(bottom: 16.0),
+                  child: Center(
+                    child: Container(
+                      margin: const EdgeInsets.symmetric(horizontal: 8.0),
+                      width: maxContentWidth,
+                      child: ErrorMessage(error: error, stackTrace: stackTrace),
+                    ),
                   ),
                 ),
               ],

@@ -2,6 +2,7 @@ import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:misskey_dart/misskey_dart.dart';
 
+import '../../../constant/max_content_width.dart';
 import '../../../i18n/strings.g.dart';
 import '../../../model/account.dart';
 import '../../../provider/api/meta_notifier_provider.dart';
@@ -23,7 +24,7 @@ class const ServerAds({super.key, required final String host})
               ? ListView.builder(
                   itemBuilder: (context, index) => Center(
                     child: SizedBox(
-                      width: 800.0,
+                      width: maxContentWidth,
                       child: AdWidget(
                         account: Account(host: host),
                         specify: ads[index],
@@ -41,9 +42,18 @@ class const ServerAds({super.key, required final String host})
                     ),
                   ),
                 ),
-        AsyncValue(:final error?, :final stackTrace) => ErrorMessage(
-          error: error,
-          stackTrace: stackTrace,
+        AsyncValue(:final error?, :final stackTrace) => SingleChildScrollView(
+          physics: const AlwaysScrollableScrollPhysics(),
+          child: SafeArea(
+            minimum: const EdgeInsets.only(bottom: 16.0),
+            child: Center(
+              child: Container(
+                margin: const EdgeInsets.symmetric(horizontal: 8.0),
+                width: maxContentWidth,
+                child: ErrorMessage(error: error, stackTrace: stackTrace),
+              ),
+            ),
+          ),
         ),
         _ => const Center(child: CircularProgressIndicator()),
       },

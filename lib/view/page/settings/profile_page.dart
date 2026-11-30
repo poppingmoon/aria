@@ -657,16 +657,13 @@ class const ProfilePage({super.key, required final Account account})
                                                   child: Tooltip(
                                                     message:
                                                         t.misskey.verifiedLink,
-                                                    child: Builder(
-                                                      builder: (context) => Icon(
-                                                        Icons
-                                                            .check_circle_outline,
-                                                        color: colors.success,
-                                                        size:
-                                                            DefaultTextStyle.of(
-                                                              context,
-                                                            ).style.fontSize,
-                                                      ),
+                                                    child: Icon(
+                                                      Icons
+                                                          .check_circle_outline,
+                                                      color: colors.success,
+                                                      size: DefaultTextStyle.of(
+                                                        context,
+                                                      ).style.fontSize,
                                                     ),
                                                   ),
                                                 ),
@@ -840,11 +837,14 @@ class const ProfilePage({super.key, required final Account account})
           ),
           AsyncValue(:final error?, :final stackTrace) => SingleChildScrollView(
             physics: const AlwaysScrollableScrollPhysics(),
-            child: Center(
-              child: Container(
-                width: maxContentWidth,
-                margin: const EdgeInsets.symmetric(horizontal: 8.0),
-                child: ErrorMessage(error: error, stackTrace: stackTrace),
+            child: SafeArea(
+              minimum: const EdgeInsets.only(bottom: 120.0),
+              child: Center(
+                child: Container(
+                  width: maxContentWidth,
+                  margin: const EdgeInsets.symmetric(horizontal: 8.0),
+                  child: ErrorMessage(error: error, stackTrace: stackTrace),
+                ),
               ),
             ),
           ),

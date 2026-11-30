@@ -21,7 +21,7 @@ class const PaginationBottomWidget<T>({
       child: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
-          if (paginationState.error != null)
+          if (paginationState.hasError)
             ErrorMessage(
               error: paginationState.error,
               stackTrace: paginationState.stackTrace,
@@ -40,11 +40,14 @@ class const PaginationBottomWidget<T>({
                 reversed ? Icons.keyboard_arrow_up : Icons.keyboard_arrow_down,
               ),
             )
-          else if (value.items.isEmpty && noItemsLabel != null)
-            Padding(
-              padding: const EdgeInsets.all(24.0),
-              child: Text(noItemsLabel!),
-            ),
+          else if (value.items.isEmpty)
+            if (noItemsLabel case final noItemsLabel?)
+              Padding(
+                padding: const EdgeInsets.all(24.0),
+                child: Text(noItemsLabel),
+              ),
+          if (paginationState.hasError && height != null)
+            SizedBox(height: height),
         ],
       ),
     );

@@ -52,11 +52,14 @@ class const PagesFeatured({super.key, required final Account account})
                 ),
         AsyncValue(:final error?, :final stackTrace) => SingleChildScrollView(
           physics: const AlwaysScrollableScrollPhysics(),
-          child: Center(
-            child: Container(
-              width: maxContentWidth,
-              margin: const EdgeInsets.symmetric(horizontal: 8.0),
-              child: ErrorMessage(error: error, stackTrace: stackTrace),
+          child: SafeArea(
+            minimum: const EdgeInsets.only(bottom: 120.0),
+            child: Center(
+              child: Container(
+                width: maxContentWidth,
+                margin: const EdgeInsets.symmetric(horizontal: 8.0),
+                child: ErrorMessage(error: error, stackTrace: stackTrace),
+              ),
             ),
           ),
         ),

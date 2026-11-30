@@ -48,7 +48,14 @@ class const UserLists({
                           t.misskey.nUsers(n: lists[index].userIds.length),
                         ),
                         shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(8.0),
+                          borderRadius: BorderRadius.vertical(
+                            top: index == 0
+                                ? const Radius.circular(8.0)
+                                : Radius.zero,
+                            bottom: index == lists.length - 1
+                                ? const Radius.circular(8.0)
+                                : Radius.zero,
+                          ),
                         ),
                         tileColor: Theme.of(context).colorScheme.surface,
                         onTap: () => context.push(
@@ -70,11 +77,14 @@ class const UserLists({
                 ),
         AsyncValue(:final error?, :final stackTrace) => SingleChildScrollView(
           physics: const AlwaysScrollableScrollPhysics(),
-          child: Center(
-            child: Container(
-              margin: const EdgeInsets.symmetric(horizontal: 8.0),
-              width: maxContentWidth,
-              child: ErrorMessage(error: error, stackTrace: stackTrace),
+          child: SafeArea(
+            minimum: const EdgeInsets.only(bottom: 16.0),
+            child: Center(
+              child: Container(
+                margin: const EdgeInsets.symmetric(horizontal: 8.0),
+                width: maxContentWidth,
+                child: ErrorMessage(error: error, stackTrace: stackTrace),
+              ),
             ),
           ),
         ),

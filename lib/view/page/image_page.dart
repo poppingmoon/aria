@@ -7,6 +7,7 @@ import 'package:go_router/go_router.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:material_ui/material_ui.dart' hide Image;
 
+import '../../constant/max_content_width.dart';
 import '../../extension/image_extension.dart';
 import '../../i18n/strings.g.dart';
 import '../../model/account.dart';
@@ -45,9 +46,20 @@ class const ImagePage({
           return Scaffold(
             appBar: AppBar(title: Text(t.aria.editImage)),
             body: snapshot.error != null
-                ? ErrorMessage(
-                    error: snapshot.error,
-                    stackTrace: snapshot.stackTrace,
+                ? SingleChildScrollView(
+                    child: SafeArea(
+                      minimum: const EdgeInsets.only(bottom: 16.0),
+                      child: Center(
+                        child: Container(
+                          margin: const EdgeInsets.symmetric(horizontal: 8.0),
+                          width: maxContentWidth,
+                          child: ErrorMessage(
+                            error: snapshot.error,
+                            stackTrace: snapshot.stackTrace,
+                          ),
+                        ),
+                      ),
+                    ),
                   )
                 : const Center(child: CircularProgressIndicator()),
           );

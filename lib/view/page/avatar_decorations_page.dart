@@ -3,6 +3,7 @@ import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:misskey_dart/misskey_dart.dart' hide Clip;
 
+import '../../constant/max_content_width.dart';
 import '../../i18n/strings.g.dart';
 import '../../model/account.dart';
 import '../../provider/api/avatar_decorations_provider.dart';
@@ -173,57 +174,74 @@ class const AvatarDecorationsPage({super.key, required final Account account})
                   case final groupedAvatarDecorations)
                 if (groupedAvatarDecorations[''] case final avatarDecorations?
                     when groupedAvatarDecorations.length == 1)
-                  SliverGrid.builder(
-                    gridDelegate:
-                        const SliverGridDelegateWithMaxCrossAxisExtent(
-                          maxCrossAxisExtent: 200,
-                          mainAxisExtent: 150,
-                        ),
-                    itemCount: avatarDecorations.length,
-                    itemBuilder: (context, index) => _AvatarDecorationPreview(
-                      account: account,
-                      avatarDecoration: avatarDecorations[index],
+                  SliverSafeArea(
+                    sliver: SliverGrid.builder(
+                      gridDelegate:
+                          const SliverGridDelegateWithMaxCrossAxisExtent(
+                            maxCrossAxisExtent: 200.0,
+                            mainAxisExtent: 150.0,
+                          ),
+                      itemCount: avatarDecorations.length,
+                      itemBuilder: (context, index) => _AvatarDecorationPreview(
+                        account: account,
+                        avatarDecoration: avatarDecorations[index],
+                      ),
                     ),
                   )
                 else
-                  for (final entry in groupedAvatarDecorations.entries.sorted(
-                    (a, b) => b.key.isEmpty
-                        ? -1
-                        : a.key.isEmpty
-                        ? 1
-                        : a.key.compareTo(b.key),
-                  ))
-                    SliverToBoxAdapter(
-                      child: ExpansionTile(
-                        title: Text(
-                          entry.key.isNotEmpty ? entry.key : t.misskey.other,
-                        ),
-                        initiallyExpanded: true,
-                        children: [
-                          GridView.builder(
-                            gridDelegate:
-                                const SliverGridDelegateWithMaxCrossAxisExtent(
-                                  maxCrossAxisExtent: 200,
-                                  mainAxisExtent: 150,
-                                ),
-                            itemBuilder: (context, index) =>
-                                _AvatarDecorationPreview(
-                                  account: account,
-                                  avatarDecoration: entry.value[index],
-                                ),
-                            itemCount: entry.value.length,
-                            shrinkWrap: true,
+                  for (final (index, entry)
+                      in groupedAvatarDecorations.entries
+                          .sorted(
+                            (a, b) => b.key.isEmpty
+                                ? -1
+                                : a.key.isEmpty
+                                ? 1
+                                : a.key.compareTo(b.key),
+                          )
+                          .indexed)
+                    SliverSafeArea(
+                      bottom: index == groupedAvatarDecorations.length - 1,
+                      sliver: SliverToBoxAdapter(
+                        child: ExpansionTile(
+                          title: Text(
+                            entry.key.isNotEmpty ? entry.key : t.misskey.other,
                           ),
-                        ],
+                          initiallyExpanded: true,
+                          children: [
+                            GridView.builder(
+                              gridDelegate:
+                                  const SliverGridDelegateWithMaxCrossAxisExtent(
+                                    maxCrossAxisExtent: 200.0,
+                                    mainAxisExtent: 150.0,
+                                  ),
+                              itemBuilder: (context, index) =>
+                                  _AvatarDecorationPreview(
+                                    account: account,
+                                    avatarDecoration: entry.value[index],
+                                  ),
+                              itemCount: entry.value.length,
+                              shrinkWrap: true,
+                              padding: EdgeInsets.zero,
+                            ),
+                          ],
+                        ),
                       ),
                     ),
             ] else
               SliverToBoxAdapter(child: Center(child: Text(t.misskey.nothing))),
           ],
         ),
-        AsyncValue(:final error?, :final stackTrace) => ErrorMessage(
-          error: error,
-          stackTrace: stackTrace,
+        AsyncValue(:final error?, :final stackTrace) => SingleChildScrollView(
+          child: SafeArea(
+            minimum: const EdgeInsets.only(bottom: 16.0),
+            child: Center(
+              child: Container(
+                margin: const EdgeInsets.symmetric(horizontal: 8.0),
+                width: maxContentWidth,
+                child: ErrorMessage(error: error, stackTrace: stackTrace),
+              ),
+            ),
+          ),
         ),
         _ => const Center(child: CircularProgressIndicator()),
       },

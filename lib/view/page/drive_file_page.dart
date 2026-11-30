@@ -60,7 +60,10 @@ class const DriveFilePage({
               ),
               AsyncValue(:final error?, :final stackTrace) =>
                 SingleChildScrollView(
-                  child: ErrorMessage(error: error, stackTrace: stackTrace),
+                  child: SafeArea(
+                    minimum: const EdgeInsets.only(bottom: 16.0),
+                    child: ErrorMessage(error: error, stackTrace: stackTrace),
+                  ),
                 ),
               _ => const Center(child: CircularProgressIndicator()),
             },

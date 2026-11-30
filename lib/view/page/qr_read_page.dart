@@ -286,13 +286,16 @@ class const QrReadPage({super.key, required final Account account})
                 ),
                 AsyncValue(:final error?, :final stackTrace) =>
                   SingleChildScrollView(
-                    child: Center(
-                      child: Container(
-                        margin: const EdgeInsets.all(8.0),
-                        width: maxContentWidth,
-                        child: ErrorMessage(
-                          error: error,
-                          stackTrace: stackTrace,
+                    child: SafeArea(
+                      minimum: const EdgeInsets.only(bottom: 16.0),
+                      child: Center(
+                        child: Container(
+                          margin: const EdgeInsets.all(8.0),
+                          width: maxContentWidth,
+                          child: ErrorMessage(
+                            error: error,
+                            stackTrace: stackTrace,
+                          ),
                         ),
                       ),
                     ),
