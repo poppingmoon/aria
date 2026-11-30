@@ -228,20 +228,21 @@ class const EmojiPage({
                   ),
                 ),
               ),
-              const SizedBox(height: 8.0),
+              const SizedBox(height: 120.0),
             ],
           ),
-          AsyncValue(:final error?, :final stackTrace) => ListView(
+          AsyncValue(:final error?, :final stackTrace) => SingleChildScrollView(
             physics: const AlwaysScrollableScrollPhysics(),
-            children: [
-              Center(
+            child: SafeArea(
+              minimum: const EdgeInsets.only(bottom: 120.0),
+              child: Center(
                 child: Container(
                   margin: const EdgeInsets.symmetric(horizontal: 8.0),
                   width: maxContentWidth,
                   child: ErrorMessage(error: error, stackTrace: stackTrace),
                 ),
               ),
-            ],
+            ),
           ),
           _ => const Center(child: CircularProgressIndicator()),
         },

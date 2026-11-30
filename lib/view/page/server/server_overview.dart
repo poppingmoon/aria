@@ -328,9 +328,9 @@ class const ServerOverview({
                   ],
                 ),
               ),
-              AsyncValue(:final error?, :final stackTrace) => ErrorMessage(
-                error: error,
-                stackTrace: stackTrace,
+              AsyncValue(:final error?, :final stackTrace) => SafeArea(
+                minimum: const EdgeInsets.only(bottom: 16.0),
+                child: ErrorMessage(error: error, stackTrace: stackTrace),
               ),
               _ => const Center(child: CircularProgressIndicator()),
             },

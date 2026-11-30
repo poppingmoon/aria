@@ -47,13 +47,16 @@ class const ImagePage({
             appBar: AppBar(title: Text(t.aria.editImage)),
             body: snapshot.error != null
                 ? SingleChildScrollView(
-                    child: Center(
-                      child: Container(
-                        margin: const EdgeInsets.symmetric(horizontal: 8.0),
-                        width: maxContentWidth,
-                        child: ErrorMessage(
-                          error: snapshot.error,
-                          stackTrace: snapshot.stackTrace,
+                    child: SafeArea(
+                      minimum: const EdgeInsets.only(bottom: 16.0),
+                      child: Center(
+                        child: Container(
+                          margin: const EdgeInsets.symmetric(horizontal: 8.0),
+                          width: maxContentWidth,
+                          child: ErrorMessage(
+                            error: snapshot.error,
+                            stackTrace: snapshot.stackTrace,
+                          ),
                         ),
                       ),
                     ),

@@ -2,7 +2,6 @@ import 'package:go_router/go_router.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:misskey_dart/misskey_dart.dart';
 
 import '../../../constant/max_content_width.dart';
 import '../../../i18n/strings.g.dart';
@@ -68,11 +67,12 @@ class const ListsPage({super.key, required final Account account})
                                   NumberFormat().format(
                                     lists[index].userIds.length,
                                   ),
-                                  if (i?.policies case UserPolicies(
-                                    :final userEachUserListsLimit?,
-                                  ))
-                                    ' / ${NumberFormat().format(userEachUserListsLimit)}',
-                                ].join(),
+                                  if (i?.policies?.userEachUserListsLimit
+                                      case final userEachUserListsLimit?)
+                                    NumberFormat().format(
+                                      userEachUserListsLimit,
+                                    ),
+                                ].join(' / '),
                               ),
                             ),
                             onTap: () => context.push(
@@ -95,11 +95,14 @@ class const ListsPage({super.key, required final Account account})
                   ),
           AsyncValue(:final error?, :final stackTrace) => SingleChildScrollView(
             physics: const AlwaysScrollableScrollPhysics(),
-            child: Center(
-              child: Container(
-                margin: const EdgeInsets.symmetric(horizontal: 8.0),
-                width: maxContentWidth,
-                child: ErrorMessage(error: error, stackTrace: stackTrace),
+            child: SafeArea(
+              minimum: const EdgeInsets.only(bottom: 120.0),
+              child: Center(
+                child: Container(
+                  margin: const EdgeInsets.symmetric(horizontal: 8.0),
+                  width: maxContentWidth,
+                  child: ErrorMessage(error: error, stackTrace: stackTrace),
+                ),
               ),
             ),
           ),

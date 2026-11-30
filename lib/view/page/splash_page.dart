@@ -15,9 +15,12 @@ class const SplashPage({super.key}) extends ConsumerWidget {
         appBar: AppBar(title: Text(t.misskey.error)),
         body: Center(
           child: SingleChildScrollView(
-            child: ErrorMessage(
-              error: bootState.error,
-              stackTrace: bootState.stackTrace,
+            child: SafeArea(
+              minimum: const EdgeInsets.only(bottom: 16.0),
+              child: ErrorMessage(
+                error: bootState.error,
+                stackTrace: bootState.stackTrace,
+              ),
             ),
           ),
         ),

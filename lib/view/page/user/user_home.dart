@@ -72,11 +72,14 @@ class const UserHome({
         ),
         AsyncValue(:final error?, :final stackTrace) => SingleChildScrollView(
           physics: const AlwaysScrollableScrollPhysics(),
-          child: Center(
-            child: Container(
-              margin: const EdgeInsets.symmetric(horizontal: 8.0),
-              width: maxContentWidth,
-              child: ErrorMessage(error: error, stackTrace: stackTrace),
+          child: SafeArea(
+            minimum: const EdgeInsets.only(bottom: 120.0),
+            child: Center(
+              child: Container(
+                margin: const EdgeInsets.symmetric(horizontal: 8.0),
+                width: maxContentWidth,
+                child: ErrorMessage(error: error, stackTrace: stackTrace),
+              ),
             ),
           ),
         ),

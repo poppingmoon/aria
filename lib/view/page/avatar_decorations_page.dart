@@ -174,48 +174,57 @@ class const AvatarDecorationsPage({super.key, required final Account account})
                   case final groupedAvatarDecorations)
                 if (groupedAvatarDecorations[''] case final avatarDecorations?
                     when groupedAvatarDecorations.length == 1)
-                  SliverGrid.builder(
-                    gridDelegate:
-                        const SliverGridDelegateWithMaxCrossAxisExtent(
-                          maxCrossAxisExtent: 200,
-                          mainAxisExtent: 150,
-                        ),
-                    itemCount: avatarDecorations.length,
-                    itemBuilder: (context, index) => _AvatarDecorationPreview(
-                      account: account,
-                      avatarDecoration: avatarDecorations[index],
+                  SliverSafeArea(
+                    sliver: SliverGrid.builder(
+                      gridDelegate:
+                          const SliverGridDelegateWithMaxCrossAxisExtent(
+                            maxCrossAxisExtent: 200.0,
+                            mainAxisExtent: 150.0,
+                          ),
+                      itemCount: avatarDecorations.length,
+                      itemBuilder: (context, index) => _AvatarDecorationPreview(
+                        account: account,
+                        avatarDecoration: avatarDecorations[index],
+                      ),
                     ),
                   )
                 else
-                  for (final entry in groupedAvatarDecorations.entries.sorted(
-                    (a, b) => b.key.isEmpty
-                        ? -1
-                        : a.key.isEmpty
-                        ? 1
-                        : a.key.compareTo(b.key),
-                  ))
-                    SliverToBoxAdapter(
-                      child: ExpansionTile(
-                        title: Text(
-                          entry.key.isNotEmpty ? entry.key : t.misskey.other,
-                        ),
-                        initiallyExpanded: true,
-                        children: [
-                          GridView.builder(
-                            gridDelegate:
-                                const SliverGridDelegateWithMaxCrossAxisExtent(
-                                  maxCrossAxisExtent: 200,
-                                  mainAxisExtent: 150,
-                                ),
-                            itemBuilder: (context, index) =>
-                                _AvatarDecorationPreview(
-                                  account: account,
-                                  avatarDecoration: entry.value[index],
-                                ),
-                            itemCount: entry.value.length,
-                            shrinkWrap: true,
+                  for (final (index, entry)
+                      in groupedAvatarDecorations.entries
+                          .sorted(
+                            (a, b) => b.key.isEmpty
+                                ? -1
+                                : a.key.isEmpty
+                                ? 1
+                                : a.key.compareTo(b.key),
+                          )
+                          .indexed)
+                    SliverSafeArea(
+                      bottom: index == groupedAvatarDecorations.length - 1,
+                      sliver: SliverToBoxAdapter(
+                        child: ExpansionTile(
+                          title: Text(
+                            entry.key.isNotEmpty ? entry.key : t.misskey.other,
                           ),
-                        ],
+                          initiallyExpanded: true,
+                          children: [
+                            GridView.builder(
+                              gridDelegate:
+                                  const SliverGridDelegateWithMaxCrossAxisExtent(
+                                    maxCrossAxisExtent: 200.0,
+                                    mainAxisExtent: 150.0,
+                                  ),
+                              itemBuilder: (context, index) =>
+                                  _AvatarDecorationPreview(
+                                    account: account,
+                                    avatarDecoration: entry.value[index],
+                                  ),
+                              itemCount: entry.value.length,
+                              shrinkWrap: true,
+                              padding: EdgeInsets.zero,
+                            ),
+                          ],
+                        ),
                       ),
                     ),
             ] else
@@ -223,11 +232,14 @@ class const AvatarDecorationsPage({super.key, required final Account account})
           ],
         ),
         AsyncValue(:final error?, :final stackTrace) => SingleChildScrollView(
-          child: Center(
-            child: Container(
-              margin: const EdgeInsets.symmetric(horizontal: 8.0),
-              width: maxContentWidth,
-              child: ErrorMessage(error: error, stackTrace: stackTrace),
+          child: SafeArea(
+            minimum: const EdgeInsets.only(bottom: 16.0),
+            child: Center(
+              child: Container(
+                margin: const EdgeInsets.symmetric(horizontal: 8.0),
+                width: maxContentWidth,
+                child: ErrorMessage(error: error, stackTrace: stackTrace),
+              ),
             ),
           ),
         ),
