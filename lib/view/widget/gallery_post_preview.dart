@@ -59,21 +59,22 @@ class const GalleryPostPreview({
                       width: double.infinity,
                       fit: BoxFit.cover,
                     )
-                  else if (post.files.firstOrNull case DriveFile(
-                    :final blurhash?,
-                  ))
+                  else if (post.files.firstOrNull?.blurhash
+                      case final blurhash?)
                     Positioned.fill(
                       child: InkWell(
                         onTap: () => hide.value = false,
-                        child: ColorFiltered(
-                          colorFilter: const ColorFilter.mode(
-                            Color(0xffb4b4b4),
-                            BlendMode.multiply,
-                          ),
-                          child: BlurHash(
-                            hash: blurhash,
-                            optimizationMode:
-                                BlurHashOptimizationMode.approximation,
+                        child: ClipRect(
+                          child: ColorFiltered(
+                            colorFilter: const ColorFilter.mode(
+                              Color(0xffb4b4b4),
+                              BlendMode.multiply,
+                            ),
+                            child: BlurHash(
+                              hash: blurhash,
+                              optimizationMode:
+                                  BlurHashOptimizationMode.approximation,
+                            ),
                           ),
                         ),
                       ),
@@ -131,7 +132,7 @@ class const GalleryPostPreview({
                 ],
               ),
             ),
-            if (post case GalleryPost(:final description?)) ...[
+            if (post.description case final description?) ...[
               Padding(
                 padding: const EdgeInsets.all(8.0),
                 child: Mfm(
