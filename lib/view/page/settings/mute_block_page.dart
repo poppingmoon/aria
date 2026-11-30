@@ -17,125 +17,131 @@ import '../../../util/decode_custom_emoji.dart';
 import '../../../util/future_with_dialog.dart';
 import '../../widget/account_settings_scaffold.dart';
 import '../../widget/emoji_picker.dart';
+import '../../widget/haptic_feedback_refresh_indicator.dart';
 import '../../widget/muted_words_editor.dart';
 
 class const MuteBlockPage({super.key, required final Account account})
-    extends StatelessWidget {
+    extends ConsumerWidget {
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final theme = Theme.of(context);
 
     return AccountSettingsScaffold(
       account: account,
       appBar: AppBar(title: Text(t.misskey.muteAndBlock)),
-      body: Theme(
-        data: theme.copyWith(
-          inputDecorationTheme: theme.inputDecorationTheme.copyWith(
-            enabledBorder: theme.inputDecorationTheme.border,
+      body: HapticFeedbackRefreshIndicator(
+        onRefresh: () => ref.refresh(iNotifierProvider(account).future),
+        child: Theme(
+          data: theme.copyWith(
+            inputDecorationTheme: theme.inputDecorationTheme.copyWith(
+              enabledBorder: theme.inputDecorationTheme.border,
+            ),
+            expansionTileTheme: ExpansionTileThemeData(
+              backgroundColor: theme.colorScheme.surface,
+              collapsedBackgroundColor: theme.colorScheme.surface,
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(8.0),
+              ),
+              collapsedShape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(8.0),
+              ),
+            ),
+            listTileTheme: ListTileThemeData(
+              tileColor: theme.colorScheme.surface,
+            ),
           ),
-          expansionTileTheme: ExpansionTileThemeData(
-            backgroundColor: theme.colorScheme.surface,
-            collapsedBackgroundColor: theme.colorScheme.surface,
-            shape: RoundedRectangleBorder(
-              borderRadius: BorderRadius.circular(8.0),
-            ),
-            collapsedShape: RoundedRectangleBorder(
-              borderRadius: BorderRadius.circular(8.0),
-            ),
-          ),
-          listTileTheme: ListTileThemeData(
-            tileColor: theme.colorScheme.surface,
-          ),
-        ),
-        child: ListView(
-          children: [
-            const SizedBox(height: 8.0),
-            Center(
-              child: Container(
-                margin: const EdgeInsets.symmetric(horizontal: 8.0),
-                width: maxContentWidth,
-                child: MutedWordsEditor(account: account),
+          child: ListView(
+            children: [
+              const SizedBox(height: 8.0),
+              Center(
+                child: Container(
+                  margin: const EdgeInsets.symmetric(horizontal: 8.0),
+                  width: maxContentWidth,
+                  child: MutedWordsEditor(account: account),
+                ),
               ),
-            ),
-            const SizedBox(height: 8.0),
-            Center(
-              child: Container(
-                margin: const EdgeInsets.symmetric(horizontal: 8.0),
-                width: maxContentWidth,
-                child: MutedWordsEditor(account: account, hardMute: true),
+              const SizedBox(height: 8.0),
+              Center(
+                child: Container(
+                  margin: const EdgeInsets.symmetric(horizontal: 8.0),
+                  width: maxContentWidth,
+                  child: MutedWordsEditor(account: account, hardMute: true),
+                ),
               ),
-            ),
-            const SizedBox(height: 8.0),
-            Center(
-              child: Container(
-                margin: const EdgeInsets.symmetric(horizontal: 8.0),
-                width: maxContentWidth,
-                child: _MutedEmojisEditor(account: account),
+              const SizedBox(height: 8.0),
+              Center(
+                child: Container(
+                  margin: const EdgeInsets.symmetric(horizontal: 8.0),
+                  width: maxContentWidth,
+                  child: _MutedEmojisEditor(account: account),
+                ),
               ),
-            ),
-            const SizedBox(height: 8.0),
-            Center(
-              child: Container(
-                margin: const EdgeInsets.symmetric(horizontal: 8.0),
-                width: maxContentWidth,
-                child: _InstanceMuteEditor(account: account),
+              const SizedBox(height: 8.0),
+              Center(
+                child: Container(
+                  margin: const EdgeInsets.symmetric(horizontal: 8.0),
+                  width: maxContentWidth,
+                  child: _InstanceMuteEditor(account: account),
+                ),
               ),
-            ),
-            const SizedBox(height: 8.0),
-            Center(
-              child: Container(
-                margin: const EdgeInsets.symmetric(horizontal: 8.0),
-                width: maxContentWidth,
-                child: ListTile(
-                  leading: const Icon(OffIcons.repeat_rounded),
-                  title: Text('${t.misskey.mutedUsers} (${t.misskey.renote})'),
-                  trailing: const Icon(Icons.navigate_next),
-                  onTap: () => context.push(
-                    '/settings/accounts/$account/mute-block/renote-muted',
-                  ),
-                  shape: const RoundedRectangleBorder(
-                    borderRadius: BorderRadius.vertical(
-                      top: Radius.circular(8.0),
+              const SizedBox(height: 8.0),
+              Center(
+                child: Container(
+                  margin: const EdgeInsets.symmetric(horizontal: 8.0),
+                  width: maxContentWidth,
+                  child: ListTile(
+                    leading: const Icon(OffIcons.repeat_rounded),
+                    title: Text(
+                      '${t.misskey.mutedUsers} (${t.misskey.renote})',
+                    ),
+                    trailing: const Icon(Icons.navigate_next),
+                    onTap: () => context.push(
+                      '/settings/accounts/$account/mute-block/renote-muted',
+                    ),
+                    shape: const RoundedRectangleBorder(
+                      borderRadius: BorderRadius.vertical(
+                        top: Radius.circular(8.0),
+                      ),
                     ),
                   ),
                 ),
               ),
-            ),
-            Center(
-              child: Container(
-                margin: const EdgeInsets.symmetric(horizontal: 8.0),
-                width: maxContentWidth,
-                child: ListTile(
-                  leading: const Icon(Icons.visibility_off),
-                  title: Text(t.misskey.mutedUsers),
-                  trailing: const Icon(Icons.navigate_next),
-                  onTap: () => context.push(
-                    '/settings/accounts/$account/mute-block/muted',
-                  ),
-                ),
-              ),
-            ),
-            Center(
-              child: Container(
-                margin: const EdgeInsets.symmetric(horizontal: 8.0),
-                width: maxContentWidth,
-                child: ListTile(
-                  leading: const Icon(Icons.block),
-                  title: Text(t.misskey.blockedUsers),
-                  trailing: const Icon(Icons.navigate_next),
-                  onTap: () => context.push(
-                    '/settings/accounts/$account/mute-block/blocked',
-                  ),
-                  shape: const RoundedRectangleBorder(
-                    borderRadius: BorderRadius.vertical(
-                      bottom: Radius.circular(8.0),
+              Center(
+                child: Container(
+                  margin: const EdgeInsets.symmetric(horizontal: 8.0),
+                  width: maxContentWidth,
+                  child: ListTile(
+                    leading: const Icon(Icons.visibility_off),
+                    title: Text(t.misskey.mutedUsers),
+                    trailing: const Icon(Icons.navigate_next),
+                    onTap: () => context.push(
+                      '/settings/accounts/$account/mute-block/muted',
                     ),
                   ),
                 ),
               ),
-            ),
-            const SizedBox(height: 8.0),
-          ],
+              Center(
+                child: Container(
+                  margin: const EdgeInsets.symmetric(horizontal: 8.0),
+                  width: maxContentWidth,
+                  child: ListTile(
+                    leading: const Icon(Icons.block),
+                    title: Text(t.misskey.blockedUsers),
+                    trailing: const Icon(Icons.navigate_next),
+                    onTap: () => context.push(
+                      '/settings/accounts/$account/mute-block/blocked',
+                    ),
+                    shape: const RoundedRectangleBorder(
+                      borderRadius: BorderRadius.vertical(
+                        bottom: Radius.circular(8.0),
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+              const SizedBox(height: 8.0),
+            ],
+          ),
         ),
       ),
       selectedDestination: AccountSettingsDestination.muteBlock,

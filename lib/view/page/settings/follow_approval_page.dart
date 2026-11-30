@@ -11,6 +11,7 @@ import '../../../provider/misskey_colors_provider.dart';
 import '../../../util/future_with_dialog.dart';
 import '../../dialog/duration_picker_dialog.dart';
 import '../../widget/duration_widget.dart';
+import '../../widget/haptic_feedback_refresh_indicator.dart';
 
 class const FollowApprovalPage({super.key, required final Account account})
     extends ConsumerWidget {
@@ -23,47 +24,24 @@ class const FollowApprovalPage({super.key, required final Account account})
 
     return Scaffold(
       appBar: AppBar(title: Text(t.misskey.followApproval_.groupTitle)),
-      body: ListTileTheme(
-        data: ListTileThemeData(tileColor: colors.panel),
-        child: ListView(
-          children: [
-            const SizedBox(height: 16.0),
-            Center(
-              child: Container(
-                margin: const EdgeInsets.symmetric(horizontal: 8.0),
-                width: maxContentWidth,
-                padding: const EdgeInsets.symmetric(horizontal: 16.0),
-                child: Text(
-                  t.misskey.followApproval_.title,
-                  style: const TextStyle(fontWeight: FontWeight.bold),
-                ),
-              ),
-            ),
-            const SizedBox(height: 8.0),
-            Center(
-              child: Container(
-                margin: const EdgeInsets.symmetric(horizontal: 8.0),
-                width: maxContentWidth,
-                child: Card.filled(
-                  margin: EdgeInsets.zero,
-                  color: colors.infoBg,
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(8.0),
-                  ),
-                  child: Padding(
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: 16.0,
-                      vertical: 8.0,
-                    ),
-                    child: Text(
-                      t.misskey.followApproval_.description,
-                      style: TextStyle(color: colors.infoFg),
-                    ),
+      body: HapticFeedbackRefreshIndicator(
+        onRefresh: () => ref.refresh(iNotifierProvider(account).future),
+        child: ListTileTheme(
+          data: ListTileThemeData(tileColor: colors.panel),
+          child: ListView(
+            children: [
+              const SizedBox(height: 16.0),
+              Center(
+                child: Container(
+                  margin: const EdgeInsets.symmetric(horizontal: 8.0),
+                  width: maxContentWidth,
+                  padding: const EdgeInsets.symmetric(horizontal: 16.0),
+                  child: Text(
+                    t.misskey.followApproval_.title,
+                    style: const TextStyle(fontWeight: FontWeight.bold),
                   ),
                 ),
               ),
-            ),
-            if (i?.isLocked ?? false) ...[
               const SizedBox(height: 8.0),
               Center(
                 child: Container(
@@ -81,95 +59,121 @@ class const FollowApprovalPage({super.key, required final Account account})
                         vertical: 8.0,
                       ),
                       child: Text(
-                        t.misskey.followApproval_.inactiveDescription,
+                        t.misskey.followApproval_.description,
                         style: TextStyle(color: colors.infoFg),
                       ),
                     ),
                   ),
                 ),
               ),
+              if (i?.isLocked ?? false) ...[
+                const SizedBox(height: 8.0),
+                Center(
+                  child: Container(
+                    margin: const EdgeInsets.symmetric(horizontal: 8.0),
+                    width: maxContentWidth,
+                    child: Card.filled(
+                      margin: EdgeInsets.zero,
+                      color: colors.infoBg,
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(8.0),
+                      ),
+                      child: Padding(
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 16.0,
+                          vertical: 8.0,
+                        ),
+                        child: Text(
+                          t.misskey.followApproval_.inactiveDescription,
+                          style: TextStyle(color: colors.infoFg),
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
+              ],
+              const SizedBox(height: 8.0),
+              Center(
+                child: Container(
+                  margin: const EdgeInsets.symmetric(horizontal: 8.0),
+                  width: maxContentWidth,
+                  child: ListTile(
+                    title: Text(t.misskey.followApproval_.local),
+                    subtitle: _FollowApprovalWidget(
+                      seconds: i?.followApprovalLocalSeconds,
+                    ),
+                    trailing: const Icon(Icons.navigate_next),
+                    onTap: () async {
+                      final result = await showDialog<(int?,)>(
+                        context: context,
+                        builder: (context) => _FollowApprovalDialog(
+                          initialValue: i?.followApprovalLocalSeconds,
+                          titleText: t.misskey.followApproval_.local,
+                          descriptionText:
+                              t.misskey.followApproval_.localDescription,
+                        ),
+                      );
+                      if (!context.mounted) return;
+                      if (result != null) {
+                        await futureWithDialog(
+                          context,
+                          ref
+                              .read(iNotifierProvider(account).notifier)
+                              .setFollowApprovalLocalSeconds(result.$1),
+                        );
+                      }
+                    },
+                    shape: const RoundedRectangleBorder(
+                      borderRadius: BorderRadius.vertical(
+                        top: Radius.circular(8.0),
+                      ),
+                    ),
+                    enabled: !(i?.isLocked ?? true),
+                  ),
+                ),
+              ),
+              Center(
+                child: Container(
+                  margin: const EdgeInsets.symmetric(horizontal: 8.0),
+                  width: maxContentWidth,
+                  child: ListTile(
+                    title: Text(t.misskey.followApproval_.remote),
+                    subtitle: _FollowApprovalWidget(
+                      seconds: i?.followApprovalRemoteSeconds,
+                    ),
+                    trailing: const Icon(Icons.navigate_next),
+                    onTap: () async {
+                      final result = await showDialog<(int?,)>(
+                        context: context,
+                        builder: (context) => _FollowApprovalDialog(
+                          initialValue: i?.followApprovalRemoteSeconds,
+                          titleText: t.misskey.followApproval_.remote,
+                          descriptionText:
+                              t.misskey.followApproval_.remoteDescription,
+                        ),
+                      );
+                      if (!context.mounted) return;
+                      if (result != null) {
+                        await futureWithDialog(
+                          context,
+                          ref
+                              .read(iNotifierProvider(account).notifier)
+                              .setFollowApprovalRemoteSeconds(result.$1),
+                        );
+                      }
+                    },
+                    shape: const RoundedRectangleBorder(
+                      borderRadius: BorderRadius.vertical(
+                        bottom: Radius.circular(8.0),
+                      ),
+                    ),
+                    enabled: !(i?.isLocked ?? true),
+                  ),
+                ),
+              ),
+              const SizedBox(height: 8.0),
             ],
-            const SizedBox(height: 8.0),
-            Center(
-              child: Container(
-                margin: const EdgeInsets.symmetric(horizontal: 8.0),
-                width: maxContentWidth,
-                child: ListTile(
-                  title: Text(t.misskey.followApproval_.local),
-                  subtitle: _FollowApprovalWidget(
-                    seconds: i?.followApprovalLocalSeconds,
-                  ),
-                  trailing: const Icon(Icons.navigate_next),
-                  onTap: () async {
-                    final result = await showDialog<(int?,)>(
-                      context: context,
-                      builder: (context) => _FollowApprovalDialog(
-                        initialValue: i?.followApprovalLocalSeconds,
-                        titleText: t.misskey.followApproval_.local,
-                        descriptionText:
-                            t.misskey.followApproval_.localDescription,
-                      ),
-                    );
-                    if (!context.mounted) return;
-                    if (result != null) {
-                      await futureWithDialog(
-                        context,
-                        ref
-                            .read(iNotifierProvider(account).notifier)
-                            .setFollowApprovalLocalSeconds(result.$1),
-                      );
-                    }
-                  },
-                  shape: const RoundedRectangleBorder(
-                    borderRadius: BorderRadius.vertical(
-                      top: Radius.circular(8.0),
-                    ),
-                  ),
-                  enabled: !(i?.isLocked ?? true),
-                ),
-              ),
-            ),
-            Center(
-              child: Container(
-                margin: const EdgeInsets.symmetric(horizontal: 8.0),
-                width: maxContentWidth,
-                child: ListTile(
-                  title: Text(t.misskey.followApproval_.remote),
-                  subtitle: _FollowApprovalWidget(
-                    seconds: i?.followApprovalRemoteSeconds,
-                  ),
-                  trailing: const Icon(Icons.navigate_next),
-                  onTap: () async {
-                    final result = await showDialog<(int?,)>(
-                      context: context,
-                      builder: (context) => _FollowApprovalDialog(
-                        initialValue: i?.followApprovalRemoteSeconds,
-                        titleText: t.misskey.followApproval_.remote,
-                        descriptionText:
-                            t.misskey.followApproval_.remoteDescription,
-                      ),
-                    );
-                    if (!context.mounted) return;
-                    if (result != null) {
-                      await futureWithDialog(
-                        context,
-                        ref
-                            .read(iNotifierProvider(account).notifier)
-                            .setFollowApprovalRemoteSeconds(result.$1),
-                      );
-                    }
-                  },
-                  shape: const RoundedRectangleBorder(
-                    borderRadius: BorderRadius.vertical(
-                      bottom: Radius.circular(8.0),
-                    ),
-                  ),
-                  enabled: !(i?.isLocked ?? true),
-                ),
-              ),
-            ),
-            const SizedBox(height: 8.0),
-          ],
+          ),
         ),
       ),
     );
