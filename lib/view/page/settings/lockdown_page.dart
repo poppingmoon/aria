@@ -14,6 +14,7 @@ import '../../../util/pick_date_time.dart';
 import '../../dialog/confirmation_dialog.dart';
 import '../../dialog/duration_picker_dialog.dart';
 import '../../widget/duration_widget.dart';
+import '../../widget/haptic_feedback_refresh_indicator.dart';
 import '../../widget/time_widget.dart';
 
 class const LockdownPage({super.key, required final Account account})
@@ -25,140 +26,145 @@ class const LockdownPage({super.key, required final Account account})
 
     return Scaffold(
       appBar: AppBar(title: Text(t.misskey.lockdown)),
-      body: ListTileTheme(
-        data: ListTileThemeData(tileColor: theme.colorScheme.surface),
-        child: ListView(
-          children: [
-            const SizedBox(height: 8.0),
-            Center(
-              child: Container(
-                margin: const EdgeInsets.symmetric(horizontal: 8.0),
-                width: maxContentWidth,
-                child: SwitchListTile(
-                  title: Text(
-                    t.misskey.accountSettings_.requireSigninToViewContents,
-                  ),
-                  subtitle: Text(
-                    t
-                        .misskey
-                        .accountSettings_
-                        .requireSigninToViewContentsDescription1,
-                  ),
-                  value: i?.requireSigninToViewContents ?? false,
-                  onChanged: i != null
-                      ? (value) async {
-                          if (value) {
-                            final confirmed = await confirm(
+      body: HapticFeedbackRefreshIndicator(
+        onRefresh: () => ref.refresh(iNotifierProvider(account).future),
+        child: ListTileTheme(
+          data: ListTileThemeData(tileColor: theme.colorScheme.surface),
+          child: ListView(
+            children: [
+              const SizedBox(height: 8.0),
+              Center(
+                child: Container(
+                  margin: const EdgeInsets.symmetric(horizontal: 8.0),
+                  width: maxContentWidth,
+                  child: SwitchListTile(
+                    title: Text(
+                      t.misskey.accountSettings_.requireSigninToViewContents,
+                    ),
+                    subtitle: Text(
+                      t
+                          .misskey
+                          .accountSettings_
+                          .requireSigninToViewContentsDescription1,
+                    ),
+                    value: i?.requireSigninToViewContents ?? false,
+                    onChanged: i != null
+                        ? (value) async {
+                            if (value) {
+                              final confirmed = await confirm(
+                                context,
+                                icon: const Icon(Icons.warning_amber),
+                                content: Column(
+                                  mainAxisSize: MainAxisSize.min,
+                                  spacing: 8.0,
+                                  children: [
+                                    const _RequireSigninDescription(),
+                                    Text(t.misskey.acknowledgeNotesAndEnable),
+                                  ],
+                                ),
+                              );
+                              if (!confirmed || !context.mounted) return;
+                            }
+                            await futureWithDialog(
                               context,
-                              icon: const Icon(Icons.warning_amber),
-                              content: Column(
-                                mainAxisSize: MainAxisSize.min,
-                                spacing: 8.0,
-                                children: [
-                                  const _RequireSigninDescription(),
-                                  Text(t.misskey.acknowledgeNotesAndEnable),
-                                ],
+                              ref
+                                  .read(iNotifierProvider(account).notifier)
+                                  .setRequireSigninToViewContents(value),
+                            );
+                          }
+                        : null,
+                    shape: const RoundedRectangleBorder(
+                      borderRadius: BorderRadius.vertical(
+                        top: Radius.circular(8.0),
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+              Center(
+                child: Container(
+                  margin: const EdgeInsets.symmetric(horizontal: 8.0),
+                  width: maxContentWidth,
+                  child: ListTile(
+                    title: Text(
+                      t.misskey.accountSettings_.makeNotesFollowersOnlyBefore,
+                    ),
+                    subtitle: _HideBeforeWidget(
+                      hideBefore: i?.makeNotesFollowersOnlyBefore,
+                    ),
+                    trailing: const Icon(Icons.navigate_next),
+                    onTap: i != null
+                        ? () async {
+                            final result = await showDialog<(HideBefore?,)>(
+                              context: context,
+                              builder: (context) => _LockdownDialog(
+                                initialValue: i.makeNotesFollowersOnlyBefore,
+                                titleText: t
+                                    .misskey
+                                    .accountSettings_
+                                    .makeNotesFollowersOnlyBefore,
                               ),
                             );
-                            if (!confirmed || !context.mounted) return;
+                            if (!context.mounted) return;
+                            if (result != null) {
+                              await futureWithDialog(
+                                context,
+                                ref
+                                    .read(iNotifierProvider(account).notifier)
+                                    .setMakeNotesFollowersOnlyBefore(result.$1),
+                              );
+                            }
                           }
-                          await futureWithDialog(
-                            context,
-                            ref
-                                .read(iNotifierProvider(account).notifier)
-                                .setRequireSigninToViewContents(value),
-                          );
-                        }
-                      : null,
-                  shape: const RoundedRectangleBorder(
-                    borderRadius: BorderRadius.vertical(
-                      top: Radius.circular(8.0),
+                        : null,
+                  ),
+                ),
+              ),
+              Center(
+                child: Container(
+                  margin: const EdgeInsets.symmetric(horizontal: 8.0),
+                  width: maxContentWidth,
+                  child: ListTile(
+                    title: Text(
+                      t.misskey.accountSettings_.makeNotesHiddenBefore,
+                    ),
+                    subtitle: _HideBeforeWidget(
+                      hideBefore: i?.makeNotesHiddenBefore,
+                    ),
+                    trailing: const Icon(Icons.navigate_next),
+                    onTap: i != null
+                        ? () async {
+                            final result = await showDialog<(HideBefore?,)>(
+                              context: context,
+                              builder: (context) => _LockdownDialog(
+                                initialValue: i.makeNotesHiddenBefore,
+                                titleText: t
+                                    .misskey
+                                    .accountSettings_
+                                    .makeNotesHiddenBefore,
+                              ),
+                            );
+                            if (!context.mounted) return;
+                            if (result != null) {
+                              await futureWithDialog(
+                                context,
+                                ref
+                                    .read(iNotifierProvider(account).notifier)
+                                    .setMakeNotesHiddenBefore(result.$1),
+                              );
+                            }
+                          }
+                        : null,
+                    shape: const RoundedRectangleBorder(
+                      borderRadius: BorderRadius.vertical(
+                        bottom: Radius.circular(8.0),
+                      ),
                     ),
                   ),
                 ),
               ),
-            ),
-            Center(
-              child: Container(
-                margin: const EdgeInsets.symmetric(horizontal: 8.0),
-                width: maxContentWidth,
-                child: ListTile(
-                  title: Text(
-                    t.misskey.accountSettings_.makeNotesFollowersOnlyBefore,
-                  ),
-                  subtitle: _HideBeforeWidget(
-                    hideBefore: i?.makeNotesFollowersOnlyBefore,
-                  ),
-                  trailing: const Icon(Icons.navigate_next),
-                  onTap: i != null
-                      ? () async {
-                          final result = await showDialog<(HideBefore?,)>(
-                            context: context,
-                            builder: (context) => _LockdownDialog(
-                              initialValue: i.makeNotesFollowersOnlyBefore,
-                              titleText: t
-                                  .misskey
-                                  .accountSettings_
-                                  .makeNotesFollowersOnlyBefore,
-                            ),
-                          );
-                          if (!context.mounted) return;
-                          if (result != null) {
-                            await futureWithDialog(
-                              context,
-                              ref
-                                  .read(iNotifierProvider(account).notifier)
-                                  .setMakeNotesFollowersOnlyBefore(result.$1),
-                            );
-                          }
-                        }
-                      : null,
-                ),
-              ),
-            ),
-            Center(
-              child: Container(
-                margin: const EdgeInsets.symmetric(horizontal: 8.0),
-                width: maxContentWidth,
-                child: ListTile(
-                  title: Text(t.misskey.accountSettings_.makeNotesHiddenBefore),
-                  subtitle: _HideBeforeWidget(
-                    hideBefore: i?.makeNotesHiddenBefore,
-                  ),
-                  trailing: const Icon(Icons.navigate_next),
-                  onTap: i != null
-                      ? () async {
-                          final result = await showDialog<(HideBefore?,)>(
-                            context: context,
-                            builder: (context) => _LockdownDialog(
-                              initialValue: i.makeNotesHiddenBefore,
-                              titleText: t
-                                  .misskey
-                                  .accountSettings_
-                                  .makeNotesHiddenBefore,
-                            ),
-                          );
-                          if (!context.mounted) return;
-                          if (result != null) {
-                            await futureWithDialog(
-                              context,
-                              ref
-                                  .read(iNotifierProvider(account).notifier)
-                                  .setMakeNotesHiddenBefore(result.$1),
-                            );
-                          }
-                        }
-                      : null,
-                  shape: const RoundedRectangleBorder(
-                    borderRadius: BorderRadius.vertical(
-                      bottom: Radius.circular(8.0),
-                    ),
-                  ),
-                ),
-              ),
-            ),
-            const SizedBox(height: 8.0),
-          ],
+              const SizedBox(height: 8.0),
+            ],
+          ),
         ),
       ),
     );
