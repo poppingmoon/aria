@@ -7,8 +7,10 @@ import '../../../model/account.dart';
 import '../../../model/id.dart';
 import '../../../model/tab_settings.dart';
 import '../../../model/tab_type.dart';
+import '../../../provider/api/timeline_notes_notifier_provider.dart';
 import '../../../provider/timeline_center_notifier_provider.dart';
 import '../../../util/pick_date_time.dart';
+import '../../widget/haptic_feedback_refresh_indicator.dart';
 import '../../widget/timeline_list_view.dart';
 
 enum _NoteType { notes, all, files }
@@ -30,6 +32,23 @@ class const UserNotes({
       withRenotes: type.value == _NoteType.all,
       userId: userId,
     );
+    final centerId = ref.watch(timelineCenterNotifierProvider(tabSettings));
+    final previousNotes = centerId == null
+        ? ref.watch(
+            timelineNotesNotifierProvider(tabSettings).select(
+              (notes) => (
+                value: switch (notes.value) {
+                  final value? => (
+                    isEmpty: value.items.isEmpty,
+                    isLastLoaded: value.isLastLoaded,
+                  ),
+                  _ => null,
+                },
+                hasError: notes.hasError,
+              ),
+            ),
+          )
+        : null;
 
     return NestedScrollView(
       headerSliverBuilder: (context, _) => [
@@ -90,7 +109,26 @@ class const UserNotes({
           ),
         ),
       ],
-      body: TimelineListView(tabSettings: tabSettings, nested: true),
+      body: switch (previousNotes) {
+        (value: (isEmpty: true, isLastLoaded: true), hasError: false) =>
+          HapticFeedbackRefreshIndicator(
+            onRefresh: () =>
+                ref.refresh(timelineNotesNotifierProvider(tabSettings).future),
+            child: LayoutBuilder(
+              builder: (context, constraint) => SingleChildScrollView(
+                physics: const AlwaysScrollableScrollPhysics(),
+                child: SizedBox(
+                  height: constraint.maxHeight,
+                  child: Center(child: Text(t.misskey.noNotes)),
+                ),
+              ),
+            ),
+          ),
+        (value: null, hasError: false) => const Center(
+          child: CircularProgressIndicator(),
+        ),
+        _ => TimelineListView(tabSettings: tabSettings, nested: true),
+      },
       floatHeaderSlivers: true,
     );
   }
