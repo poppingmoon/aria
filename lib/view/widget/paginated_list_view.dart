@@ -15,7 +15,6 @@ class const PaginatedListView<T>({
   final Widget? header,
   required final AsyncValue<PaginationState<T>>? paginationState,
   required final Widget Function(BuildContext context, T item) itemBuilder,
-  final Widget? footer,
   final Future<void> Function()? onRefresh,
   final void Function(bool skipError)? loadMore,
   final bool panel = true,
@@ -91,22 +90,50 @@ class const PaginatedListView<T>({
                 ),
                 itemCount: items.length,
               ),
-            SliverToBoxAdapter(
-              child: Center(
-                child: Container(
-                  margin: const EdgeInsets.symmetric(horizontal: 8.0),
-                  width: maxContentWidth,
-                  child: PaginationBottomWidget(
-                    paginationState: paginationState,
-                    noItemsLabel: noItemsLabel,
-                    loadMore: loadMore != null ? () => loadMore!(true) : null,
-                    height: 120.0,
+            switch ((paginationState, noItemsLabel)) {
+              (
+                AsyncValue(
+                  value: PaginationState(:final items, isLastLoaded: true),
+                  hasError: false,
+                ),
+                final noItemsLabel?,
+              )
+                  when items.isEmpty =>
+                SliverFillRemaining(
+                  hasScrollBody: false,
+                  child: Center(
+                    child: Padding(
+                      padding: const EdgeInsets.all(24.0),
+                      child: Text(noItemsLabel),
+                    ),
+                  ),
+                ),
+              (AsyncValue(hasValue: false, hasError: false), _) =>
+                const SliverFillRemaining(
+                  hasScrollBody: false,
+                  child: Center(
+                    child: Padding(
+                      padding: EdgeInsets.all(24.0),
+                      child: CircularProgressIndicator(),
+                    ),
+                  ),
+                ),
+              _ => SliverToBoxAdapter(
+                child: Center(
+                  child: Container(
+                    margin: const EdgeInsets.symmetric(horizontal: 8.0),
+                    width: maxContentWidth,
+                    child: PaginationBottomWidget(
+                      paginationState: paginationState,
+                      noItemsLabel: noItemsLabel,
+                      loadMore: loadMore != null ? () => loadMore!(true) : null,
+                      height: 120.0,
+                    ),
                   ),
                 ),
               ),
-            ),
+            },
           ],
-          ?footer,
         ],
       ),
     );

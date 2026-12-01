@@ -89,11 +89,31 @@ class const TagUsers({
         ),
       ],
       body: HapticFeedbackRefreshIndicator(
-        onRefresh: () => ref.refresh(tagUsersProvider(account, tag).future),
+        onRefresh: () => ref.refresh(
+          tagUsersProvider(
+            account,
+            tag,
+            sort: sort.value,
+            userOrigin: localOnly.value ? Origin.local : Origin.combined,
+          ).future,
+        ),
         child: switch (users) {
           AsyncValue(value: final users?) =>
             users.isEmpty
-                ? Center(child: Text(t.misskey.noUsers))
+                ? LayoutBuilder(
+                    builder: (context, constraints) => SingleChildScrollView(
+                      physics: const AlwaysScrollableScrollPhysics(),
+                      child: SizedBox(
+                        height: constraints.maxHeight,
+                        child: Center(
+                          child: Padding(
+                            padding: const EdgeInsets.all(24.0),
+                            child: Text(t.misskey.noUsers),
+                          ),
+                        ),
+                      ),
+                    ),
+                  )
                 : ListView.separated(
                     itemBuilder: (context, index) => Center(
                       child: Container(
