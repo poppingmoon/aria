@@ -581,6 +581,19 @@ class const NoteDisplayPage({super.key}) extends HookConsumerWidget {
                         onChanged: (value) => ref
                             .read(generalSettingsNotifierProvider.notifier)
                             .setAlwaysShowAllReactions(value),
+                      ),
+                    ),
+                  ),
+                  Center(
+                    child: Container(
+                      margin: const EdgeInsets.symmetric(horizontal: 8.0),
+                      width: maxContentWidth,
+                      child: SwitchListTile(
+                        title: Text(t.misskey.showMutedWord),
+                        value: settings.showSoftWordMutedWord,
+                        onChanged: (value) => ref
+                            .read(generalSettingsNotifierProvider.notifier)
+                            .setShowSoftWordMutedWord(value),
                         shape: const RoundedRectangleBorder(
                           borderRadius: BorderRadius.vertical(
                             bottom: Radius.circular(8.0),

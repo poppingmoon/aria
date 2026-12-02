@@ -56,6 +56,7 @@ GeneralSettings _$GeneralSettingsFromJson(
       json['alwaysExpandMediaInSubNote'] as bool? ?? false,
   mergeReactionsByName: json['mergeReactionsByName'] as bool? ?? false,
   alwaysShowAllReactions: json['alwaysShowAllReactions'] as bool? ?? false,
+  showSoftWordMutedWord: json['showSoftWordMutedWord'] as bool? ?? false,
   mediaListWithOneImageAppearance: $enumDecodeNullable(
     _$MediaListWithOneImageAppearanceEnumMap,
     json['mediaListWithOneImageAppearance'],
@@ -228,6 +229,7 @@ Map<String, dynamic> _$GeneralSettingsToJson(
   'alwaysExpandMediaInSubNote': instance.alwaysExpandMediaInSubNote,
   'mergeReactionsByName': instance.mergeReactionsByName,
   'alwaysShowAllReactions': instance.alwaysShowAllReactions,
+  'showSoftWordMutedWord': instance.showSoftWordMutedWord,
   'mediaListWithOneImageAppearance':
       ?_$MediaListWithOneImageAppearanceEnumMap[instance
           .mediaListWithOneImageAppearance],

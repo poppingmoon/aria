@@ -696,6 +696,14 @@ class Translations$aria$en_US {
 		const TextSpan(text: ' said something'),
 	]);
 
+	/// en-US: '{name} said something about "{word}"'
+	TextSpan userSaysSomethingAbout({required InlineSpan name, required InlineSpan word}) => TextSpan(children: [
+		name,
+		const TextSpan(text: ' said something about "'),
+		word,
+		const TextSpan(text: '"'),
+	]);
+
 	/// en-US: 'Post by {name} contains sensitive content'
 	TextSpan userSaysSomethingSensitive({required InlineSpan name}) => TextSpan(children: [
 		const TextSpan(text: 'Post by '),

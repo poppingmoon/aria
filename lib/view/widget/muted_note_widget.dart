@@ -11,15 +11,22 @@ class const MutedNoteWidget({
   super.key,
   required final Account account,
   required final Note note,
+  final String? mutedWord,
   final void Function()? onTap,
   final Color? backgroundColor,
   final BorderRadiusGeometry? borderRadius,
 }) extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final (verticalPadding, horizontalPadding, noteBackgroundColor) = ref.watch(
+    final (
+      showMutedWord,
+      verticalPadding,
+      horizontalPadding,
+      noteBackgroundColor,
+    ) = ref.watch(
       generalSettingsNotifierProvider.select(
         (settings) => (
+          settings.showSoftWordMutedWord,
           settings.noteVerticalPadding,
           settings.noteHorizontalPadding,
           switch (note.visibility) {
@@ -52,7 +59,12 @@ class const MutedNoteWidget({
               account: account,
               user: note.user,
               builder: (context, span) => Text.rich(
-                t.aria.userSaysSomething(name: span),
+                showMutedWord && mutedWord != null
+                    ? t.aria.userSaysSomethingAbout(
+                        name: span,
+                        word: TextSpan(text: mutedWord),
+                      )
+                    : t.aria.userSaysSomething(name: span),
                 style: TextStyle(
                   color: theme.colorScheme.onSurface.withValues(alpha: 0.7),
                 ),

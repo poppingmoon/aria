@@ -12,8 +12,9 @@ part of 'check_word_mute_provider.dart';
 @ProviderFor(checkWordMute)
 final checkWordMuteProvider = CheckWordMuteFamily._();
 
-final class CheckWordMuteProvider extends $FunctionalProvider<bool, bool, bool>
-    with $Provider<bool> {
+final class CheckWordMuteProvider
+    extends $FunctionalProvider<String?, String?, String?>
+    with $Provider<String?> {
   CheckWordMuteProvider._({
     required CheckWordMuteFamily super.from,
     required (Account, String, {bool hardMute}) super.argument,
@@ -37,11 +38,11 @@ final class CheckWordMuteProvider extends $FunctionalProvider<bool, bool, bool>
 
   @$internal
   @override
-  $ProviderElement<bool> $createElement($ProviderPointer pointer) =>
+  $ProviderElement<String?> $createElement($ProviderPointer pointer) =>
       $ProviderElement(pointer);
 
   @override
-  bool create(Ref ref) {
+  String? create(Ref ref) {
     final argument = this.argument as (Account, String, {bool hardMute});
     return checkWordMute(
       ref,
@@ -52,10 +53,10 @@ final class CheckWordMuteProvider extends $FunctionalProvider<bool, bool, bool>
   }
 
   /// {@macro riverpod.override_with_value}
-  Override overrideWithValue(bool value) {
+  Override overrideWithValue(String? value) {
     return $ProviderOverride(
       origin: this,
-      providerOverride: $SyncValueProvider<bool>(value),
+      providerOverride: $SyncValueProvider<String?>(value),
     );
   }
 
@@ -70,10 +71,11 @@ final class CheckWordMuteProvider extends $FunctionalProvider<bool, bool, bool>
   }
 }
 
-String _$checkWordMuteHash() => r'53cbec82ba9df22491efc497b7f2ba094d33bd52';
+String _$checkWordMuteHash() => r'f0d874d3b0ca158110728fdbd439a5a517c4af9a';
 
 final class CheckWordMuteFamily extends $Family
-    with $FunctionalFamilyOverride<bool, (Account, String, {bool hardMute})> {
+    with
+        $FunctionalFamilyOverride<String?, (Account, String, {bool hardMute})> {
   CheckWordMuteFamily._()
     : super(
         retry: null,

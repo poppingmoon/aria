@@ -78,6 +78,7 @@ class const GeneralSettings({
   final bool alwaysExpandMediaInSubNote = false,
   final bool mergeReactionsByName = false,
   final bool alwaysShowAllReactions = false,
+  final bool showSoftWordMutedWord = false,
   final MediaListWithOneImageAppearance? mediaListWithOneImageAppearance,
   final BoxFit thumbnailBoxFit = BoxFit.contain,
   final String? fontFamily,

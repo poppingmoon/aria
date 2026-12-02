@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 import '../model/account.dart';
@@ -7,9 +9,14 @@ part 'mute_provider.g.dart';
 
 final _regExpRegExp = RegExp(r'^\/(.+)\/(.*)$');
 
-@Riverpod(keepAlive: true)
+@riverpod
 ({List<String> keywords, List<List<String>> filters, List<RegExp> regExps})
 mute(Ref ref, Account account, {bool hardMute = false}) {
+  final link = ref.keepAlive();
+  Timer? timer;
+  ref.onCancel(() => timer = Timer(const Duration(minutes: 1), link.close));
+  ref.onResume(() => timer?.cancel());
+  ref.onDispose(() => timer?.cancel());
   final mutedWords = ref.watch(
     mutedWordsNotifierProvider(account, hardMute: hardMute),
   );

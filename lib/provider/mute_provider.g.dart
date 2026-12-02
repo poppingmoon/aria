@@ -45,7 +45,7 @@ final class MuteProvider
   }) : super(
          retry: null,
          name: r'muteProvider',
-         isAutoDispose: false,
+         isAutoDispose: true,
          dependencies: null,
          $allTransitiveDependencies: null,
        );
@@ -103,7 +103,7 @@ final class MuteProvider
   }
 }
 
-String _$muteHash() => r'b413760bd4ded9a85a8747d2116ba259134e365d';
+String _$muteHash() => r'e966a62ad7d8a5d91e1167226c23024bbc48e480';
 
 final class MuteFamily extends $Family
     with
@@ -121,7 +121,7 @@ final class MuteFamily extends $Family
         name: r'muteProvider',
         dependencies: null,
         $allTransitiveDependencies: null,
-        isAutoDispose: false,
+        isAutoDispose: true,
       );
 
   MuteProvider call(Account account, {bool hardMute = false}) =>

@@ -225,6 +225,11 @@ class GeneralSettingsNotifier extends _$GeneralSettingsNotifier {
     await _save();
   }
 
+  Future<void> setShowSoftWordMutedWord(bool showSoftWordMutedWord) async {
+    state = state.copyWith(showSoftWordMutedWord: showSoftWordMutedWord);
+    await _save();
+  }
+
   Future<void> setMediaListWithOneImageAppearance(
     MediaListWithOneImageAppearance? mediaListWithOneImageAppearance,
   ) async {

@@ -221,6 +221,55 @@ void main() {
       await tester.pumpAndSettle();
       expect(find.text('this note should be muted'), findsOne);
     });
+
+    testWidgets('should not show the muted word by default', (tester) async {
+      const account = Account(host: 'misskey.tld', username: 'testuser');
+      final note = dummyNote.copyWith(
+        id: 'test',
+        text: 'this note should be muted',
+        user: const UserLite(id: '', username: 'testuser2'),
+      );
+      await setupWidget(
+        tester,
+        account: account,
+        noteId: note.id,
+        i: dummyMeDetailed.copyWith(
+          id: 'testuser',
+          mutedWords: const [
+            MuteWord(content: ['mute']),
+          ],
+        ),
+        overrides: [
+          noteNotifierProvider(account, note.id).overrideWithValue(note),
+        ],
+      );
+      expect(find.textContaining('"mute"'), findsNothing);
+    });
+
+    testWidgets('should show the muted word if enabled', (tester) async {
+      const account = Account(host: 'misskey.tld', username: 'testuser');
+      final note = dummyNote.copyWith(
+        id: 'test',
+        text: 'this note should be muted',
+        user: const UserLite(id: '', username: 'testuser2'),
+      );
+      await setupWidget(
+        tester,
+        account: account,
+        noteId: note.id,
+        generalSettings: const GeneralSettings(showSoftWordMutedWord: true),
+        i: dummyMeDetailed.copyWith(
+          id: 'testuser',
+          mutedWords: const [
+            MuteWord(content: ['mute']),
+          ],
+        ),
+        overrides: [
+          noteNotifierProvider(account, note.id).overrideWithValue(note),
+        ],
+      );
+      expect(find.textContaining('"mute"'), findsOne);
+    });
   });
 
   group('background', () {
