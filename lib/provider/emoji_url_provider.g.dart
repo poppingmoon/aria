@@ -33,7 +33,7 @@ final class EmojiUrlProvider
   }) : super(
          retry: null,
          name: r'emojiUrlProvider',
-         isAutoDispose: false,
+         isAutoDispose: true,
          dependencies: null,
          $allTransitiveDependencies: null,
        );
@@ -93,7 +93,7 @@ final class EmojiUrlProvider
   }
 }
 
-String _$emojiUrlHash() => r'587be2efdd6269a8ca1fe26ef8484eab03280ded';
+String _$emojiUrlHash() => r'a87a6ef6c4d79c92e19df8bef2def35af66289aa';
 
 final class EmojiUrlFamily extends $Family
     with
@@ -107,7 +107,7 @@ final class EmojiUrlFamily extends $Family
         name: r'emojiUrlProvider',
         dependencies: null,
         $allTransitiveDependencies: null,
-        isAutoDispose: false,
+        isAutoDispose: true,
       );
 
   EmojiUrlProvider call(
