@@ -20,7 +20,7 @@ final class EmojiProvider extends $FunctionalProvider<Emoji?, Emoji?, Emoji?>
   }) : super(
          retry: null,
          name: r'emojiProvider',
-         isAutoDispose: false,
+         isAutoDispose: true,
          dependencies: null,
          $allTransitiveDependencies: null,
        );
@@ -65,7 +65,7 @@ final class EmojiProvider extends $FunctionalProvider<Emoji?, Emoji?, Emoji?>
   }
 }
 
-String _$emojiHash() => r'4e77e11f3cca2b80ad4a5598ee5033f47c7dc3d6';
+String _$emojiHash() => r'b6f43c326a3d3bb9b6285f05e80b136d83f87b45';
 
 final class EmojiFamily extends $Family
     with $FunctionalFamilyOverride<Emoji?, (String, String)> {
@@ -75,7 +75,7 @@ final class EmojiFamily extends $Family
         name: r'emojiProvider',
         dependencies: null,
         $allTransitiveDependencies: null,
-        isAutoDispose: false,
+        isAutoDispose: true,
       );
 
   EmojiProvider call(String host, String code) =>

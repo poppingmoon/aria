@@ -6,7 +6,7 @@ import 'emojis_notifier_provider.dart';
 
 part 'emoji_provider.g.dart';
 
-@Riverpod(keepAlive: true)
+@riverpod
 Emoji? emoji(Ref ref, String host, String code) {
   assert(code.startsWith(':') && code.endsWith(':'));
   final name = code.substring(1, code.length - 1).replaceAll('@.', '');
