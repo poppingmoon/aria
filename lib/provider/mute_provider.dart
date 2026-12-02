@@ -1,30 +1,26 @@
-import 'package:aho_corasick/aho_corasick.dart';
 import 'package:misskey_dart/misskey_dart.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
-import 'aho_corasick_provider.dart';
-
 part 'mute_provider.g.dart';
 
+final _regExpRegExp = RegExp(r'^\/(.+)\/(.*)$');
+
 @Riverpod(keepAlive: true)
-(AhoCorasick, List<List<String>>, List<RegExp>) mute(
-  Ref ref,
-  List<MuteWord> mutedWords,
-) {
-  final acable = <String>[];
-  final unacable = <List<String>>[];
+({List<String> keywords, List<List<String>> filters, List<RegExp> regExps})
+mute(Ref ref, List<MuteWord> mutedWords) {
+  final keywords = <String>[];
+  final filters = <List<String>>[];
   final regExps = <RegExp>[];
   for (final muteWord in mutedWords) {
-    if (muteWord case MuteWord(:final content?)) {
+    if (muteWord.content case final content?) {
       if (content.length == 1) {
-        acable.add(content.single);
+        keywords.add(content.single);
       } else {
-        unacable.add(content);
+        filters.add(content);
       }
     }
-    if (muteWord case MuteWord(:final regExp?)) {
-      final regExpAndFlags = RegExp(r'^\/(.+)\/(.*)$').firstMatch(regExp);
-      if (regExpAndFlags != null) {
+    if (muteWord.regExp case final regExp?) {
+      if (_regExpRegExp.firstMatch(regExp) case final regExpAndFlags?) {
         try {
           final flags = regExpAndFlags[2] ?? '';
           regExps.add(
@@ -40,6 +36,6 @@ part 'mute_provider.g.dart';
       }
     }
   }
-  final ac = ref.watch(ahoCorasickProvider(acable));
-  return (ac, unacable, regExps);
+
+  return (keywords: keywords, filters: filters, regExps: regExps);
 }

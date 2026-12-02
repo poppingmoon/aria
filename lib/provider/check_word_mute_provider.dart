@@ -33,13 +33,11 @@ bool checkWordMute(
   final mutedWords = ref.watch(
     mutedWordsNotifierProvider(account, hardMute: hardMute),
   );
-  final (ac, filters, regExps) = ref.watch(muteProvider(mutedWords));
-  if (ac.firstMatch(text) != null) {
+  final (:keywords, :filters, :regExps) = ref.watch(muteProvider(mutedWords));
+  if (keywords.any(text.contains)) {
     return true;
   }
-  if (filters.any(
-    (filter) => filter.every((keyword) => text.contains(keyword)),
-  )) {
+  if (filters.any((filter) => filter.every(text.contains))) {
     return true;
   }
   return regExps.any((regExp) => regExp.hasMatch(text));

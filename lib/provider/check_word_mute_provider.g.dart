@@ -70,7 +70,7 @@ final class CheckWordMuteProvider extends $FunctionalProvider<bool, bool, bool>
   }
 }
 
-String _$checkWordMuteHash() => r'1aa9ce3b99d3dc57e590ac6de383c8d46ac89b56';
+String _$checkWordMuteHash() => r'c3bada25d988e7950ff21c31c81d20c411f9f930';
 
 final class CheckWordMuteFamily extends $Family
     with $FunctionalFamilyOverride<bool, (Account, String, {bool hardMute})> {
