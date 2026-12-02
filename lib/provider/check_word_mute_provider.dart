@@ -2,7 +2,6 @@ import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 import '../model/account.dart';
 import 'mute_provider.dart';
-import 'muted_words_notifier_provider.dart';
 import 'note_notifier_provider.dart';
 
 part 'check_word_mute_provider.g.dart';
@@ -30,10 +29,9 @@ bool checkWordMute(
   if (text.isEmpty) {
     return false;
   }
-  final mutedWords = ref.watch(
-    mutedWordsNotifierProvider(account, hardMute: hardMute),
+  final (:keywords, :filters, :regExps) = ref.watch(
+    muteProvider(account, hardMute: hardMute),
   );
-  final (:keywords, :filters, :regExps) = ref.watch(muteProvider(mutedWords));
   if (keywords.any(text.contains)) {
     return true;
   }

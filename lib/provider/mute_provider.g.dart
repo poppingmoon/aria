@@ -41,7 +41,7 @@ final class MuteProvider
         > {
   MuteProvider._({
     required MuteFamily super.from,
-    required List<MuteWord> super.argument,
+    required (Account, {bool hardMute}) super.argument,
   }) : super(
          retry: null,
          name: r'muteProvider',
@@ -57,7 +57,7 @@ final class MuteProvider
   String toString() {
     return r'muteProvider'
         ''
-        '($argument)';
+        '$argument';
   }
 
   @$internal
@@ -70,8 +70,8 @@ final class MuteProvider
   @override
   ({List<List<String>> filters, List<String> keywords, List<RegExp> regExps})
   create(Ref ref) {
-    final argument = this.argument as List<MuteWord>;
-    return mute(ref, argument);
+    final argument = this.argument as (Account, {bool hardMute});
+    return mute(ref, argument.$1, hardMute: argument.hardMute);
   }
 
   /// {@macro riverpod.override_with_value}
@@ -103,7 +103,7 @@ final class MuteProvider
   }
 }
 
-String _$muteHash() => r'16e0bf8af1967e3956f404a54ea329a3b38ccfa3';
+String _$muteHash() => r'b413760bd4ded9a85a8747d2116ba259134e365d';
 
 final class MuteFamily extends $Family
     with
@@ -113,7 +113,7 @@ final class MuteFamily extends $Family
             List<String> keywords,
             List<RegExp> regExps,
           }),
-          List<MuteWord>
+          (Account, {bool hardMute})
         > {
   MuteFamily._()
     : super(
@@ -124,8 +124,8 @@ final class MuteFamily extends $Family
         isAutoDispose: false,
       );
 
-  MuteProvider call(List<MuteWord> mutedWords) =>
-      MuteProvider._(argument: mutedWords, from: this);
+  MuteProvider call(Account account, {bool hardMute = false}) =>
+      MuteProvider._(argument: (account, hardMute: hardMute), from: this);
 
   @override
   String toString() => r'muteProvider';

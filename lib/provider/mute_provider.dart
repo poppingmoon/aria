@@ -1,5 +1,7 @@
-import 'package:misskey_dart/misskey_dart.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
+
+import '../model/account.dart';
+import 'muted_words_notifier_provider.dart';
 
 part 'mute_provider.g.dart';
 
@@ -7,7 +9,11 @@ final _regExpRegExp = RegExp(r'^\/(.+)\/(.*)$');
 
 @Riverpod(keepAlive: true)
 ({List<String> keywords, List<List<String>> filters, List<RegExp> regExps})
-mute(Ref ref, List<MuteWord> mutedWords) {
+mute(Ref ref, Account account, {bool hardMute = false}) {
+  final mutedWords = ref.watch(
+    mutedWordsNotifierProvider(account, hardMute: hardMute),
+  );
+
   final keywords = <String>[];
   final filters = <List<String>>[];
   final regExps = <RegExp>[];
