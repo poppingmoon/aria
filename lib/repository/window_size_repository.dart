@@ -1,5 +1,4 @@
-import 'dart:ui';
-
+import 'package:nativeapi/nativeapi.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 class const WindowSizeRepository(final SharedPreferencesWithCache prefs) {
@@ -15,7 +14,7 @@ class const WindowSizeRepository(final SharedPreferencesWithCache prefs) {
     final width = prefs.getDouble(_widthKey);
     final height = prefs.getDouble(_heightKey);
     if (width != null && height != null) {
-      return Size(width, height);
+      return Size(width: width, height: height);
     } else {
       return null;
     }

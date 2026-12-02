@@ -94,6 +94,11 @@ jobs:
       - name: Get dependencies
         run: flutter pub get
 
+      - name: Install packages
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libgtk-3-dev
+
       - name: Test
         run: flutter test
 
@@ -159,7 +164,7 @@ jobs:
       - name: Sort i18n files
         run: |
           for file in $(ls lib/i18n/aria/*.i18n.yaml); do
-            dart run script/sort_yaml.dart $file
+            dart script/sort_yaml.dart $file
           done
 
       - name: Suggest changes

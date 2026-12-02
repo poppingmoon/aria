@@ -3,7 +3,6 @@ import 'dart:convert';
 import 'dart:io';
 import 'dart:ui';
 
-import 'package:async/async.dart';
 import 'package:collection/collection.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
@@ -27,10 +26,6 @@ import 'constant/shortcuts.dart';
 import 'extension/app_locale_utils_extension.dart';
 import 'extension/user_extension.dart';
 import 'gen/assets.gen.dart';
-import 'hook/on_window_move_hook.dart';
-import 'hook/on_window_moved_hook.dart';
-import 'hook/on_window_resize_hook.dart';
-import 'hook/on_window_resized_hook.dart';
 import 'i18n/strings.g.dart';
 import 'model/account.dart';
 import 'model/id.dart';
@@ -45,8 +40,6 @@ import 'provider/theme_data_provider.dart';
 import 'provider/unified_push_endpoint_notifier_provider.dart';
 import 'provider/user_ids_notifier_provider.dart';
 import 'provider/web_push_key_set_notifier_provider.dart';
-import 'provider/window_position_repository_provider.dart';
-import 'provider/window_size_repository_provider.dart';
 import 'repository/window_position_repository.dart';
 import 'repository/window_size_repository.dart';
 import 'router/router.dart';
@@ -116,17 +109,38 @@ void main() async {
       case TargetPlatform.linux ||
           TargetPlatform.macOS ||
           TargetPlatform.windows) {
-    await windowManager.ensureInitialized();
-    final size = WindowSizeRepository(prefs).getSize();
-    final position = WindowPositionRepository(prefs).getPosition();
-    final options = WindowOptions(size: size);
-    await windowManager.waitUntilReadyToShow(options, () async {
-      if (position != null) {
-        await windowManager.setPosition(position);
+    final window = WindowManager.instance.getCurrent();
+    if (window != null) {
+      final windowSizeRepository = WindowSizeRepository(prefs);
+      final size = windowSizeRepository.getSize();
+      if (size != null) {
+        window.setSize(size, false);
       }
-      await windowManager.show();
-      await windowManager.focus();
-    });
+      final windowPositionRepository = WindowPositionRepository(prefs);
+      final position = windowPositionRepository.getPosition();
+      if (position != null) {
+        window.position = position;
+      }
+      Timer? sizeTimer;
+      Timer? positionTimer;
+      window.addListener((event) {
+        switch (event) {
+          case WindowResizedEvent(:final newSize):
+            sizeTimer?.cancel();
+            sizeTimer = Timer(
+              const Duration(seconds: 1),
+              () => windowSizeRepository.setSize(newSize),
+            );
+          case WindowMovedEvent(:final newPosition):
+            positionTimer?.cancel();
+            positionTimer = Timer(
+              const Duration(seconds: 1),
+              () => windowPositionRepository.setPosition(newPosition),
+            );
+          default:
+        }
+      });
+    }
   }
   runApp(
     ProviderScope(
@@ -832,36 +846,6 @@ class const Aria({super.key}) extends HookConsumerWidget {
           if (state == AppLifecycleState.resumed) {
             ref.read(notificationSettingsRepositoryProvider).setBadgeCount(0);
           }
-        });
-      case TargetPlatform.linux:
-        final sizeTimer = useMemoized(
-          () => RestartableTimer(const Duration(seconds: 1), () async {
-            final size = await windowManager.getSize();
-            await ref.read(windowSizeRepositoryProvider).setSize(size);
-          }),
-          [],
-        );
-        final positionTimer = useMemoized(
-          () => RestartableTimer(const Duration(seconds: 1), () async {
-            final position = await windowManager.getPosition();
-            await ref
-                .read(windowPositionRepositoryProvider)
-                .setPosition(position);
-          }),
-          [],
-        );
-        useOnWindowResize(sizeTimer.reset);
-        useOnWindowMove(positionTimer.reset);
-      case TargetPlatform.macOS || TargetPlatform.windows:
-        useOnWindowResized(() async {
-          final size = await windowManager.getSize();
-          await ref.read(windowSizeRepositoryProvider).setSize(size);
-        });
-        useOnWindowMoved(() async {
-          final position = await windowManager.getPosition();
-          await ref
-              .read(windowPositionRepositoryProvider)
-              .setPosition(position);
         });
       default:
     }
