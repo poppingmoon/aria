@@ -239,11 +239,6 @@ class GeneralSettingsNotifier extends _$GeneralSettingsNotifier {
     await _save();
   }
 
-  Future<void> setEmojiStyle(EmojiStyle emojiStyle) async {
-    state = state.copyWith(emojiStyle: emojiStyle);
-    await _save();
-  }
-
   Future<void> setFontFamily(String? fontFamily) async {
     state = state.copyWith(fontFamily: fontFamily);
     await _save();
@@ -276,6 +271,11 @@ class GeneralSettingsNotifier extends _$GeneralSettingsNotifier {
 
   Future<void> setMathFontFamily(String? mathFontFamily) async {
     state = state.copyWith(mathFontFamily: mathFontFamily);
+    await _save();
+  }
+
+  Future<void> setEmojiStyle(EmojiStyle emojiStyle) async {
+    state = state.copyWith(emojiStyle: emojiStyle);
     await _save();
   }
 
