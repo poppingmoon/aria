@@ -83,7 +83,7 @@ class const NoteDetailedWidget({
       return MutedNoteWidget(
         account: account,
         note: note,
-        mutedWord: hardMuted ? null : mutedWord,
+        mutedWord: mutedWord,
         onTap: () => muted.value = false,
         backgroundColor: Colors.transparent,
       );

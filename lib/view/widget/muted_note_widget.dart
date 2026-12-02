@@ -55,20 +55,22 @@ class const MutedNoteWidget({
           ),
           child: SizedBox(
             width: double.infinity,
-            child: UsernameWidget(
-              account: account,
-              user: note.user,
-              builder: (context, span) => Text.rich(
-                showMutedWord && mutedWord != null
-                    ? t.aria.userSaysSomethingAbout(
-                        name: span,
-                        word: TextSpan(text: mutedWord),
-                      )
-                    : t.aria.userSaysSomething(name: span),
-                style: TextStyle(
-                  color: theme.colorScheme.onSurface.withValues(alpha: 0.7),
+            child: DefaultTextStyle(
+              style: TextStyle(
+                color: theme.colorScheme.onSurface.withValues(alpha: 0.7),
+              ),
+              child: UsernameWidget(
+                account: account,
+                user: note.user,
+                builder: (context, span) => Text.rich(
+                  showMutedWord && mutedWord != null
+                      ? t.aria.userSaysSomethingAbout(
+                          name: span,
+                          word: TextSpan(text: mutedWord),
+                        )
+                      : t.aria.userSaysSomething(name: span),
+                  textAlign: TextAlign.center,
                 ),
-                textAlign: TextAlign.center,
               ),
             ),
           ),
