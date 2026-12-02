@@ -3,7 +3,7 @@ import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 part 'date_format_provider.g.dart';
 
-@riverpod
+@Riverpod(keepAlive: true)
 DateFormat dateFormat(Ref ref, String? locale) {
   return DateFormat.yMd(locale).add_jms();
 }

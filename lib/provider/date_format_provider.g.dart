@@ -21,7 +21,7 @@ final class DateFormatProvider
   }) : super(
          retry: null,
          name: r'dateFormatProvider',
-         isAutoDispose: true,
+         isAutoDispose: false,
          dependencies: null,
          $allTransitiveDependencies: null,
        );
@@ -66,7 +66,7 @@ final class DateFormatProvider
   }
 }
 
-String _$dateFormatHash() => r'e0d02d64adb2850bbcee13db0798cc7f8dafd4b2';
+String _$dateFormatHash() => r'5c9bd65699febfe8931ce2365820e67691a55802';
 
 final class DateFormatFamily extends $Family
     with $FunctionalFamilyOverride<DateFormat, String?> {
@@ -76,7 +76,7 @@ final class DateFormatFamily extends $Family
         name: r'dateFormatProvider',
         dependencies: null,
         $allTransitiveDependencies: null,
-        isAutoDispose: true,
+        isAutoDispose: false,
       );
 
   DateFormatProvider call(String? locale) =>
