@@ -11,7 +11,6 @@ import '../../extension/text_style_extension.dart';
 import '../../i18n/strings.g.dart';
 import '../../model/account.dart';
 import '../../model/general_settings.dart';
-import '../../provider/average_color_provider.dart';
 import '../../provider/cache_manager_provider.dart';
 import '../../provider/data_saver_provider.dart';
 import '../../provider/general_settings_notifier_provider.dart';
@@ -19,6 +18,7 @@ import '../../provider/misskey_colors_provider.dart';
 import '../../provider/static_image_url_provider.dart';
 import '../../util/copy_text.dart';
 import '../../util/future_with_dialog.dart';
+import '../../util/get_average_color.dart';
 import '../../util/launch_url.dart';
 import '../../util/pretty_bytes.dart';
 import '../../util/show_toast.dart';
@@ -92,7 +92,7 @@ class const MediaCard({
         user?.avatarBlurhash,
       )) {
         (true, _) => theme.colorScheme.surfaceContainerLow,
-        (_, final blurHash?) => ref.watch(averageColorProvider(blurHash)),
+        (_, final blurHash?) => getAverageColor(blurHash),
         _ => theme.colorScheme.secondaryContainer,
       },
       clipBehavior: Clip.antiAlias,
