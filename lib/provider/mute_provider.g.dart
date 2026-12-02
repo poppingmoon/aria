@@ -103,7 +103,7 @@ final class MuteProvider
   }
 }
 
-String _$muteHash() => r'751b0be96d58316ed5bbb6b9b709ed7ae3e25503';
+String _$muteHash() => r'16e0bf8af1967e3956f404a54ea329a3b38ccfa3';
 
 final class MuteFamily extends $Family
     with

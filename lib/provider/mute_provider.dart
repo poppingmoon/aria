@@ -13,10 +13,15 @@ mute(Ref ref, List<MuteWord> mutedWords) {
   final regExps = <RegExp>[];
   for (final muteWord in mutedWords) {
     if (muteWord.content case final content?) {
-      if (content.length == 1) {
-        keywords.add(content.single);
-      } else {
-        filters.add(content);
+      final nonEmptyKeywords = content
+          .where((keyword) => keyword.isNotEmpty)
+          .toList();
+      if (nonEmptyKeywords.isNotEmpty) {
+        if (nonEmptyKeywords.length == 1) {
+          keywords.add(nonEmptyKeywords.single);
+        } else {
+          filters.add(nonEmptyKeywords);
+        }
       }
     }
     if (muteWord.regExp case final regExp?) {
