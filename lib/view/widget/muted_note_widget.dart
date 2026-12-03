@@ -55,7 +55,7 @@ class const MutedNoteWidget({
           ),
           child: SizedBox(
             width: double.infinity,
-            child: DefaultTextStyle(
+            child: DefaultTextStyle.merge(
               style: TextStyle(
                 color: theme.colorScheme.onSurface.withValues(alpha: 0.7),
               ),
