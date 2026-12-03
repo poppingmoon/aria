@@ -233,150 +233,146 @@ class const _ImagePage({
                 ],
               ),
             Expanded(
-              child: SizedBox.expand(
-                child: FittedBox(
-                  child: ClipRect(
-                    child: InteractiveViewer(
-                      transformationController: transformationController,
-                      panEnabled: mode == _Modes.move,
-                      scaleEnabled: mode == _Modes.move,
-                      onInteractionStart: (details) {
-                        switch (mode) {
-                          case _Modes.draw:
-                            poppedLayers.value = [];
+              child: LayoutBuilder(
+                builder: (context, constraints) => SizedBox.expand(
+                  child: InteractiveViewer(
+                    transformationController: transformationController,
+                    panEnabled: mode == _Modes.move,
+                    scaleEnabled: mode == _Modes.move,
+                    onInteractionStart: (details) {
+                      switch (mode) {
+                        case _Modes.draw:
+                          poppedLayers.value = [];
+                          ref
+                              .read(overlayLayersNotifierProvider.notifier)
+                              .add(
+                                DrawLayer(
+                                  offset: transformationController.toLayer(
+                                    details.localFocalPoint,
+                                    viewerSize: constraints.biggest,
+                                    backgroundSize: backgroundSize,
+                                  ),
+                                  color: drawColor.value,
+                                  strokeWidth: strokeWidth,
+                                ),
+                              );
+                        case _Modes.text:
+                          if (overlayLayers.firstOrNull is TextLayer) {
                             ref
                                 .read(overlayLayersNotifierProvider.notifier)
-                                .add(
-                                  DrawLayer(
-                                    offset: transformationController.toScene(
-                                      details.localFocalPoint,
-                                    ),
-                                    color: drawColor.value,
-                                    strokeWidth: strokeWidth,
+                                .setOffset(
+                                  0,
+                                  transformationController.toLayer(
+                                    details.localFocalPoint,
+                                    viewerSize: constraints.biggest,
+                                    backgroundSize: backgroundSize,
                                   ),
                                 );
-                          case _Modes.text:
-                            if (overlayLayers.firstOrNull is TextLayer) {
+                          }
+                        case _Modes.image || _Modes.emoji:
+                          if (overlayLayers.firstOrNull case ImageLayer(
+                            :final data,
+                          )) {
+                            if (images.value[data]?.size case final size?) {
                               ref
                                   .read(overlayLayersNotifierProvider.notifier)
                                   .setOffset(
                                     0,
-                                    transformationController.toScene(
+                                    transformationController.toLayer(
+                                          details.localFocalPoint,
+                                          viewerSize: constraints.biggest,
+                                          backgroundSize: backgroundSize,
+                                        ) -
+                                        Offset(size.width / 2, size.height / 2),
+                                  );
+                            }
+                          }
+                        default:
+                      }
+                    },
+                    onInteractionUpdate: (details) {
+                      switch (mode) {
+                        case _Modes.draw:
+                          if (overlayLayers.firstOrNull case DrawLayer(
+                            :final offsets,
+                            :final offset,
+                          )) {
+                            if (offsets.isEmpty || offsets.last != null) {
+                              ref
+                                  .read(overlayLayersNotifierProvider.notifier)
+                                  .setOffsets(0, [
+                                    ...offsets,
+                                    transformationController.toLayer(
+                                          details.localFocalPoint,
+                                          viewerSize: constraints.biggest,
+                                          backgroundSize: backgroundSize,
+                                        ) -
+                                        offset,
+                                  ]);
+                            }
+                          }
+                        case _Modes.text:
+                          if (overlayLayers.firstOrNull is TextLayer) {
+                            if (details.pointerCount == 2) {
+                              ref
+                                  .read(overlayLayersNotifierProvider.notifier)
+                                  .setScale(0, details.scale);
+                            } else {
+                              ref
+                                  .read(overlayLayersNotifierProvider.notifier)
+                                  .setOffset(
+                                    0,
+                                    transformationController.toLayer(
                                       details.localFocalPoint,
+                                      viewerSize: constraints.biggest,
+                                      backgroundSize: backgroundSize,
                                     ),
                                   );
                             }
-                          case _Modes.image || _Modes.emoji:
-                            if (overlayLayers.firstOrNull case ImageLayer(
-                              :final data,
-                            )) {
-                              if (images.value[data]?.size case final size?) {
-                                ref
-                                    .read(
-                                      overlayLayersNotifierProvider.notifier,
-                                    )
-                                    .setOffset(
-                                      0,
-                                      transformationController.toScene(
-                                            details.localFocalPoint,
-                                          ) -
-                                          Offset(
-                                            size.width / 2,
-                                            size.height / 2,
-                                          ),
-                                    );
-                              }
-                            }
-                          default:
-                        }
-                      },
-                      onInteractionUpdate: (details) {
-                        switch (mode) {
-                          case _Modes.draw:
-                            if (overlayLayers.firstOrNull case DrawLayer(
-                              :final offsets,
-                              :final offset,
-                            )) {
-                              if (offsets.isEmpty || offsets.last != null) {
-                                ref
-                                    .read(
-                                      overlayLayersNotifierProvider.notifier,
-                                    )
-                                    .setOffsets(0, [
-                                      ...offsets,
-                                      transformationController.toScene(
-                                            details.localFocalPoint,
-                                          ) -
-                                          offset,
-                                    ]);
-                              }
-                            }
-                          case _Modes.text:
-                            if (overlayLayers.firstOrNull is TextLayer) {
-                              if (details.pointerCount == 2) {
-                                ref
-                                    .read(
-                                      overlayLayersNotifierProvider.notifier,
-                                    )
-                                    .setScale(0, details.scale);
-                              } else {
-                                ref
-                                    .read(
-                                      overlayLayersNotifierProvider.notifier,
-                                    )
-                                    .setOffset(
-                                      0,
-                                      transformationController.toScene(
-                                        details.localFocalPoint,
-                                      ),
-                                    );
-                              }
-                            }
-                          case _Modes.image || _Modes.emoji:
-                            if (overlayLayers.firstOrNull case ImageLayer(
-                              :final data,
-                            )) {
-                              if (details.pointerCount == 2) {
-                                ref
-                                    .read(
-                                      overlayLayersNotifierProvider.notifier,
-                                    )
-                                    .setScale(0, details.scale);
-                              } else if (images.value[data]?.size
-                                  case final size?) {
-                                ref
-                                    .read(
-                                      overlayLayersNotifierProvider.notifier,
-                                    )
-                                    .setOffset(
-                                      0,
-                                      transformationController.toScene(
-                                            details.localFocalPoint,
-                                          ) -
-                                          Offset(
-                                            size.width / 2,
-                                            size.height / 2,
-                                          ),
-                                    );
-                              }
-                            }
-                          default:
-                        }
-                      },
-                      onInteractionEnd: (details) {
-                        if (mode == _Modes.draw) {
-                          if (overlayLayers.firstOrNull case DrawLayer(
-                            :final offsets,
-                          )) {
-                            ref
-                                .read(overlayLayersNotifierProvider.notifier)
-                                .setOffsets(0, [...offsets, null]);
                           }
+                        case _Modes.image || _Modes.emoji:
+                          if (overlayLayers.firstOrNull case ImageLayer(
+                            :final data,
+                          )) {
+                            if (details.pointerCount == 2) {
+                              ref
+                                  .read(overlayLayersNotifierProvider.notifier)
+                                  .setScale(0, details.scale);
+                            } else if (images.value[data]?.size
+                                case final size?) {
+                              ref
+                                  .read(overlayLayersNotifierProvider.notifier)
+                                  .setOffset(
+                                    0,
+                                    transformationController.toLayer(
+                                          details.localFocalPoint,
+                                          viewerSize: constraints.biggest,
+                                          backgroundSize: backgroundSize,
+                                        ) -
+                                        Offset(size.width / 2, size.height / 2),
+                                  );
+                            }
+                          }
+                        default:
+                      }
+                    },
+                    onInteractionEnd: (details) {
+                      if (mode == _Modes.draw) {
+                        if (overlayLayers.firstOrNull case DrawLayer(
+                          :final offsets,
+                        )) {
+                          ref
+                              .read(overlayLayersNotifierProvider.notifier)
+                              .setOffsets(0, [...offsets, null]);
                         }
-                      },
-                      child: CustomPaint(
-                        size: backgroundSize,
-                        painter: painter,
+                      }
+                    },
+                    child: FittedBox(
+                      child: ClipRect(
+                        child: CustomPaint(
+                          size: backgroundSize,
+                          painter: painter,
+                        ),
                       ),
                     ),
                   ),
@@ -684,5 +680,23 @@ class const _LayersPainter({
           oldDelegate.images,
           images,
         );
+  }
+}
+
+extension on TransformationController {
+  Offset toLayer(
+    Offset localPoint, {
+    required Size viewerSize,
+    required Size backgroundSize,
+  }) {
+    final scale = min(
+      viewerSize.width / backgroundSize.width,
+      viewerSize.height / backgroundSize.height,
+    );
+    final offset = Offset(
+      (viewerSize.width - backgroundSize.width * scale) / 2,
+      (viewerSize.height - backgroundSize.height * scale) / 2,
+    );
+    return (toScene(localPoint) - offset) / scale;
   }
 }
