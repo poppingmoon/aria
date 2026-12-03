@@ -225,6 +225,11 @@ class GeneralSettingsNotifier extends _$GeneralSettingsNotifier {
     await _save();
   }
 
+  Future<void> setShowSoftWordMutedWord(bool showSoftWordMutedWord) async {
+    state = state.copyWith(showSoftWordMutedWord: showSoftWordMutedWord);
+    await _save();
+  }
+
   Future<void> setMediaListWithOneImageAppearance(
     MediaListWithOneImageAppearance? mediaListWithOneImageAppearance,
   ) async {
@@ -236,11 +241,6 @@ class GeneralSettingsNotifier extends _$GeneralSettingsNotifier {
 
   Future<void> setThumbnailBoxFit(BoxFit thumbnailBoxFit) async {
     state = state.copyWith(thumbnailBoxFit: thumbnailBoxFit);
-    await _save();
-  }
-
-  Future<void> setEmojiStyle(EmojiStyle emojiStyle) async {
-    state = state.copyWith(emojiStyle: emojiStyle);
     await _save();
   }
 
@@ -276,6 +276,11 @@ class GeneralSettingsNotifier extends _$GeneralSettingsNotifier {
 
   Future<void> setMathFontFamily(String? mathFontFamily) async {
     state = state.copyWith(mathFontFamily: mathFontFamily);
+    await _save();
+  }
+
+  Future<void> setEmojiStyle(EmojiStyle emojiStyle) async {
+    state = state.copyWith(emojiStyle: emojiStyle);
     await _save();
   }
 

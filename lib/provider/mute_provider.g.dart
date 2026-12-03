@@ -15,18 +15,37 @@ final muteProvider = MuteFamily._();
 final class MuteProvider
     extends
         $FunctionalProvider<
-          (AhoCorasick, List<List<String>>, List<RegExp>),
-          (AhoCorasick, List<List<String>>, List<RegExp>),
-          (AhoCorasick, List<List<String>>, List<RegExp>)
+          ({
+            List<List<String>> filters,
+            List<String> keywords,
+            List<RegExp> regExps,
+          }),
+          ({
+            List<List<String>> filters,
+            List<String> keywords,
+            List<RegExp> regExps,
+          }),
+          ({
+            List<List<String>> filters,
+            List<String> keywords,
+            List<RegExp> regExps,
+          })
         >
-    with $Provider<(AhoCorasick, List<List<String>>, List<RegExp>)> {
+    with
+        $Provider<
+          ({
+            List<List<String>> filters,
+            List<String> keywords,
+            List<RegExp> regExps,
+          })
+        > {
   MuteProvider._({
     required MuteFamily super.from,
-    required List<MuteWord> super.argument,
+    required (Account, {bool hardMute}) super.argument,
   }) : super(
          retry: null,
          name: r'muteProvider',
-         isAutoDispose: false,
+         isAutoDispose: true,
          dependencies: null,
          $allTransitiveDependencies: null,
        );
@@ -38,30 +57,38 @@ final class MuteProvider
   String toString() {
     return r'muteProvider'
         ''
-        '($argument)';
+        '$argument';
   }
 
   @$internal
   @override
-  $ProviderElement<(AhoCorasick, List<List<String>>, List<RegExp>)>
+  $ProviderElement<
+    ({List<List<String>> filters, List<String> keywords, List<RegExp> regExps})
+  >
   $createElement($ProviderPointer pointer) => $ProviderElement(pointer);
 
   @override
-  (AhoCorasick, List<List<String>>, List<RegExp>) create(Ref ref) {
-    final argument = this.argument as List<MuteWord>;
-    return mute(ref, argument);
+  ({List<List<String>> filters, List<String> keywords, List<RegExp> regExps})
+  create(Ref ref) {
+    final argument = this.argument as (Account, {bool hardMute});
+    return mute(ref, argument.$1, hardMute: argument.hardMute);
   }
 
   /// {@macro riverpod.override_with_value}
   Override overrideWithValue(
-    (AhoCorasick, List<List<String>>, List<RegExp>) value,
+    ({List<List<String>> filters, List<String> keywords, List<RegExp> regExps})
+    value,
   ) {
     return $ProviderOverride(
       origin: this,
       providerOverride:
-          $SyncValueProvider<(AhoCorasick, List<List<String>>, List<RegExp>)>(
-            value,
-          ),
+          $SyncValueProvider<
+            ({
+              List<List<String>> filters,
+              List<String> keywords,
+              List<RegExp> regExps,
+            })
+          >(value),
     );
   }
 
@@ -76,13 +103,17 @@ final class MuteProvider
   }
 }
 
-String _$muteHash() => r'0641ba880aca46ee720b761708d188c922f2c91e';
+String _$muteHash() => r'e966a62ad7d8a5d91e1167226c23024bbc48e480';
 
 final class MuteFamily extends $Family
     with
         $FunctionalFamilyOverride<
-          (AhoCorasick, List<List<String>>, List<RegExp>),
-          List<MuteWord>
+          ({
+            List<List<String>> filters,
+            List<String> keywords,
+            List<RegExp> regExps,
+          }),
+          (Account, {bool hardMute})
         > {
   MuteFamily._()
     : super(
@@ -90,11 +121,11 @@ final class MuteFamily extends $Family
         name: r'muteProvider',
         dependencies: null,
         $allTransitiveDependencies: null,
-        isAutoDispose: false,
+        isAutoDispose: true,
       );
 
-  MuteProvider call(List<MuteWord> mutedWords) =>
-      MuteProvider._(argument: mutedWords, from: this);
+  MuteProvider call(Account account, {bool hardMute = false}) =>
+      MuteProvider._(argument: (account, hardMute: hardMute), from: this);
 
   @override
   String toString() => r'muteProvider';

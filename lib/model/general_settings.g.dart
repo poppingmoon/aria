@@ -56,6 +56,7 @@ GeneralSettings _$GeneralSettingsFromJson(
       json['alwaysExpandMediaInSubNote'] as bool? ?? false,
   mergeReactionsByName: json['mergeReactionsByName'] as bool? ?? false,
   alwaysShowAllReactions: json['alwaysShowAllReactions'] as bool? ?? false,
+  showSoftWordMutedWord: json['showSoftWordMutedWord'] as bool? ?? false,
   mediaListWithOneImageAppearance: $enumDecodeNullable(
     _$MediaListWithOneImageAppearanceEnumMap,
     json['mediaListWithOneImageAppearance'],
@@ -63,9 +64,6 @@ GeneralSettings _$GeneralSettingsFromJson(
   thumbnailBoxFit:
       $enumDecodeNullable(_$BoxFitEnumMap, json['thumbnailBoxFit']) ??
       BoxFit.contain,
-  emojiStyle:
-      $enumDecodeNullable(_$EmojiStyleEnumMap, json['emojiStyle']) ??
-      EmojiStyle.twemoji,
   fontFamily: json['fontFamily'] as String?,
   serifFontFamily: json['serifFontFamily'] as String?,
   monospaceFontFamily: json['monospaceFontFamily'] as String?,
@@ -73,6 +71,9 @@ GeneralSettings _$GeneralSettingsFromJson(
   fantasyFontFamily: json['fantasyFontFamily'] as String?,
   emojiFontFamily: json['emojiFontFamily'] as String?,
   mathFontFamily: json['mathFontFamily'] as String?,
+  emojiStyle:
+      $enumDecodeNullable(_$EmojiStyleEnumMap, json['emojiStyle']) ??
+      EmojiStyle.twemoji,
   fontSize: (json['fontSize'] as num?)?.toDouble() ?? defaultFontSize,
   lineHeight: (json['lineHeight'] as num?)?.toDouble() ?? defaultLineHeight,
   avatarScale: (json['avatarScale'] as num?)?.toDouble() ?? defaultAvatarScale,
@@ -228,11 +229,11 @@ Map<String, dynamic> _$GeneralSettingsToJson(
   'alwaysExpandMediaInSubNote': instance.alwaysExpandMediaInSubNote,
   'mergeReactionsByName': instance.mergeReactionsByName,
   'alwaysShowAllReactions': instance.alwaysShowAllReactions,
+  'showSoftWordMutedWord': instance.showSoftWordMutedWord,
   'mediaListWithOneImageAppearance':
       ?_$MediaListWithOneImageAppearanceEnumMap[instance
           .mediaListWithOneImageAppearance],
   'thumbnailBoxFit': _$BoxFitEnumMap[instance.thumbnailBoxFit]!,
-  'emojiStyle': _$EmojiStyleEnumMap[instance.emojiStyle]!,
   'fontFamily': ?instance.fontFamily,
   'serifFontFamily': ?instance.serifFontFamily,
   'monospaceFontFamily': ?instance.monospaceFontFamily,
@@ -240,6 +241,7 @@ Map<String, dynamic> _$GeneralSettingsToJson(
   'fantasyFontFamily': ?instance.fantasyFontFamily,
   'emojiFontFamily': ?instance.emojiFontFamily,
   'mathFontFamily': ?instance.mathFontFamily,
+  'emojiStyle': _$EmojiStyleEnumMap[instance.emojiStyle]!,
   'fontSize': instance.fontSize,
   'lineHeight': instance.lineHeight,
   'avatarScale': instance.avatarScale,

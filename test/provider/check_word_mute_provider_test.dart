@@ -27,17 +27,17 @@ void main() {
   const account = Account(host: 'misskey.tld', username: 'testuser');
 
   group('AhoCorasick mode', () {
-    test('should return false if mutedWords is empty', () {
+    test('should return null if mutedWords is empty', () {
       final container = setupContainer(
         account: account,
         i: dummyMeDetailed.copyWith(mutedWords: []),
         note: dummyNote.copyWith(text: 'foo'),
       );
       expect(container.read(noteNotifierProvider(account, '')), isNotNull);
-      expect(container.read(checkWordMuteProvider(account, '')), isFalse);
+      expect(container.read(checkWordMuteProvider(account, '')), isNull);
     });
 
-    test('should return true if mutedWords is not empty and text contains muted word', () {
+    test('should return muted word if mutedWords is not empty and text contains muted word', () {
       final container = setupContainer(
         account: account,
         i: dummyMeDetailed.copyWith(
@@ -48,10 +48,10 @@ void main() {
         note: dummyNote.copyWith(text: 'foo'),
       );
       expect(container.read(noteNotifierProvider(account, '')), isNotNull);
-      expect(container.read(checkWordMuteProvider(account, '')), isTrue);
+      expect(container.read(checkWordMuteProvider(account, '')), 'foo');
     });
 
-    test('should return false if mutedWords is not empty and text does not contain muted word', () {
+    test('should return null if mutedWords is not empty and text does not contain muted word', () {
       final container = setupContainer(
         account: account,
         i: dummyMeDetailed.copyWith(
@@ -62,10 +62,10 @@ void main() {
         note: dummyNote.copyWith(text: 'foo'),
       );
       expect(container.read(noteNotifierProvider(account, '')), isNotNull);
-      expect(container.read(checkWordMuteProvider(account, '')), isFalse);
+      expect(container.read(checkWordMuteProvider(account, '')), isNull);
     });
 
-    test('should return false when the note is written by me even if mutedWords is not empty and text contains muted word', () {
+    test('should return null when the note is written by me even if mutedWords is not empty and text contains muted word', () {
       final container = setupContainer(
         account: account,
         i: dummyMeDetailed.copyWith(
@@ -79,10 +79,10 @@ void main() {
         ),
       );
       expect(container.read(noteNotifierProvider(account, '')), isNotNull);
-      expect(container.read(checkWordMuteProvider(account, '')), isFalse);
+      expect(container.read(checkWordMuteProvider(account, '')), isNull);
     });
 
-    test('should return true if mutedWords is not empty and text contains muted word in CW', () {
+    test('should return muted word if mutedWords is not empty and text contains muted word in CW', () {
       final container = setupContainer(
         account: account,
         i: dummyMeDetailed.copyWith(
@@ -93,10 +93,10 @@ void main() {
         note: dummyNote.copyWith(text: 'foo', cw: 'bar'),
       );
       expect(container.read(noteNotifierProvider(account, '')), isNotNull);
-      expect(container.read(checkWordMuteProvider(account, '')), isTrue);
+      expect(container.read(checkWordMuteProvider(account, '')), 'bar');
     });
 
-    test('should return true if mutedWords is not empty and text contains muted word in both CW and text', () {
+    test('should return muted word if mutedWords is not empty and text contains muted word in both CW and text', () {
       final container = setupContainer(
         account: account,
         i: dummyMeDetailed.copyWith(
@@ -108,10 +108,10 @@ void main() {
         note: dummyNote.copyWith(text: 'foo', cw: 'bar'),
       );
       expect(container.read(noteNotifierProvider(account, '')), isNotNull);
-      expect(container.read(checkWordMuteProvider(account, '')), isTrue);
+      expect(container.read(checkWordMuteProvider(account, '')), 'foo');
     });
 
-    test('should return false if mutedWords is not empty and text does not contain muted word in both CW and text', () {
+    test('should return null if mutedWords is not empty and text does not contain muted word in both CW and text', () {
       final container = setupContainer(
         account: account,
         i: dummyMeDetailed.copyWith(
@@ -122,12 +122,12 @@ void main() {
         note: dummyNote.copyWith(text: 'foo', cw: 'bar'),
       );
       expect(container.read(noteNotifierProvider(account, '')), isNotNull);
-      expect(container.read(checkWordMuteProvider(account, '')), isFalse);
+      expect(container.read(checkWordMuteProvider(account, '')), isNull);
     });
   });
 
   group('normal mode', () {
-    test('should return false if text does not contain muted words', () {
+    test('should return null if text does not contain muted words', () {
       final container = setupContainer(
         account: account,
         i: dummyMeDetailed.copyWith(
@@ -138,10 +138,10 @@ void main() {
         note: dummyNote.copyWith(text: 'foo'),
       );
       expect(container.read(noteNotifierProvider(account, '')), isNotNull);
-      expect(container.read(checkWordMuteProvider(account, '')), isFalse);
+      expect(container.read(checkWordMuteProvider(account, '')), isNull);
     });
 
-    test('should return true if text contains muted words', () {
+    test('should return muted word if text contains muted words', () {
       final container = setupContainer(
         account: account,
         i: dummyMeDetailed.copyWith(
@@ -152,10 +152,10 @@ void main() {
         note: dummyNote.copyWith(text: 'foobar'),
       );
       expect(container.read(noteNotifierProvider(account, '')), isNotNull);
-      expect(container.read(checkWordMuteProvider(account, '')), isTrue);
+      expect(container.read(checkWordMuteProvider(account, '')), 'foo,bar');
     });
 
-    test('should return false when the note is written by me even if text contains muted words', () {
+    test('should return null when the note is written by me even if text contains muted words', () {
       final container = setupContainer(
         account: account,
         i: dummyMeDetailed.copyWith(
@@ -169,12 +169,12 @@ void main() {
         ),
       );
       expect(container.read(noteNotifierProvider(account, '')), isNotNull);
-      expect(container.read(checkWordMuteProvider(account, '')), isFalse);
+      expect(container.read(checkWordMuteProvider(account, '')), isNull);
     });
   });
 
   group('RegExp mode', () {
-    test('should return false if text does not contain muted words', () {
+    test('should return null if text does not contain muted words', () {
       final container = setupContainer(
         account: account,
         i: dummyMeDetailed.copyWith(
@@ -183,10 +183,10 @@ void main() {
         note: dummyNote.copyWith(text: 'foo'),
       );
       expect(container.read(noteNotifierProvider(account, '')), isNotNull);
-      expect(container.read(checkWordMuteProvider(account, '')), isFalse);
+      expect(container.read(checkWordMuteProvider(account, '')), isNull);
     });
 
-    test('should return true if text contains muted words', () {
+    test('should return muted word if text contains muted words', () {
       final container = setupContainer(
         account: account,
         i: dummyMeDetailed.copyWith(
@@ -195,10 +195,10 @@ void main() {
         note: dummyNote.copyWith(text: 'foobar'),
       );
       expect(container.read(noteNotifierProvider(account, '')), isNotNull);
-      expect(container.read(checkWordMuteProvider(account, '')), isTrue);
+      expect(container.read(checkWordMuteProvider(account, '')), '/bar/');
     });
 
-    test('should return false when the note is written by me even if text contains muted words', () {
+    test('should return null when the note is written by me even if text contains muted words', () {
       final container = setupContainer(
         account: account,
         i: dummyMeDetailed.copyWith(
@@ -209,10 +209,10 @@ void main() {
           user: dummyUserLite.copyWith(username: 'testuser'),
         ),
       );
-      expect(container.read(checkWordMuteProvider(account, '')), isFalse);
+      expect(container.read(checkWordMuteProvider(account, '')), isNull);
     });
 
-    test('should return true if ignoreCase flag is used and text contains muted words with different cases', () {
+    test('should return muted word if ignoreCase flag is used and text contains muted words with different cases', () {
       final container = setupContainer(
         account: account,
         i: dummyMeDetailed.copyWith(
@@ -220,7 +220,7 @@ void main() {
         ),
         note: dummyNote.copyWith(text: 'fooBar'),
       );
-      expect(container.read(checkWordMuteProvider(account, '')), isTrue);
+      expect(container.read(checkWordMuteProvider(account, '')), '/bar/i');
     });
   });
 }

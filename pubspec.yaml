@@ -7,7 +7,6 @@ environment:
   sdk: ">=3.14.0 <4.0.0"
 
 dependencies:
-  aho_corasick: ^2.0.0
   animated_image:
     git:
       url: https://github.com/poppingmoon/animated_image

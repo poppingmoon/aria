@@ -1,30 +1,44 @@
-import 'package:aho_corasick/aho_corasick.dart';
-import 'package:misskey_dart/misskey_dart.dart';
+import 'dart:async';
+
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
-import 'aho_corasick_provider.dart';
+import '../model/account.dart';
+import 'muted_words_notifier_provider.dart';
 
 part 'mute_provider.g.dart';
 
-@Riverpod(keepAlive: true)
-(AhoCorasick, List<List<String>>, List<RegExp>) mute(
-  Ref ref,
-  List<MuteWord> mutedWords,
-) {
-  final acable = <String>[];
-  final unacable = <List<String>>[];
+final _regExpRegExp = RegExp(r'^\/(.+)\/(.*)$');
+
+@riverpod
+({List<String> keywords, List<List<String>> filters, List<RegExp> regExps})
+mute(Ref ref, Account account, {bool hardMute = false}) {
+  final link = ref.keepAlive();
+  Timer? timer;
+  ref.onCancel(() => timer = Timer(const Duration(minutes: 1), link.close));
+  ref.onResume(() => timer?.cancel());
+  ref.onDispose(() => timer?.cancel());
+  final mutedWords = ref.watch(
+    mutedWordsNotifierProvider(account, hardMute: hardMute),
+  );
+
+  final keywords = <String>[];
+  final filters = <List<String>>[];
   final regExps = <RegExp>[];
   for (final muteWord in mutedWords) {
-    if (muteWord case MuteWord(:final content?)) {
-      if (content.length == 1) {
-        acable.add(content.single);
-      } else {
-        unacable.add(content);
+    if (muteWord.content case final content?) {
+      final nonEmptyKeywords = content
+          .where((keyword) => keyword.isNotEmpty)
+          .toList();
+      if (nonEmptyKeywords.isNotEmpty) {
+        if (nonEmptyKeywords.length == 1) {
+          keywords.add(nonEmptyKeywords.single);
+        } else {
+          filters.add(nonEmptyKeywords);
+        }
       }
     }
-    if (muteWord case MuteWord(:final regExp?)) {
-      final regExpAndFlags = RegExp(r'^\/(.+)\/(.*)$').firstMatch(regExp);
-      if (regExpAndFlags != null) {
+    if (muteWord.regExp case final regExp?) {
+      if (_regExpRegExp.firstMatch(regExp) case final regExpAndFlags?) {
         try {
           final flags = regExpAndFlags[2] ?? '';
           regExps.add(
@@ -40,6 +54,6 @@ part 'mute_provider.g.dart';
       }
     }
   }
-  final ac = ref.watch(ahoCorasickProvider(acable));
-  return (ac, unacable, regExps);
+
+  return (keywords: keywords, filters: filters, regExps: regExps);
 }

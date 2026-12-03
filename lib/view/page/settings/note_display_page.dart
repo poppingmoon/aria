@@ -588,31 +588,12 @@ class const NoteDisplayPage({super.key}) extends HookConsumerWidget {
                     child: Container(
                       margin: const EdgeInsets.symmetric(horizontal: 8.0),
                       width: maxContentWidth,
-                      child: ListTile(
-                        title: Text(t.misskey.emojiStyle),
-                        subtitle: Text(switch (settings.emojiStyle) {
-                          EmojiStyle.native => t.misskey.native,
-                          EmojiStyle.twemoji => 'Twemoji',
-                        }),
-                        trailing: const Icon(Icons.navigate_next),
-                        onTap: () async {
-                          final result = await showRadioDialog(
-                            context,
-                            title: Text(t.misskey.emojiStyle),
-                            values: EmojiStyle.values,
-                            initialValue: settings.emojiStyle,
-                            titleBuilder: (context, value) =>
-                                Text(switch (value) {
-                                  EmojiStyle.native => t.misskey.native,
-                                  EmojiStyle.twemoji => 'Twemoji',
-                                }),
-                          );
-                          if (result != null) {
-                            await ref
-                                .read(generalSettingsNotifierProvider.notifier)
-                                .setEmojiStyle(result);
-                          }
-                        },
+                      child: SwitchListTile(
+                        title: Text(t.misskey.showMutedWord),
+                        value: settings.showSoftWordMutedWord,
+                        onChanged: (value) => ref
+                            .read(generalSettingsNotifierProvider.notifier)
+                            .setShowSoftWordMutedWord(value),
                         shape: const RoundedRectangleBorder(
                           borderRadius: BorderRadius.vertical(
                             bottom: Radius.circular(8.0),
@@ -1050,6 +1031,38 @@ class const NoteDisplayPage({super.key}) extends HookConsumerWidget {
                             GoogleFonts.asMap()[settings.mathFontFamily]?.call(
                               textStyle: DefaultTextStyle.of(context).style,
                             ),
+                      ),
+                    ),
+                  ),
+                  Center(
+                    child: Container(
+                      margin: const EdgeInsets.symmetric(horizontal: 8.0),
+                      width: maxContentWidth,
+                      child: ListTile(
+                        title: Text(t.misskey.emojiStyle),
+                        subtitle: Text(switch (settings.emojiStyle) {
+                          EmojiStyle.native => t.misskey.native,
+                          EmojiStyle.twemoji => 'Twemoji',
+                        }),
+                        trailing: const Icon(Icons.navigate_next),
+                        onTap: () async {
+                          final result = await showRadioDialog(
+                            context,
+                            title: Text(t.misskey.emojiStyle),
+                            values: EmojiStyle.values,
+                            initialValue: settings.emojiStyle,
+                            titleBuilder: (context, value) =>
+                                Text(switch (value) {
+                                  EmojiStyle.native => t.misskey.native,
+                                  EmojiStyle.twemoji => 'Twemoji',
+                                }),
+                          );
+                          if (result != null) {
+                            await ref
+                                .read(generalSettingsNotifierProvider.notifier)
+                                .setEmojiStyle(result);
+                          }
+                        },
                       ),
                     ),
                   ),

@@ -77,20 +77,26 @@ class const NoteWidget({
       );
     }
     final hardMuted = ref.watch(
-      checkWordMuteProvider(account, appearNote.id, hardMute: true),
+      checkWordMuteProvider(
+        account,
+        appearNote.id,
+        hardMute: true,
+      ).select((mutedWord) => mutedWord != null),
     );
     if (hardMuted && withHardMute) {
       return HardMutedNoteWidget(borderRadius: borderRadius);
     }
-    final muted = useState(
-      hardMuted || ref.watch(checkWordMuteProvider(account, appearNote.id)),
-    );
+    final mutedWord = !hardMuted
+        ? ref.watch(checkWordMuteProvider(account, appearNote.id))
+        : null;
+    final muted = useState(hardMuted || mutedWord != null);
     if (muted.value) {
       return Padding(
         padding: margin,
         child: MutedNoteWidget(
           account: account,
           note: appearNote,
+          mutedWord: mutedWord,
           onTap: () => muted.value = false,
           borderRadius: borderRadius,
         ),

@@ -68,16 +68,22 @@ class const NoteDetailedWidget({
         backgroundColor: Colors.transparent,
       );
     }
-    final muted = useState(
-      ref.watch(checkWordMuteProvider(account, appearNote.id)) ||
-          ref.watch(
-            checkWordMuteProvider(account, appearNote.id, hardMute: true),
-          ),
+    final hardMuted = ref.watch(
+      checkWordMuteProvider(
+        account,
+        appearNote.id,
+        hardMute: true,
+      ).select((mutedWord) => mutedWord != null),
     );
+    final mutedWord = !hardMuted
+        ? ref.watch(checkWordMuteProvider(account, appearNote.id))
+        : null;
+    final muted = useState(hardMuted || mutedWord != null);
     if (muted.value) {
       return MutedNoteWidget(
         account: account,
         note: note,
+        mutedWord: mutedWord,
         onTap: () => muted.value = false,
         backgroundColor: Colors.transparent,
       );

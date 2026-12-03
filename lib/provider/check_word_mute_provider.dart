@@ -1,14 +1,14 @@
+import 'package:collection/collection.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 import '../model/account.dart';
 import 'mute_provider.dart';
-import 'muted_words_notifier_provider.dart';
 import 'note_notifier_provider.dart';
 
 part 'check_word_mute_provider.g.dart';
 
 @riverpod
-bool checkWordMute(
+String? checkWordMute(
   Ref ref,
   Account account,
   String noteId, {
@@ -17,7 +17,7 @@ bool checkWordMute(
   final note = ref.watch(noteNotifierProvider(account, noteId));
   if (note == null ||
       (note.user.username == account.username && note.user.host == null)) {
-    return false;
+    return null;
   }
   final text = [
     note.cw,
@@ -28,19 +28,27 @@ bool checkWordMute(
     note.renote?.text,
   ].nonNulls.join('\n');
   if (text.isEmpty) {
-    return false;
+    return null;
   }
-  final mutedWords = ref.watch(
-    mutedWordsNotifierProvider(account, hardMute: hardMute),
+  final (:keywords, :filters, :regExps) = ref.watch(
+    muteProvider(account, hardMute: hardMute),
   );
-  final (ac, filters, regExps) = ref.watch(muteProvider(mutedWords));
-  if (ac.firstMatch(text) != null) {
-    return true;
+  if (keywords.firstWhereOrNull(text.contains) case final keyword?) {
+    return keyword;
   }
-  if (filters.any(
-    (filter) => filter.every((keyword) => text.contains(keyword)),
-  )) {
-    return true;
+  if (filters.firstWhereOrNull((filter) => filter.every(text.contains))
+      case final filter?) {
+    return filter.join(',');
   }
-  return regExps.any((regExp) => regExp.hasMatch(text));
+  if (regExps.firstWhereOrNull((regExp) => regExp.hasMatch(text))
+      case final regExp?) {
+    return [
+      '/${regExp.pattern}/',
+      if (regExp.isMultiLine) 'm',
+      if (!regExp.isCaseSensitive) 'i',
+      if (regExp.isUnicode) 'u',
+      if (regExp.isDotAll) 's',
+    ].join();
+  }
+  return null;
 }
