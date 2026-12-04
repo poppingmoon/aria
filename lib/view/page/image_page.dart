@@ -1,6 +1,8 @@
+import 'dart:math';
 import 'dart:typed_data';
 import 'dart:ui';
 
+import 'package:collection/collection.dart';
 import 'package:file_picker/file_picker.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:go_router/go_router.dart';
@@ -26,7 +28,6 @@ import '../widget/emoji_picker.dart';
 import '../widget/error_message.dart';
 import '../widget/file_picker_sheet.dart';
 import '../widget/layers_sheet.dart';
-import '../widget/layers_viewer.dart';
 
 enum _Modes { move, crop, flip, rotate, draw, text, image, emoji }
 
@@ -74,6 +75,30 @@ class const _ImagePage({
   required final Uint8List data,
   required final Image image,
 }) extends HookConsumerWidget {
+  Future<Uint8List?> _exportImage({
+    required _LayersPainter painter,
+    required Size size,
+  }) async {
+    final recorder = PictureRecorder();
+    final canvas = Canvas(recorder);
+    painter.paint(canvas, size);
+    final picture = recorder.endRecording();
+    try {
+      final image = await picture.toImage(
+        size.width.toInt(),
+        size.height.toInt(),
+      );
+      try {
+        final byteData = await image.toByteData(format: ImageByteFormat.png);
+        return byteData?.buffer.asUint8List();
+      } finally {
+        image.dispose();
+      }
+    } finally {
+      picture.dispose();
+    }
+  }
+
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final images = useState({data: image});
@@ -81,6 +106,10 @@ class const _ImagePage({
     final backgroundSize =
         (images.value[backgroundLayer.value.data] ?? image).size;
     final overlayLayers = ref.watch(overlayLayersNotifierProvider);
+    final painter = _LayersPainter(
+      layers: [backgroundLayer.value, ...overlayLayers.reversed],
+      images: images.value,
+    );
     final poppedLayers = useState(<Layer>[]);
     useEffect(() {
       backgroundLayer.addListener(() async {
@@ -102,7 +131,6 @@ class const _ImagePage({
         }),
       );
     });
-    final layersViewerKey = useMemoized(() => GlobalKey<LayersViewerState>());
     final transformationController = useTransformationController();
     final selectedIndex = useState(0);
     final mode = _Modes.values[selectedIndex.value];
@@ -137,7 +165,7 @@ class const _ImagePage({
                 } else {
                   final data = await futureWithDialog(
                     context,
-                    layersViewerKey.currentState?.exportImage(),
+                    _exportImage(painter: painter, size: backgroundSize),
                   );
                   if (!context.mounted) return;
                   if (data != null) {
@@ -214,127 +242,150 @@ class const _ImagePage({
                 ],
               ),
             Expanded(
-              child: LayersViewer(
-                key: layersViewerKey,
-                layers: [backgroundLayer.value, ...overlayLayers.reversed],
-                images: images.value,
-                panEnabled: mode == _Modes.move,
-                scaleEnabled: mode == _Modes.move,
-                onInteractionStart: (details) {
-                  switch (mode) {
-                    case _Modes.draw:
-                      poppedLayers.value = [];
-                      ref
-                          .read(overlayLayersNotifierProvider.notifier)
-                          .add(
-                            DrawLayer(
-                              offset: transformationController.toScene(
-                                details.localFocalPoint,
-                              ),
-                              color: drawColor.value,
-                              strokeWidth: strokeWidth,
-                            ),
-                          );
-                    case _Modes.text:
-                      if (overlayLayers.firstOrNull is TextLayer) {
-                        ref
-                            .read(overlayLayersNotifierProvider.notifier)
-                            .setOffset(
-                              0,
-                              transformationController.toScene(
-                                details.localFocalPoint,
-                              ),
-                            );
-                      }
-                    case _Modes.image || _Modes.emoji:
-                      if (overlayLayers.firstOrNull case ImageLayer(
-                        :final data,
-                      )) {
-                        if (images.value[data]?.size case final size?) {
+              child: LayoutBuilder(
+                builder: (context, constraints) => SizedBox.expand(
+                  child: InteractiveViewer(
+                    transformationController: transformationController,
+                    panEnabled: mode == _Modes.move,
+                    scaleEnabled: mode == _Modes.move,
+                    onInteractionStart: (details) {
+                      switch (mode) {
+                        case _Modes.draw:
+                          poppedLayers.value = [];
                           ref
                               .read(overlayLayersNotifierProvider.notifier)
-                              .setOffset(
-                                0,
-                                transformationController.toScene(
-                                      details.localFocalPoint,
-                                    ) -
-                                    Offset(size.width / 2, size.height / 2),
-                              );
-                        }
-                      }
-                    default:
-                  }
-                },
-                onInteractionUpdate: (details) {
-                  switch (mode) {
-                    case _Modes.draw:
-                      if (overlayLayers.firstOrNull case DrawLayer(
-                        :final offsets,
-                        :final offset,
-                      )) {
-                        if (offsets.isEmpty || offsets.last != null) {
-                          ref
-                              .read(overlayLayersNotifierProvider.notifier)
-                              .setOffsets(0, [
-                                ...offsets,
-                                transformationController.toScene(
-                                      details.localFocalPoint,
-                                    ) -
-                                    offset,
-                              ]);
-                        }
-                      }
-                    case _Modes.text:
-                      if (overlayLayers.firstOrNull is TextLayer) {
-                        if (details.pointerCount == 2) {
-                          ref
-                              .read(overlayLayersNotifierProvider.notifier)
-                              .setScale(0, details.scale);
-                        } else {
-                          ref
-                              .read(overlayLayersNotifierProvider.notifier)
-                              .setOffset(
-                                0,
-                                transformationController.toScene(
-                                  details.localFocalPoint,
+                              .add(
+                                DrawLayer(
+                                  offset: transformationController.toLayer(
+                                    details.localFocalPoint,
+                                    viewerSize: constraints.biggest,
+                                    backgroundSize: backgroundSize,
+                                  ),
+                                  color: drawColor.value,
+                                  strokeWidth: strokeWidth,
                                 ),
                               );
-                        }
+                        case _Modes.text:
+                          if (overlayLayers.firstOrNull is TextLayer) {
+                            ref
+                                .read(overlayLayersNotifierProvider.notifier)
+                                .setOffset(
+                                  0,
+                                  transformationController.toLayer(
+                                    details.localFocalPoint,
+                                    viewerSize: constraints.biggest,
+                                    backgroundSize: backgroundSize,
+                                  ),
+                                );
+                          }
+                        case _Modes.image || _Modes.emoji:
+                          if (overlayLayers.firstOrNull case ImageLayer(
+                            :final data,
+                          )) {
+                            if (images.value[data]?.size case final size?) {
+                              ref
+                                  .read(overlayLayersNotifierProvider.notifier)
+                                  .setOffset(
+                                    0,
+                                    transformationController.toLayer(
+                                          details.localFocalPoint,
+                                          viewerSize: constraints.biggest,
+                                          backgroundSize: backgroundSize,
+                                        ) -
+                                        Offset(size.width / 2, size.height / 2),
+                                  );
+                            }
+                          }
+                        default:
                       }
-                    case _Modes.image || _Modes.emoji:
-                      if (overlayLayers.firstOrNull case ImageLayer(
-                        :final data,
-                      )) {
-                        if (details.pointerCount == 2) {
-                          ref
-                              .read(overlayLayersNotifierProvider.notifier)
-                              .setScale(0, details.scale);
-                        } else if (images.value[data]?.size case final size?) {
-                          ref
-                              .read(overlayLayersNotifierProvider.notifier)
-                              .setOffset(
-                                0,
-                                transformationController.toScene(
+                    },
+                    onInteractionUpdate: (details) {
+                      switch (mode) {
+                        case _Modes.draw:
+                          if (overlayLayers.firstOrNull case DrawLayer(
+                            :final offsets,
+                            :final offset,
+                          )) {
+                            if (offsets.isEmpty || offsets.last != null) {
+                              ref
+                                  .read(overlayLayersNotifierProvider.notifier)
+                                  .setOffsets(0, [
+                                    ...offsets,
+                                    transformationController.toLayer(
+                                          details.localFocalPoint,
+                                          viewerSize: constraints.biggest,
+                                          backgroundSize: backgroundSize,
+                                        ) -
+                                        offset,
+                                  ]);
+                            }
+                          }
+                        case _Modes.text:
+                          if (overlayLayers.firstOrNull is TextLayer) {
+                            if (details.pointerCount == 2) {
+                              ref
+                                  .read(overlayLayersNotifierProvider.notifier)
+                                  .setScale(0, details.scale);
+                            } else {
+                              ref
+                                  .read(overlayLayersNotifierProvider.notifier)
+                                  .setOffset(
+                                    0,
+                                    transformationController.toLayer(
                                       details.localFocalPoint,
-                                    ) -
-                                    Offset(size.width / 2, size.height / 2),
-                              );
+                                      viewerSize: constraints.biggest,
+                                      backgroundSize: backgroundSize,
+                                    ),
+                                  );
+                            }
+                          }
+                        case _Modes.image || _Modes.emoji:
+                          if (overlayLayers.firstOrNull case ImageLayer(
+                            :final data,
+                          )) {
+                            if (details.pointerCount == 2) {
+                              ref
+                                  .read(overlayLayersNotifierProvider.notifier)
+                                  .setScale(0, details.scale);
+                            } else if (images.value[data]?.size
+                                case final size?) {
+                              ref
+                                  .read(overlayLayersNotifierProvider.notifier)
+                                  .setOffset(
+                                    0,
+                                    transformationController.toLayer(
+                                          details.localFocalPoint,
+                                          viewerSize: constraints.biggest,
+                                          backgroundSize: backgroundSize,
+                                        ) -
+                                        Offset(size.width / 2, size.height / 2),
+                                  );
+                            }
+                          }
+                        default:
+                      }
+                    },
+                    onInteractionEnd: (details) {
+                      if (mode == _Modes.draw) {
+                        if (overlayLayers.firstOrNull case DrawLayer(
+                          :final offsets,
+                        )) {
+                          ref
+                              .read(overlayLayersNotifierProvider.notifier)
+                              .setOffsets(0, [...offsets, null]);
                         }
                       }
-                    default:
-                  }
-                },
-                onInteractionEnd: (details) {
-                  if (mode == _Modes.draw) {
-                    if (overlayLayers.firstOrNull case DrawLayer(
-                      :final offsets,
-                    )) {
-                      ref
-                          .read(overlayLayersNotifierProvider.notifier)
-                          .setOffsets(0, [...offsets, null]);
-                    }
-                  }
-                },
+                    },
+                    child: FittedBox(
+                      child: ClipRect(
+                        child: CustomPaint(
+                          size: backgroundSize,
+                          painter: painter,
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
               ),
             ),
           ],
@@ -386,7 +437,10 @@ class const _ImagePage({
                     ? backgroundLayer.value.data
                     : await futureWithDialog(
                             context,
-                            layersViewerKey.currentState?.exportImage(),
+                            _exportImage(
+                              painter: painter,
+                              size: backgroundSize,
+                            ),
                           ) ??
                           backgroundLayer.value.data;
                 if (!context.mounted) return;
@@ -403,7 +457,10 @@ class const _ImagePage({
                     ? backgroundLayer.value.data
                     : await futureWithDialog(
                             context,
-                            layersViewerKey.currentState?.exportImage(),
+                            _exportImage(
+                              painter: painter,
+                              size: backgroundSize,
+                            ),
                           ) ??
                           backgroundLayer.value.data;
                 if (!context.mounted) return;
@@ -417,7 +474,10 @@ class const _ImagePage({
                     ? backgroundLayer.value.data
                     : await futureWithDialog(
                             context,
-                            layersViewerKey.currentState?.exportImage(),
+                            _exportImage(
+                              painter: painter,
+                              size: backgroundSize,
+                            ),
                           ) ??
                           backgroundLayer.value.data;
                 if (!context.mounted) return;
@@ -542,5 +602,110 @@ class const _ImagePage({
         ),
       ),
     );
+  }
+}
+
+class const _LayersPainter({
+  required final List<Layer> layers,
+  required final Map<Uint8List, Image> images,
+}) extends CustomPainter {
+  @override
+  void paint(Canvas canvas, Size size) {
+    for (final layer in layers) {
+      canvas.save();
+      canvas.translate(layer.offset.dx, layer.offset.dy);
+      final image = layer is ImageLayer ? images[layer.data] : null;
+      if (image != null) {
+        canvas.translate(image.width / 2, image.height / 2);
+      }
+      canvas.rotate(layer.angle);
+      canvas.scale(layer.scale);
+      if (layer.flipX) {
+        canvas.scale(-1.0, 1.0);
+      }
+      if (image != null) {
+        canvas.translate(-image.width / 2, -image.height / 2);
+      }
+      switch (layer) {
+        case ImageLayer():
+          if (image != null) {
+            paintImage(
+              canvas: canvas,
+              rect: Rect.fromLTWH(
+                0.0,
+                0.0,
+                image.width.toDouble(),
+                image.height.toDouble(),
+              ),
+              opacity: layer.opacity,
+              image: image,
+              fit: BoxFit.cover,
+            );
+          }
+        case TextLayer():
+          final textPainter = TextPainter(
+            text: TextSpan(
+              text: layer.text,
+              style: TextStyle(
+                fontSize: max(size.width / 10.0, 22.0),
+                color: layer.color,
+                backgroundColor: layer.backgroundColor,
+              ),
+            ),
+            textAlign: TextAlign.center,
+            textDirection: TextDirection.ltr,
+          );
+          textPainter.layout();
+          final textOffset = Offset(
+            -textPainter.width / 2,
+            -textPainter.height / 2,
+          );
+          textPainter.paint(canvas, textOffset);
+        case DrawLayer():
+          final path = Path();
+          for (final offset in layer.offsets) {
+            if (offset == null) break;
+            path.lineTo(offset.dx, offset.dy);
+            path.moveTo(offset.dx, offset.dy);
+          }
+          canvas.drawPath(
+            path,
+            Paint()
+              ..color = layer.color ?? Colors.white
+              ..strokeWidth = layer.strokeWidth
+              ..style = PaintingStyle.stroke
+              ..strokeCap = StrokeCap.round,
+          );
+          path.close();
+      }
+      canvas.restore();
+    }
+  }
+
+  @override
+  bool shouldRepaint(covariant _LayersPainter oldDelegate) {
+    return !const ListEquality<Layer>().equals(oldDelegate.layers, layers) ||
+        !const MapEquality<Uint8List, Image>().equals(
+          oldDelegate.images,
+          images,
+        );
+  }
+}
+
+extension on TransformationController {
+  Offset toLayer(
+    Offset localPoint, {
+    required Size viewerSize,
+    required Size backgroundSize,
+  }) {
+    final scale = min(
+      viewerSize.width / backgroundSize.width,
+      viewerSize.height / backgroundSize.height,
+    );
+    final offset = Offset(
+      (viewerSize.width - backgroundSize.width * scale) / 2,
+      (viewerSize.height - backgroundSize.height * scale) / 2,
+    );
+    return (toScene(localPoint) - offset) / scale;
   }
 }
