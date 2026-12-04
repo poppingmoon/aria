@@ -82,12 +82,21 @@ class const _ImagePage({
     final recorder = PictureRecorder();
     final canvas = Canvas(recorder);
     painter.paint(canvas, size);
-    final image = await recorder.endRecording().toImage(
-      size.width.toInt(),
-      size.height.toInt(),
-    );
-    final byteData = await image.toByteData(format: ImageByteFormat.png);
-    return byteData?.buffer.asUint8List();
+    final picture = recorder.endRecording();
+    try {
+      final image = await picture.toImage(
+        size.width.toInt(),
+        size.height.toInt(),
+      );
+      try {
+        final byteData = await image.toByteData(format: ImageByteFormat.png);
+        return byteData?.buffer.asUint8List();
+      } finally {
+        image.dispose();
+      }
+    } finally {
+      picture.dispose();
+    }
   }
 
   @override
