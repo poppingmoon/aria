@@ -1,21 +1,20 @@
-import 'dart:ui';
-
+import 'package:nativeapi/nativeapi.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 class const WindowPositionRepository(final SharedPreferencesWithCache prefs) {
   static const _positionXKey = 'windowPositionX';
   static const _positionYKey = 'windowPositionY';
 
-  Future<void> setPosition(Offset offset) async {
-    await prefs.setDouble(_positionXKey, offset.dx);
-    await prefs.setDouble(_positionYKey, offset.dy);
+  Future<void> setPosition(Point point) async {
+    await prefs.setDouble(_positionXKey, point.x);
+    await prefs.setDouble(_positionYKey, point.y);
   }
 
-  Offset? getPosition() {
-    final dx = prefs.getDouble(_positionXKey);
-    final dy = prefs.getDouble(_positionYKey);
-    if (dx != null && dy != null) {
-      return Offset(dx, dy);
+  Point? getPosition() {
+    final x = prefs.getDouble(_positionXKey);
+    final y = prefs.getDouble(_positionYKey);
+    if (x != null && y != null) {
+      return Point(x: x, y: y);
     } else {
       return null;
     }

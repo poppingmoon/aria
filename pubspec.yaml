@@ -113,6 +113,7 @@ dependencies:
       ref: 98dc10f43523fba03c9fe1ed5bb2623bc707e883
   multi_split_view: ^3.6.2
   native_toolchain_rust: ^1.1.1
+  nativeapi: ^0.6.3
   package_info_plus: ^10.2.2
   path: ^1.9.1
   path_provider: ^2.1.6
@@ -136,12 +137,12 @@ dependencies:
   unifiedpush:
     git:
       url: https://github.com/poppingmoon/flutter-connector
-      ref: 6c901c0083c8eb2ace542590a77fbb9b7fc253c6
+      ref: e9a27348aae4337081b8e5cb5032761ae6429558
       path: unifiedpush
   unifiedpush_ui:
     git:
       url: https://github.com/poppingmoon/flutter-connector
-      ref: 6c901c0083c8eb2ace542590a77fbb9b7fc253c6
+      ref: e9a27348aae4337081b8e5cb5032761ae6429558
       path: unifiedpush_ui
   url_launcher: ^6.3.3
   uuid: ^4.6.0
@@ -154,7 +155,7 @@ dependencies:
       url: https://github.com/poppingmoon/webfont_list
       ref: e849c996c4d1690e1bca6486477e2154c7b91cbe
   webpush_encryption: ^1.0.1
-  window_manager: ^0.5.2
+  window_manager: ^0.7.2
 
 dev_dependencies:
   build_runner: ^2.16.2
@@ -200,6 +201,21 @@ dependency_overrides:
       url: https://github.com/poppingmoon/native
       ref: edf26c8eda0ab6c9cdb7d4bafbbb4e00003e0bcb
       path: pkgs/jni
+  unifiedpush_android:
+    git:
+      url: https://github.com/poppingmoon/flutter-connector
+      ref: e9a27348aae4337081b8e5cb5032761ae6429558
+      path: unifiedpush_android
+  unifiedpush_linux:
+    git:
+      url: https://github.com/poppingmoon/flutter-connector
+      ref: e9a27348aae4337081b8e5cb5032761ae6429558
+      path: unifiedpush_linux
+  unifiedpush_platform_interface:
+    git:
+      url: https://github.com/poppingmoon/flutter-connector
+      ref: e9a27348aae4337081b8e5cb5032761ae6429558
+      path: unifiedpush_platform_interface
   webcrypto:
     git:
       url: https://github.com/poppingmoon/webcrypto.dart
