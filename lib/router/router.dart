@@ -46,6 +46,7 @@ import '../view/page/misskey_games_page.dart';
 import '../view/page/note_page.dart';
 import '../view/page/notes_after_renotes_page.dart';
 import '../view/page/notifications_page.dart';
+import '../view/page/page/page_edit_page.dart';
 import '../view/page/page/page_page.dart';
 import '../view/page/page/pages_page.dart';
 import '../view/page/play/play_edit_page.dart';
@@ -590,11 +591,28 @@ GoRouter router(Ref ref) {
             ),
             routes: [
               GoRoute(
+                path: 'new',
+                builder: (_, state) => PageEditPage(
+                  account: Account.fromString(state.pathParameters['acct']!),
+                ),
+              ),
+              GoRoute(
                 path: ':pageId',
                 builder: (_, state) => PagePage(
                   account: Account.fromString(state.pathParameters['acct']!),
                   pageId: state.pathParameters['pageId'],
                 ),
+                routes: [
+                  GoRoute(
+                    path: 'edit',
+                    builder: (_, state) => PageEditPage(
+                      account: Account.fromString(
+                        state.pathParameters['acct']!,
+                      ),
+                      pageId: state.pathParameters['pageId'],
+                    ),
+                  ),
+                ],
               ),
             ],
           ),

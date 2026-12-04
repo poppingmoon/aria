@@ -2,6 +2,7 @@ import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:material_ui/material_ui.dart' hide Page;
 import 'package:misskey_dart/misskey_dart.dart' hide Clip;
 
+import '../../i18n/strings.g.dart';
 import '../../model/account.dart';
 import 'image_widget.dart';
 import 'mfm.dart';
@@ -34,6 +35,12 @@ class const PagePreview({
               ),
             ListTile(
               title: Text(page.title.isNotEmpty ? page.title : page.name),
+              trailing: page.visibility == PageVisibility.private
+                  ? Tooltip(
+                      message: t.misskey.private,
+                      child: const Icon(Icons.lock),
+                    )
+                  : null,
               subtitle: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [

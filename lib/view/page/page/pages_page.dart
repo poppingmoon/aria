@@ -1,3 +1,4 @@
+import 'package:go_router/go_router.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -35,6 +36,13 @@ class const PagesPage({super.key, required final Account account})
             ],
           ],
         ),
+        floatingActionButton: !account.isGuest
+            ? FloatingActionButton(
+                tooltip: t.misskey.pages_.newPage,
+                onPressed: () => context.push('/$account/pages/new'),
+                child: const Icon(Icons.add),
+              )
+            : null,
       ),
     );
   }

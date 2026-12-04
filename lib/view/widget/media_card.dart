@@ -40,6 +40,9 @@ class const MediaCard({
   required final int index,
   final User? user,
   final String? noteId,
+  final BorderRadius borderRadius = const BorderRadius.all(
+    Radius.circular(12.0),
+  ),
   final BoxFit fit = BoxFit.contain,
 }) extends HookConsumerWidget {
   @override
@@ -96,12 +99,12 @@ class const MediaCard({
         _ => theme.colorScheme.secondaryContainer,
       },
       clipBehavior: Clip.antiAlias,
-      shape: file.isSensitive && highlightSensitiveMedia
-          ? RoundedRectangleBorder(
-              side: BorderSide(color: colors.warn, width: 4.0),
-              borderRadius: BorderRadius.circular(16.0),
-            )
-          : null,
+      shape: RoundedRectangleBorder(
+        side: file.isSensitive && highlightSensitiveMedia
+            ? BorderSide(color: colors.warn, width: 4.0)
+            : BorderSide.none,
+        borderRadius: borderRadius,
+      ),
       margin: EdgeInsets.zero,
       child: Semantics(
         label: file.comment ?? file.name,

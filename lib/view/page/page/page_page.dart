@@ -54,7 +54,7 @@ class const PagePage({
   Widget _buildBlock(
     BuildContext context,
     Page page,
-    AbstractPageContent block, {
+    PageContent block, {
     String? serifFontFamily,
     bool topLevel = true,
   }) {
@@ -138,18 +138,17 @@ class const PagePage({
         } else {
           return NoteWidget(account: account, noteId: noteId);
         }
-      case AbstractPageContent(
-        type: PageContentType.button ||
-            PageContentType.condition ||
-            PageContentType.textarea ||
-            PageContentType.post ||
-            PageContentType.canvas ||
-            PageContentType.numberInput ||
-            PageContentType.textInput ||
-            PageContentType.switcher ||
-            PageContentType.radioButton ||
-            PageContentType.counter ||
-            PageContentType.textareaInput,
+      case PageUnknown(
+        type: 'button' ||
+            'if' ||
+            'textarea' ||
+            'post' ||
+            'canvas' ||
+            'numberInput' ||
+            'textInput' ||
+            'switch' ||
+            'radioButton' ||
+            'counter',
       ):
         return DecoratedBox(
           decoration: BoxDecoration(
@@ -209,6 +208,14 @@ class const PagePage({
         actions: [
           PopupMenuButton<void>(
             itemBuilder: (context) => [
+              if (page.value?.user case final user?
+                  when !account.isGuest && i?.id == user.id)
+                PopupMenuItem(
+                  onTap: () => context.push(
+                    '/$account/pages/${page.value?.id ?? pageId}/edit',
+                  ),
+                  child: Text(t.misskey.edit),
+                ),
               if (!account.isGuest)
                 PopupMenuItem(
                   onTap: () {
