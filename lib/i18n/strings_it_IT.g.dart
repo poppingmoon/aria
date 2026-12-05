@@ -277,7 +277,13 @@ class _Translations$aria$it_IT extends Translations$aria$en_US {
 	]);
 	@override TextSpan userSaysSomething({required InlineSpan name}) => TextSpan(children: [
 		name,
-		const TextSpan(text: ' ha detto qualcosa'),
+		const TextSpan(text: ' ha scritto qualcosa'),
+	]);
+	@override TextSpan userSaysSomethingAbout({required InlineSpan name, required InlineSpan word}) => TextSpan(children: [
+		name,
+		const TextSpan(text: ' ha anNotato qualcosa su "'),
+		word,
+		const TextSpan(text: '"'),
 	]);
 	@override TextSpan userSaysSomethingSensitive({required InlineSpan name}) => TextSpan(children: [
 		const TextSpan(text: 'Note da '),
@@ -473,7 +479,7 @@ class _Translations$misskey$it_IT extends Translations$misskey$en_US {
 	@override String get youCanCleanRemoteFilesCache => 'Puoi svuotare tutta la cache cliccando il bottone 🗑️ nella gestione file';
 	@override String get cacheRemoteSensitiveFiles => 'Copia nella cache locale i file espliciti remoti';
 	@override String get cacheRemoteSensitiveFilesDescription => 'Disattivando questa opzione, i file espliciti verranno richiesti direttamente all\'istanza remota senza essere salvati nel server locale.';
-	@override String get flagAsBot => 'Io sono un robot';
+	@override String get flagAsBot => 'Sono un robot';
 	@override String get flagAsBotDescription => 'Attiva questo campo se il profilo esegue principalmente operazioni automatiche. L\'attivazione segnala agli altri sviluppatori come comportarsi per evitare catene d’interazione infinite con altri bot. I sistemi interni di Misskey si adegueranno al fine di trattare questo profilo come bot.';
 	@override String get flagAsCat => 'MIIaaaoo!!! (Io sono un gatto è un romanzo del 1905, il primo dello scrittore giapponese Natsume Sōseki)';
 	@override String get flagAsCatDescription => 'Miaoo mia miao mi miao?';
@@ -1230,7 +1236,7 @@ class _Translations$misskey$it_IT extends Translations$misskey$en_US {
 	@override String get controlPanel => 'Pannello di controllo';
 	@override String get manageAccounts => 'Gestisci i profili';
 	@override String get makeReactionsPublic => 'Pubblicare la lista delle reazioni.';
-	@override String get makeReactionsPublicDescription => 'La lista delle reazioni che avete fatto è a disposizione di tutti.';
+	@override String get makeReactionsPublicDescription => 'Mostrare pubblicamente l\'elenco di reazioni';
 	@override String get classic => 'Classico';
 	@override String get muteThread => 'Silenziare conversazione';
 	@override String get unmuteThread => 'Riattiva la conversazione';
@@ -3098,17 +3104,17 @@ class _Translations$misskey$profile_$it_IT extends Translations$misskey$profile_
 	@override String get name => 'Nome';
 	@override String get username => 'Nome utente';
 	@override String get description => 'Biografia';
-	@override String get youCanIncludeHashtags => 'Puoi anche includere hashtag.';
+	@override String get youCanIncludeHashtags => 'Puoi anche includere hashtag e codici emoji';
 	@override String get metadata => 'Informazioni aggiuntive';
 	@override String get metadataEdit => 'Modifica informazioni aggiuntive';
-	@override String get metadataDescription => 'Puoi pubblicare fino a quattro informazioni aggiuntive sul profilo.';
+	@override String get metadataDescription => 'Poi aggiungere informazioni aggiuntive in un elenco "chiave" e "valore".';
 	@override String get metadataLabel => 'Etichetta';
 	@override String get metadataContent => 'Contenuto';
 	@override String get changeAvatar => 'Modifica immagine profilo';
 	@override String get changeBanner => 'Cambia intestazione';
 	@override String get verifiedLinkDescription => 'Come avere i collegamenti verificati: inserisci la URL ad una pagina che contiene un collegamento al tuo profilo.\nVedrai una spunta di conferma se, in quella pagina, il collegamento al tuo profilo Misskey ha attributo rel=\'me\'.';
 	@override String avatarDecorationMax({required Object max}) => 'Puoi aggiungere fino a ${max} decorazioni.';
-	@override String get followedMessage => 'Messaggio, quando qualcuno ti segue';
+	@override String get followedMessage => 'Messaggio automatico da inviare quando qualcuno inizia a seguirti';
 	@override String get followedMessageDescription => 'Puoi impostare un breve messaggio da mostrare agli altri profili quando ti seguono.';
 	@override String get followedMessageDescriptionForLockedAccount => 'Quando approvi una richiesta di follow, verrà visualizzato questo testo.';
 }

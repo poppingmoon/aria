@@ -1,3 +1,7 @@
 followConfirm(rich): "Weet je zeker dat je {name} wilt volgen?"
+i18nInfo(rich): "Aria wordt in veel verschillende talen vertaald door vrijwilligers. Je kunt helpen op {link}"
+onlineUsersCount(rich): "{n} Gebruikers zijn online"
 renotedBy(rich): "Hergedeeld door {user}"
 unfollowConfirm(rich): "Weet je zeker dat je {name} wilt ontvolgen?"
+userSaysSomething(rich): "{name} zei iets"
+userSaysSomethingAbout(rich): "{name} zei iets over '{word}'"

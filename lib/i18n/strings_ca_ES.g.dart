@@ -45,6 +45,11 @@ class _Translations$aria$ca_ES extends Translations$aria$en_US {
 	final TranslationsCaEs _root; // ignore: unused_field
 
 	// Translations
+	@override TextSpan cancelFollowRequestConfirm({required InlineSpan name}) => TextSpan(children: [
+		const TextSpan(text: 'Vols cancel·lar la teva sol·licitud de seguiment a '),
+		name,
+		const TextSpan(text: '?'),
+	]);
 	@override TextSpan followConfirm({required InlineSpan name}) => TextSpan(children: [
 		const TextSpan(text: 'Segur que vols seguir a '),
 		name,
@@ -59,6 +64,11 @@ class _Translations$aria$ca_ES extends Translations$aria$en_US {
 		n,
 		const TextSpan(text: ' Usuaris es troben en línia '),
 	]);
+	@override TextSpan rejectFollowRequestConfirm({required InlineSpan name}) => TextSpan(children: [
+		const TextSpan(text: 'Vols rebutjar la sol·licitud de seguiment de '),
+		name,
+		const TextSpan(text: '?'),
+	]);
 	@override TextSpan renotedBy({required InlineSpan user}) => TextSpan(children: [
 		const TextSpan(text: 'Impulsat per '),
 		user,
@@ -71,6 +81,12 @@ class _Translations$aria$ca_ES extends Translations$aria$en_US {
 	@override TextSpan userSaysSomething({required InlineSpan name}) => TextSpan(children: [
 		name,
 		const TextSpan(text: ' n\'ha dit alguna cosa'),
+	]);
+	@override TextSpan userSaysSomethingAbout({required InlineSpan name, required InlineSpan word}) => TextSpan(children: [
+		name,
+		const TextSpan(text: ' està parlant sobre "'),
+		word,
+		const TextSpan(text: '"'),
 	]);
 	@override TextSpan userSaysSomethingSensitive({required InlineSpan name}) => TextSpan(children: [
 		const TextSpan(text: 'La publicació de '),
