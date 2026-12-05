@@ -115,7 +115,7 @@ class Translations$aria$ko_GS extends Translations$aria$en_US {
 	@override String get findServer => 'Misskey 써버를 찾아보자야';
 	@override TextSpan followConfirm({required InlineSpan name}) => TextSpan(children: [
 		name,
-		const TextSpan(text: '얼 팔로잉할끼가?'),
+		const TextSpan(text: '님얼 팔로잉합니꺼?'),
 	]);
 	@override String get font => '폰트';
 	@override String get fromDevice => '장치에서';
@@ -187,6 +187,10 @@ class Translations$aria$ko_GS extends Translations$aria$en_US {
 	@override String get pleaseCopyResponse => '이 답변을 복사하세요';
 	@override String get postConfirm => '노트 게시한대이. 맞제?';
 	@override String get reactionConfirm => '리액션 단대이?';
+	@override TextSpan rejectFollowRequestConfirm({required InlineSpan name}) => TextSpan(children: [
+		name,
+		const TextSpan(text: '(으)로부터의 팔로우 신청을 거부하시겠습니까?'),
+	]);
 	@override String get renoteConfirm => '리노트한대이?';
 	@override String get renoteToChannel => '채널에다가 리노트';
 	@override TextSpan renotedBy({required InlineSpan user}) => TextSpan(children: [
@@ -244,6 +248,12 @@ class Translations$aria$ko_GS extends Translations$aria$en_US {
 	@override TextSpan userSaysSomething({required InlineSpan name}) => TextSpan(children: [
 		name,
 		const TextSpan(text: '가 뭐라 칸다'),
+	]);
+	@override TextSpan userSaysSomethingAbout({required InlineSpan name, required InlineSpan word}) => TextSpan(children: [
+		name,
+		const TextSpan(text: '님이 "'),
+		word,
+		const TextSpan(text: '"를 언급했습니다.'),
 	]);
 	@override TextSpan userSaysSomethingSensitive({required InlineSpan name}) => TextSpan(children: [
 		name,

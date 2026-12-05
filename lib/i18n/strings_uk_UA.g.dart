@@ -45,6 +45,11 @@ class _Translations$aria$uk_UA extends Translations$aria$en_US {
 	final TranslationsUkUa _root; // ignore: unused_field
 
 	// Translations
+	@override TextSpan cancelFollowRequestConfirm({required InlineSpan name}) => TextSpan(children: [
+		const TextSpan(text: 'Ви впевнені, що хочете скасувати запит на підписку до '),
+		name,
+		const TextSpan(text: '?'),
+	]);
 	@override TextSpan followConfirm({required InlineSpan name}) => TextSpan(children: [
 		const TextSpan(text: 'Підписатися на '),
 		name,
@@ -58,6 +63,11 @@ class _Translations$aria$uk_UA extends Translations$aria$en_US {
 		n,
 		const TextSpan(text: ' користувачів онлайн'),
 	]);
+	@override TextSpan rejectFollowRequestConfirm({required InlineSpan name}) => TextSpan(children: [
+		const TextSpan(text: 'Ви впевнені, що хочете відхилити запит на підписку від '),
+		name,
+		const TextSpan(text: '?'),
+	]);
 	@override TextSpan renotedBy({required InlineSpan user}) => TextSpan(children: [
 		const TextSpan(text: 'Поширено '),
 		user,
@@ -70,6 +80,17 @@ class _Translations$aria$uk_UA extends Translations$aria$en_US {
 	@override TextSpan userSaysSomething({required InlineSpan name}) => TextSpan(children: [
 		name,
 		const TextSpan(text: ' щось сказав(ла)'),
+	]);
+	@override TextSpan userSaysSomethingAbout({required InlineSpan name, required InlineSpan word}) => TextSpan(children: [
+		name,
+		const TextSpan(text: ' згадує «'),
+		word,
+		const TextSpan(text: '»'),
+	]);
+	@override TextSpan userSaysSomethingSensitive({required InlineSpan name}) => TextSpan(children: [
+		const TextSpan(text: 'Нотатка від '),
+		name,
+		const TextSpan(text: ' містить чутливий вміст'),
 	]);
 }
 

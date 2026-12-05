@@ -63,19 +63,29 @@ class Translations$aria$zh_TW extends Translations$aria$en_US {
 	@override String get addTab => '添加標籤';
 	@override String get alwaysExpandCw => '始終展開敏感的媒體內容';
 	@override String get alwaysExpandLongNote => '始終展開長貼文';
+	@override TextSpan cancelFollowRequestConfirm({required InlineSpan name}) => TextSpan(children: [
+		const TextSpan(text: '要取消向 '),
+		name,
+		const TextSpan(text: ' 送出的追隨申請嗎？'),
+	]);
 	@override TextSpan followConfirm({required InlineSpan name}) => TextSpan(children: [
 		const TextSpan(text: '你真的要追隨'),
 		name,
 		const TextSpan(text: '嗎？'),
 	]);
 	@override TextSpan i18nInfo({required InlineSpan link}) => TextSpan(children: [
-		const TextSpan(text: 'Aria 已被志願者們翻譯成各種語言版本。您可以瀏覽 '),
+		const TextSpan(text: 'Aria 已被志願者們翻譯成各種語言版本。您可以前往 '),
 		link,
-		const TextSpan(text: ' 幫助翻譯。'),
+		const TextSpan(text: ' 以協助翻譯。'),
 	]);
 	@override TextSpan onlineUsersCount({required InlineSpan n}) => TextSpan(children: [
 		n,
 		const TextSpan(text: ' 人上線'),
+	]);
+	@override TextSpan rejectFollowRequestConfirm({required InlineSpan name}) => TextSpan(children: [
+		const TextSpan(text: '要拒絕來自 '),
+		name,
+		const TextSpan(text: ' 的追隨申請嗎？'),
 	]);
 	@override TextSpan renotedBy({required InlineSpan user}) => TextSpan(children: [
 		user,
@@ -89,6 +99,12 @@ class Translations$aria$zh_TW extends Translations$aria$en_US {
 	@override TextSpan userSaysSomething({required InlineSpan name}) => TextSpan(children: [
 		name,
 		const TextSpan(text: '說了什麼'),
+	]);
+	@override TextSpan userSaysSomethingAbout({required InlineSpan name, required InlineSpan word}) => TextSpan(children: [
+		name,
+		const TextSpan(text: ' 說了一些關於「'),
+		word,
+		const TextSpan(text: '」的話'),
 	]);
 	@override TextSpan userSaysSomethingSensitive({required InlineSpan name}) => TextSpan(children: [
 		const TextSpan(text: '包含 '),
@@ -266,6 +282,7 @@ class Translations$misskey$zh_TW extends Translations$misskey$en_US {
 	@override String get editList => '編輯清單';
 	@override String get selectChannel => '選擇頻道';
 	@override String get selectAntenna => '選擇天線';
+	@override String get selectClip => '選擇摘錄';
 	@override String get editAntenna => '編輯天線';
 	@override String get createAntenna => '建立天線';
 	@override String get selectWidget => '選擇小工具';
@@ -462,6 +479,7 @@ class Translations$misskey$zh_TW extends Translations$misskey$en_US {
 	@override String get inputNewFolderName => '輸入新資料夾的名稱';
 	@override String get circularReferenceFolder => '目標文件夾是您要移動的文件夾的子文件夾。';
 	@override String get hasChildFilesOrFolders => '此文件夾不是空的，無法刪除。';
+	@override String get uploadFolderDeletionConfirm => '此資料夾已被設定為預設上傳位置。刪除後，預設上傳設定將會取消，檔案將會上傳至根目錄。';
 	@override String get copyUrl => '複製URL';
 	@override String get rename => '重新命名';
 	@override String get avatar => '大頭貼';
@@ -1120,6 +1138,7 @@ class Translations$misskey$zh_TW extends Translations$misskey$en_US {
 	@override String get cannotUploadBecauseNoFreeSpace => '由於雲端硬碟沒有可用空間，因此無法上傳。';
 	@override String get cannotUploadBecauseExceedsFileSizeLimit => '由於超過了檔案大小的限制，無法上傳。';
 	@override String get cannotUploadBecauseUnallowedFileType => '由於檔案類型不被允許，無法上傳。\n';
+	@override String get cannotUploadBecauseNoSuchFolder => '找不到上傳位置的資料夾。請確認預設上傳位置的設定。';
 	@override String get beta => '測試版';
 	@override String get enableAutoSensitive => '自動 NSFW 判定';
 	@override String get enableAutoSensitiveDescription => '如果可行，它將使用機器學習技術判斷檔案是否需要標記為敏感。即使關閉此功能，也可能會依伺服器規則而自動啟用。';
@@ -1404,6 +1423,7 @@ class Translations$misskey$zh_TW extends Translations$misskey$en_US {
 	@override String get useNativeUIForVideoAudioPlayer => '使用瀏覽器的 UI 播放影片與音訊';
 	@override String get keepOriginalFilename => '保留原始檔名';
 	@override String get keepOriginalFilenameDescription => '如果關閉此設定，上傳時檔案名稱會自動替換為隨機字串。';
+	@override String get cannotSelectSensitiveMedia => '無法選擇敏感媒體內容';
 	@override String get cannotSelectSensitiveMediaDescription => '如果你自己冇設定過敏感內容，但都出現呢個錯誤，咁可能係系統自動判斷呢個媒體係敏感內容。\n如果根據伺服器嘅規則，其實唔需要標記為敏感內容，請解除呢個檔案嘅敏感設定，然後再試多次。';
 	@override String get noDescription => '沒有說明文字';
 	@override String get alwaysConfirmFollow => '追隨時總是確認';
@@ -1538,6 +1558,7 @@ class Translations$misskey$zh_TW extends Translations$misskey$en_US {
 	@override late final Translations$misskey$settings_$zh_TW settings_ = Translations$misskey$settings_$zh_TW.internal(_root);
 	@override late final Translations$misskey$preferencesProfile_$zh_TW preferencesProfile_ = Translations$misskey$preferencesProfile_$zh_TW.internal(_root);
 	@override late final Translations$misskey$preferencesBackup_$zh_TW preferencesBackup_ = Translations$misskey$preferencesBackup_$zh_TW.internal(_root);
+	@override late final Translations$misskey$followApproval_$zh_TW followApproval_ = Translations$misskey$followApproval_$zh_TW.internal(_root);
 	@override late final Translations$misskey$accountSettings_$zh_TW accountSettings_ = Translations$misskey$accountSettings_$zh_TW.internal(_root);
 	@override late final Translations$misskey$abuseUserReport_$zh_TW abuseUserReport_ = Translations$misskey$abuseUserReport_$zh_TW.internal(_root);
 	@override late final Translations$misskey$delivery_$zh_TW delivery_ = Translations$misskey$delivery_$zh_TW.internal(_root);
@@ -1810,6 +1831,8 @@ class Translations$misskey$settings_$zh_TW extends Translations$misskey$settings
 	@override String get settingsPersistence_title => '設定的持久化';
 	@override String get settingsPersistence_description1 => '啟用「設定的持久化」後，可以防止設定資訊遺失。';
 	@override String get settingsPersistence_description2 => '依環境不同，可能無法啟用。';
+	@override String get autoplayEmbededPlayerOfUrlPreview => '自動播放 URL 預覽的嵌入式播放器';
+	@override String get expandUrlPreviewAutomatically => '自動展開 URL 預覽';
 	@override late final Translations$misskey$settings_$chat_$zh_TW chat_ = Translations$misskey$settings_$chat_$zh_TW.internal(_root);
 }
 
@@ -1844,6 +1867,29 @@ class Translations$misskey$preferencesBackup_$zh_TW extends Translations$misskey
 	@override String get autoPreferencesBackupIsNotEnabledForThisDevice => '此裝置未啟用自動備份設定。';
 	@override String get backupFound => '找到設定的備份';
 	@override String get forceBackup => '強制備份設定';
+}
+
+// Path: misskey.followApproval_
+class Translations$misskey$followApproval_$zh_TW extends Translations$misskey$followApproval_$en_US {
+	Translations$misskey$followApproval_$zh_TW.internal(TranslationsZhTw root) : this._root = root, super.internal(root);
+
+	final TranslationsZhTw _root; // ignore: unused_field
+
+	// Translations
+	@override String get groupTitle => '核准追隨請求';
+	@override String get inactiveDescription => '由於所有追隨都將變更為審核制，時效性設定將不適用。若取消追隨審核制，以下設定將會重新生效。';
+	@override String get title => '將來自新帳號的追隨設為審核制';
+	@override String get autoAcceptDescription => '即使您開啟了追隨審核制，或是將新帳號的追隨設為保留，您正在追隨的對象也會自動通過審核。';
+	@override String get description => '對於尚未超過指定期間的對象，將以追隨請求的形式予以保留。這不會影響現有的追隨者。若您已開啟追隨對象的自動核准，該對象將會被自動核准。';
+	@override String get local => '來自本地使用者的追隨';
+	@override String get localDescription => '將根據在此伺服器建立帳號後的期間來進行判斷。';
+	@override String get remote => '來自遠端使用者的追隨';
+	@override String get remoteDescription => '並非根據對方的伺服器建立時間，而是根據此伺服器首次辨識該帳號後的期間來進行判斷。';
+	@override String get useDefault => '使用預設值（目前無效）';
+	@override String get custom => '指定期間';
+	@override String get period => '需要審核的期間';
+	@override String get unit => '單位';
+	@override String get invalidPeriod => '期間錯誤。請在可設定的範圍內輸入 1 秒以上的期間。';
 }
 
 // Path: misskey.accountSettings_
@@ -1919,6 +1965,9 @@ class Translations$misskey$announcement_$zh_TW extends Translations$misskey$anno
 	@override String get forExistingUsersDescription => '啟用代表僅向現存使用者顯示；停用代表張貼後註冊的新使用者也會看到。';
 	@override String get needConfirmationToRead => '必須確認才能標記為已讀';
 	@override String get needConfirmationToReadDescription => '啟用代表此公告將顯示對話方塊以確認是否標記為已讀，同時不會受「標記所有公告為已讀」功能影響。';
+	@override String get autoArchiveAt => '自動封存時間';
+	@override String get autoArchiveAtDescription => '超過指定的時間後，此通知將自動封存。若為空白則不會自動封存。';
+	@override String get autoArchiveAtMustBeInFuture => '請指定比目前時間更晚的自動封存時間。';
 	@override String get end => '結束公告';
 	@override String get tooManyActiveAnnouncementDescription => '有過多公告可能會影響使用者體驗。請考慮歸檔已結束的公告。';
 	@override String get readConfirmTitle => '標記為已讀嗎？';

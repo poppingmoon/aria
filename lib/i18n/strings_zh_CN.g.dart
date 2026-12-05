@@ -130,6 +130,7 @@ class Translations$aria$zh_CN extends Translations$aria$en_US {
 	@override String get font => '字体';
 	@override String get fromDevice => '从设备';
 	@override String get guest => '游客';
+	@override String get hidePostFormAfterPost => '发帖后隐藏贴文表单';
 	@override TextSpan i18nInfo({required InlineSpan link}) => TextSpan(children: [
 		const TextSpan(text: 'Aria 已经被志愿者们翻译成了各种语言。如果你也有兴趣，可以通过 '),
 		link,
@@ -249,6 +250,7 @@ class Translations$aria$zh_CN extends Translations$aria$en_US {
 	@override String get showAvatarsInNote => '在帖子中显示用户头像';
 	@override String get showAvatarsInSubNote => '在子贴中显示用户头像';
 	@override String get showCaption => '显示图像描述文本';
+	@override String get showCharacterCount => '显示字符数';
 	@override String get showEmojiInReactionNotification => '收到回应时，通知中显示表情符号';
 	@override String get showEntireImage => '显示完整图像';
 	@override String get showExpandedImage => '显示扩展图像';
@@ -303,6 +305,12 @@ class Translations$aria$zh_CN extends Translations$aria$en_US {
 	@override TextSpan userSaysSomething({required InlineSpan name}) => TextSpan(children: [
 		name,
 		const TextSpan(text: ' 说了什么，但是被屏蔽词过滤了'),
+	]);
+	@override TextSpan userSaysSomethingAbout({required InlineSpan name, required InlineSpan word}) => TextSpan(children: [
+		name,
+		const TextSpan(text: ' 说了关于 “'),
+		word,
+		const TextSpan(text: '” 的什么'),
 	]);
 	@override TextSpan userSaysSomethingSensitive({required InlineSpan name}) => TextSpan(children: [
 		const TextSpan(text: '含 '),
@@ -410,7 +418,7 @@ class Translations$misskey$zh_CN extends Translations$misskey$en_US {
 	@override String get importRequested => '导入请求已提交，这可能需要花一点时间。';
 	@override String get lists => '列表';
 	@override String get noLists => '列表为空';
-	@override String get note => '发帖';
+	@override String get note => '帖子';
 	@override String get notes => '帖子';
 	@override String get following => '关注中';
 	@override String get followers => '关注者';
