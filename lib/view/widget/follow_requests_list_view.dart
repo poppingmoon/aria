@@ -8,7 +8,7 @@ import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:material_ui/material_ui.dart' hide Notification;
 import 'package:misskey_dart/misskey_dart.dart' hide Clip;
 
-import '../../constant/inifite_scroll_extent_threshold.dart';
+import '../../constant/infinite_scroll_extent_threshold.dart';
 import '../../constant/max_content_width.dart';
 import '../../extension/scroll_controller_extension.dart';
 import '../../i18n/strings.g.dart';
