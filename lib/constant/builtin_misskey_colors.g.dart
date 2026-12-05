@@ -3,7 +3,7 @@
 /// Source: misskey/packages/frontend-shared/themes
 /// To regenerate, run: `flutter run script/gen_colors.dart`
 
-import 'package:flutter/material.dart';
+import 'dart:ui';
 
 import '../model/misskey_colors.dart';
 
