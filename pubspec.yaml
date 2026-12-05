@@ -70,8 +70,11 @@ dependencies:
     git:
       url: https://github.com/poppingmoon/fvp
       ref: 5ab2dbee10f7105177b618e702ebeb41eac15ae1
-  gal: ^2.3.3
-  gal_linux: ^0.1.2
+  gal: ^3.0.1
+  gal_linux:
+    git:
+      url: https://github.com/poppingmoon/gal-linux
+      ref: f67d47db47b0fd26a79dfb4a3818ef9f4243f547
   go_router: ^18.1.5
   google_fonts: ^9.0.0
   highlighting:

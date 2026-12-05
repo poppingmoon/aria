@@ -978,17 +978,18 @@ packages:
     dependency: "direct main"
     description:
       name: gal
-      sha256: f71e79840fe023a21f2f949771375444b6efcd34b9e625d5f4f5504971380a77
+      sha256: "5bd6542d6a387b76b50a803ad87573f3f505baea7c7153054f6d8fac7fc46d98"
       url: "https://pub.dev"
     source: hosted
-    version: "2.3.3"
+    version: "3.0.1"
   gal_linux:
     dependency: "direct main"
     description:
-      name: gal_linux
-      sha256: "0040d61843134cc5a93e4597080a86f2ba073217957e28b2a684b4d8b050873c"
-      url: "https://pub.dev"
-    source: hosted
+      path: "."
+      ref: f67d47db47b0fd26a79dfb4a3818ef9f4243f547
+      resolved-ref: f67d47db47b0fd26a79dfb4a3818ef9f4243f547
+      url: "https://github.com/poppingmoon/gal-linux"
+    source: git
     version: "0.1.2"
   glob:
     dependency: transitive
