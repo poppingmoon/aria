@@ -2,7 +2,7 @@ import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
-import '../../constant/inifite_scroll_extent_threshold.dart';
+import '../../constant/infinite_scroll_extent_threshold.dart';
 import '../../constant/max_content_width.dart';
 import '../../model/pagination_state.dart';
 import '../../provider/general_settings_notifier_provider.dart';

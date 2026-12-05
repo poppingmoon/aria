@@ -50,6 +50,14 @@ class _Translations$aria$nl_NL extends Translations$aria$en_US {
 		name,
 		const TextSpan(text: ' wilt volgen?'),
 	]);
+	@override TextSpan i18nInfo({required InlineSpan link}) => TextSpan(children: [
+		const TextSpan(text: 'Aria wordt in veel verschillende talen vertaald door vrijwilligers. Je kunt helpen op '),
+		link,
+	]);
+	@override TextSpan onlineUsersCount({required InlineSpan n}) => TextSpan(children: [
+		n,
+		const TextSpan(text: ' Gebruikers zijn online'),
+	]);
 	@override TextSpan renotedBy({required InlineSpan user}) => TextSpan(children: [
 		const TextSpan(text: 'Hergedeeld door '),
 		user,
@@ -58,6 +66,16 @@ class _Translations$aria$nl_NL extends Translations$aria$en_US {
 		const TextSpan(text: 'Weet je zeker dat je '),
 		name,
 		const TextSpan(text: ' wilt ontvolgen?'),
+	]);
+	@override TextSpan userSaysSomething({required InlineSpan name}) => TextSpan(children: [
+		name,
+		const TextSpan(text: ' zei iets'),
+	]);
+	@override TextSpan userSaysSomethingAbout({required InlineSpan name, required InlineSpan word}) => TextSpan(children: [
+		name,
+		const TextSpan(text: ' zei iets over \''),
+		word,
+		const TextSpan(text: '\''),
 	]);
 }
 

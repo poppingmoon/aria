@@ -72,6 +72,16 @@ class _Translations$aria$vi_VN extends Translations$aria$en_US {
 		name,
 		const TextSpan(text: ' nói gì đó'),
 	]);
+	@override TextSpan userSaysSomethingAbout({required InlineSpan name, required InlineSpan word}) => TextSpan(children: [
+		name,
+		const TextSpan(text: ' đã nói gì đó về "'),
+		word,
+		const TextSpan(text: '"'),
+	]);
+	@override TextSpan userSaysSomethingSensitive({required InlineSpan name}) => TextSpan(children: [
+		const TextSpan(text: 'Bài đăng có chứa các tập tin nhạy cảm từ '),
+		name,
+	]);
 }
 
 // Path: misskey

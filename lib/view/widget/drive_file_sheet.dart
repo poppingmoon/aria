@@ -118,7 +118,7 @@ class const DriveFileSheet({
     final mediaSaveLocation = ref
         .read(generalSettingsNotifierProvider)
         .mediaSaveLocation;
-    if (!await Gal.requestAccess(toAlbum: mediaSaveLocation != null)) {
+    if (!await Gal.requestPermission(toAlbum: mediaSaveLocation != null)) {
       if (!ref.context.mounted) return;
       await showMessageDialog(ref.context, t.misskey.permissionDeniedError);
       return;
@@ -138,7 +138,7 @@ class const DriveFileSheet({
     final mediaSaveLocation = ref
         .read(generalSettingsNotifierProvider)
         .mediaSaveLocation;
-    if (!await Gal.requestAccess(toAlbum: mediaSaveLocation != null)) {
+    if (!await Gal.requestPermission(toAlbum: mediaSaveLocation != null)) {
       if (!ref.context.mounted) return;
       await showMessageDialog(ref.context, t.misskey.permissionDeniedError);
       return;

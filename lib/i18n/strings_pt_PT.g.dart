@@ -119,6 +119,12 @@ class _Translations$aria$pt_PT extends Translations$aria$en_US {
 		name,
 		const TextSpan(text: ' disse algo'),
 	]);
+	@override TextSpan userSaysSomethingAbout({required InlineSpan name, required InlineSpan word}) => TextSpan(children: [
+		name,
+		const TextSpan(text: ' disse algo sobre "'),
+		word,
+		const TextSpan(text: '"'),
+	]);
 	@override TextSpan userSaysSomethingSensitive({required InlineSpan name}) => TextSpan(children: [
 		const TextSpan(text: 'Publicação de '),
 		name,
