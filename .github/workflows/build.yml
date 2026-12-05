@@ -550,7 +550,7 @@ jobs:
           skip-decompress: true
 
       - name: Release
-        uses: softprops/action-gh-release@v3.0.4
+        uses: softprops/action-gh-release@v3.0.5
         with:
           files: aria-${{ github.ref_name }}*
           draft: true
