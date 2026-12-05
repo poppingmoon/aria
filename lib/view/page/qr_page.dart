@@ -60,9 +60,9 @@ class const QrPage({super.key, required final Account account})
     final isBright = useState(false);
     final qrImage = useMemoized(
       () => QrImage(
-        QrCode.fromData(
-          data: url.toString(),
-          errorCorrectLevel: QrErrorCorrectLevel.H,
+        QrCode(
+          payload: QrPayload.fromString(url.toString()),
+          errorCorrectLevel: QrErrorCorrectLevel.high,
         ),
       ),
       [url],
