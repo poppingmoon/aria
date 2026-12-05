@@ -155,7 +155,7 @@ class const ImageDialog({super.key, final String? url, final File? file})
                           itemBuilder: (context) => [
                             PopupMenuItem(
                               onTap: () async {
-                                if (!await Gal.requestAccess(
+                                if (!await Gal.requestPermission(
                                   toAlbum: mediaSaveLocation != null,
                                 )) {
                                   if (!context.mounted) return;
