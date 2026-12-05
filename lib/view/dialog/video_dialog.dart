@@ -220,7 +220,7 @@ class const VideoDialog({
                       ),
                     PopupMenuItem(
                       onTap: () async {
-                        if (!await Gal.requestAccess(
+                        if (!await Gal.requestPermission(
                           toAlbum: mediaSaveLocation != null,
                         )) {
                           if (!context.mounted) return;

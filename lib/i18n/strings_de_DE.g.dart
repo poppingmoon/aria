@@ -250,6 +250,7 @@ class _Translations$aria$de_DE extends Translations$aria$en_US {
 	@override String get showAvatarsInNote => 'Avatare in Notizen anzeigen';
 	@override String get showAvatarsInSubNote => 'Avatare in Zitaten und Antworten anzeigen';
 	@override String get showCaption => 'Alternativtext anzeigen';
+	@override String get showCharacterCount => 'Zeichenzähler anzeigen';
 	@override String get showEmojiInReactionNotification => 'Emoji in Reaktions-Benachrichtigungen anzeigen';
 	@override String get showEntireImage => 'Seitenverhältnis beibehalten';
 	@override String get showExpandedImage => 'Anzeigebereich ausfüllen';
@@ -304,6 +305,12 @@ class _Translations$aria$de_DE extends Translations$aria$en_US {
 	@override TextSpan userSaysSomething({required InlineSpan name}) => TextSpan(children: [
 		name,
 		const TextSpan(text: ' hat etwas gesagt'),
+	]);
+	@override TextSpan userSaysSomethingAbout({required InlineSpan name, required InlineSpan word}) => TextSpan(children: [
+		name,
+		const TextSpan(text: ' sagt etwas über \''),
+		word,
+		const TextSpan(text: '\''),
 	]);
 	@override TextSpan userSaysSomethingSensitive({required InlineSpan name}) => TextSpan(children: [
 		name,

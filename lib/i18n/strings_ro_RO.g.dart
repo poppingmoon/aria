@@ -46,22 +46,38 @@ class _Translations$aria$ro_RO extends Translations$aria$en_US {
 
 	// Translations
 	@override TextSpan followConfirm({required InlineSpan name}) => TextSpan(children: [
-		const TextSpan(text: 'Ești sigur ca vrei să urmărești pe '),
+		const TextSpan(text: 'Ești sigur(ă) că vrei să urmărești pe '),
 		name,
 		const TextSpan(text: '?'),
+	]);
+	@override TextSpan i18nInfo({required InlineSpan link}) => TextSpan(children: [
+		const TextSpan(text: 'Aria este tradusă în diferite limbi de către voluntari. Puteți ajuta accesând '),
+		link,
+		const TextSpan(text: '.'),
+	]);
+	@override TextSpan onlineUsersCount({required InlineSpan n}) => TextSpan(children: [
+		n,
+		const TextSpan(text: ' de utilizatori online'),
 	]);
 	@override TextSpan renotedBy({required InlineSpan user}) => TextSpan(children: [
 		const TextSpan(text: 'Re-notat de '),
 		user,
 	]);
 	@override TextSpan unfollowConfirm({required InlineSpan name}) => TextSpan(children: [
-		const TextSpan(text: 'Ești sigur ca vrei să nu mai urmărești pe '),
+		const TextSpan(text: 'Ești sigur(ă) că vrei să nu mai urmărești pe '),
 		name,
 		const TextSpan(text: '?'),
 	]);
 	@override TextSpan userSaysSomething({required InlineSpan name}) => TextSpan(children: [
 		name,
 		const TextSpan(text: ' a spus ceva'),
+	]);
+	@override TextSpan userSaysSomethingAbout({required InlineSpan name, required InlineSpan word}) => TextSpan(children: [
+		name,
+		const TextSpan(text: ' a scris ceva despre '),
+		name,
+		const TextSpan(text: ' '),
+		word,
 	]);
 }
 

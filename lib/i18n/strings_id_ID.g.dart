@@ -65,6 +65,11 @@ class _Translations$aria$id_ID extends Translations$aria$en_US {
 	@override String get background => 'Latar belakang';
 	@override String get buttonTypes => 'Jenis tombol';
 	@override String get calculating => 'Mengkalkulasi...';
+	@override TextSpan cancelFollowRequestConfirm({required InlineSpan name}) => TextSpan(children: [
+		const TextSpan(text: 'Apa anda yakin ingin membatalkan permintaan mengikuti ke '),
+		name,
+		const TextSpan(text: '?'),
+	]);
 	@override String get confirmBeforeFollow => 'Konfirmasi sebelum mengikuti';
 	@override String get confirmBeforePost => 'Konfirmasi sebelum mengunggah note';
 	@override String get confirmBeforeReact => 'Konfirmasi sebelum menambahkan reaksi';
@@ -180,10 +185,15 @@ class _Translations$aria$id_ID extends Translations$aria$en_US {
 	@override String get postConfirm => 'Apa anda yakin untuk mengunggah note ini?';
 	@override String get reactionConfirm => 'Apa anda yakin untuk menambahkan reaksi?';
 	@override String get recentlyUsedEmojis => 'Emoji yang terakhir dipakai';
+	@override TextSpan rejectFollowRequestConfirm({required InlineSpan name}) => TextSpan(children: [
+		const TextSpan(text: 'Apa anda yakin ingin menolak permintaan mengikuti dari '),
+		name,
+		const TextSpan(text: '?'),
+	]);
 	@override String get renoteConfirm => 'Apa anda yakin untuk me-renote note ini?';
 	@override String get renoteToChannel => 'Renote kepada kanal';
 	@override TextSpan renotedBy({required InlineSpan user}) => TextSpan(children: [
-		const TextSpan(text: 'direnote oleh '),
+		const TextSpan(text: 'Direnote oleh '),
 		user,
 	]);
 	@override String get reset => 'Atur ulang';
@@ -246,6 +256,12 @@ class _Translations$aria$id_ID extends Translations$aria$en_US {
 	@override TextSpan userSaysSomething({required InlineSpan name}) => TextSpan(children: [
 		name,
 		const TextSpan(text: ' mengatakan sesuatu'),
+	]);
+	@override TextSpan userSaysSomethingAbout({required InlineSpan name, required InlineSpan word}) => TextSpan(children: [
+		name,
+		const TextSpan(text: ' menyebutkan sesuatu tentang "'),
+		word,
+		const TextSpan(text: '"'),
 	]);
 	@override TextSpan userSaysSomethingSensitive({required InlineSpan name}) => TextSpan(children: [
 		const TextSpan(text: 'Postingan oleh '),

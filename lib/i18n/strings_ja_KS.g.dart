@@ -128,6 +128,7 @@ class Translations$aria$ja_KS extends Translations$aria$en_US {
 	@override String get font => 'フォント';
 	@override String get fromDevice => '端末から';
 	@override String get guest => 'ゲスト';
+	@override String get hidePostFormAfterPost => '投稿した後で投稿フォームを隠すで';
 	@override TextSpan i18nInfo({required InlineSpan link}) => TextSpan(children: [
 		const TextSpan(text: 'Ariaは有志がいろんな言語に訳しとるで。'),
 		link,
@@ -246,6 +247,7 @@ class Translations$aria$ja_KS extends Translations$aria$en_US {
 	@override String get showAvatarsInNote => 'ノートにユーザーのアイコンを表示するで';
 	@override String get showAvatarsInSubNote => 'サブノートにユーザーのアイコンを表示するで';
 	@override String get showCaption => 'キャプションを表示';
+	@override String get showCharacterCount => '文字数を表示するで';
 	@override String get showEmojiInReactionNotification => 'ツッコミの通知で絵文字を表示するで';
 	@override String get showEntireImage => '全体を表示するで';
 	@override String get showExpandedImage => 'でかくして表示するで';
@@ -299,6 +301,12 @@ class Translations$aria$ja_KS extends Translations$aria$en_US {
 	@override TextSpan userSaysSomething({required InlineSpan name}) => TextSpan(children: [
 		name,
 		const TextSpan(text: 'が何か言うとるわ'),
+	]);
+	@override TextSpan userSaysSomethingAbout({required InlineSpan name, required InlineSpan word}) => TextSpan(children: [
+		name,
+		const TextSpan(text: 'が「'),
+		word,
+		const TextSpan(text: '」についてなんか言うてたで'),
 	]);
 	@override TextSpan userSaysSomethingSensitive({required InlineSpan name}) => TextSpan(children: [
 		name,

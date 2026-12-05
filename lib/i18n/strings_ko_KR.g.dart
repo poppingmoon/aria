@@ -63,6 +63,10 @@ class Translations$aria$ko_KR extends Translations$aria$en_US {
 	@override String get authenticated => '인증됨';
 	@override String get avatarSize => '아바타 크기';
 	@override String get background => '배경';
+	@override TextSpan cancelFollowRequestConfirm({required InlineSpan name}) => TextSpan(children: [
+		name,
+		const TextSpan(text: '(으)로의 팔로우 신청을 취소하시겠습니까?'),
+	]);
 	@override String get confirmBeforeFollow => '팔로우를 수동으로 승인';
 	@override String get confirmBeforePost => '확인 후 게시';
 	@override String get confirmBeforeReact => '확인 후 리액션';
@@ -171,6 +175,10 @@ class Translations$aria$ko_KR extends Translations$aria$en_US {
 	@override String get pleaseCopyResponse => '이 답변을 복사하세요';
 	@override String get postConfirm => '이 노트를 게시하시겠습니까?';
 	@override String get reactionConfirm => '리액션을 추가하시겠습니까?';
+	@override TextSpan rejectFollowRequestConfirm({required InlineSpan name}) => TextSpan(children: [
+		name,
+		const TextSpan(text: '(으)로부터의 팔로우 신청을 거부하시겠습니까?'),
+	]);
 	@override String get renoteConfirm => '이 노트를 리노트하시겠습니까?';
 	@override String get renoteToChannel => '채널에 리노트';
 	@override TextSpan renotedBy({required InlineSpan user}) => TextSpan(children: [
@@ -228,6 +236,12 @@ class Translations$aria$ko_KR extends Translations$aria$en_US {
 	@override TextSpan userSaysSomething({required InlineSpan name}) => TextSpan(children: [
 		name,
 		const TextSpan(text: '님이 무언가 말했습니다'),
+	]);
+	@override TextSpan userSaysSomethingAbout({required InlineSpan name, required InlineSpan word}) => TextSpan(children: [
+		name,
+		const TextSpan(text: '님이 "'),
+		word,
+		const TextSpan(text: '"를 언급했습니다.'),
 	]);
 	@override TextSpan userSaysSomethingSensitive({required InlineSpan name}) => TextSpan(children: [
 		name,

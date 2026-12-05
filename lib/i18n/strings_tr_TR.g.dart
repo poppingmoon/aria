@@ -45,21 +45,48 @@ class _Translations$aria$tr_TR extends Translations$aria$en_US {
 	final TranslationsTrTr _root; // ignore: unused_field
 
 	// Translations
+	@override TextSpan cancelFollowRequestConfirm({required InlineSpan name}) => TextSpan(children: [
+		name,
+		const TextSpan(text: ' adlı kişiye gönderdiğiniz takip isteğini iptal etmek ister misiniz?'),
+	]);
 	@override TextSpan followConfirm({required InlineSpan name}) => TextSpan(children: [
 		name,
-		const TextSpan(text: ' takip edilsin mi?'),
+		const TextSpan(text: ' kullanıcısını takip etmek istediğinden emin misin?'),
+	]);
+	@override TextSpan i18nInfo({required InlineSpan link}) => TextSpan(children: [
+		const TextSpan(text: 'Aria, gönüllüler tarafından çeşitli dillere çevrilmektedir. '),
+		link,
+		const TextSpan(text: ' adresinden yardımcı olabilirsin.'),
 	]);
 	@override TextSpan onlineUsersCount({required InlineSpan n}) => TextSpan(children: [
 		n,
 		const TextSpan(text: ' kullanıcı çevrim içi'),
 	]);
+	@override TextSpan rejectFollowRequestConfirm({required InlineSpan name}) => TextSpan(children: [
+		name,
+		const TextSpan(text: ' adlı kullanıcının takip isteğini reddetmek istiyor musunuz?'),
+	]);
 	@override TextSpan renotedBy({required InlineSpan user}) => TextSpan(children: [
 		user,
-		const TextSpan(text: ' tarafından Renotelandı'),
+		const TextSpan(text: ' renote etti'),
 	]);
 	@override TextSpan unfollowConfirm({required InlineSpan name}) => TextSpan(children: [
 		name,
-		const TextSpan(text: ' takipten çıkarılsın mı?'),
+		const TextSpan(text: ' kullanıcısını cidden takipden çıkmak istiyor musun?'),
+	]);
+	@override TextSpan userSaysSomething({required InlineSpan name}) => TextSpan(children: [
+		name,
+		const TextSpan(text: ' bir şey söyledi.'),
+	]);
+	@override TextSpan userSaysSomethingAbout({required InlineSpan name, required InlineSpan word}) => TextSpan(children: [
+		name,
+		const TextSpan(text: ' “'),
+		word,
+		const TextSpan(text: '” hakkında bir şey söyledi.'),
+	]);
+	@override TextSpan userSaysSomethingSensitive({required InlineSpan name}) => TextSpan(children: [
+		name,
+		const TextSpan(text: ' tarafından gönderilen mesaj hassas içerik barındırmaktadır.'),
 	]);
 }
 

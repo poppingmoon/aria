@@ -67,6 +67,11 @@ class _Translations$aria$es_ES extends Translations$aria$en_US {
 	@override String get background => 'Fondo';
 	@override String get buttonTypes => 'Tipos de botón';
 	@override String get calculating => 'Calculado...';
+	@override TextSpan cancelFollowRequestConfirm({required InlineSpan name}) => TextSpan(children: [
+		const TextSpan(text: '¿Desea cancelar su solicitud de seguimiento a '),
+		name,
+		const TextSpan(text: '?'),
+	]);
 	@override String get confirmBeforeFollow => 'Confirmar antes de seguir';
 	@override String get confirmBeforePost => 'Confirmar antes de publicar';
 	@override String get confirmBeforeReact => 'Confirmar antes de reaccionar';
@@ -107,7 +112,7 @@ class _Translations$aria$es_ES extends Translations$aria$en_US {
 	@override String get fileNotFound => 'Archivo no encontrado';
 	@override String get findServer => 'Encuentra un servidor Misskey';
 	@override TextSpan followConfirm({required InlineSpan name}) => TextSpan(children: [
-		const TextSpan(text: '¿Desea seguir a '),
+		const TextSpan(text: '¿Quieres seguir a '),
 		name,
 		const TextSpan(text: '?'),
 	]);
@@ -186,6 +191,11 @@ class _Translations$aria$es_ES extends Translations$aria$en_US {
 	@override String get postConfirm => '¿Estás seguro de publicar esta nota?';
 	@override String get reactionConfirm => '¿Estás seguro de añadir una reacción?';
 	@override String get recentlyUsedEmojis => 'Emojis usados recientemente';
+	@override TextSpan rejectFollowRequestConfirm({required InlineSpan name}) => TextSpan(children: [
+		const TextSpan(text: '¿Desea rechazar la solicitud de seguimiento de '),
+		name,
+		const TextSpan(text: '?'),
+	]);
 	@override String get renoteConfirm => '¿Estás seguro de renotar esta nota?';
 	@override String get renoteToChannel => 'Renotar a un canal';
 	@override TextSpan renotedBy({required InlineSpan user}) => TextSpan(children: [
@@ -253,6 +263,11 @@ class _Translations$aria$es_ES extends Translations$aria$en_US {
 	@override TextSpan userSaysSomething({required InlineSpan name}) => TextSpan(children: [
 		name,
 		const TextSpan(text: ' dijo algo'),
+	]);
+	@override TextSpan userSaysSomethingAbout({required InlineSpan name, required InlineSpan word}) => TextSpan(children: [
+		name,
+		const TextSpan(text: ' dijo algo sobre '),
+		word,
 	]);
 	@override TextSpan userSaysSomethingSensitive({required InlineSpan name}) => TextSpan(children: [
 		const TextSpan(text: 'La publicación de '),

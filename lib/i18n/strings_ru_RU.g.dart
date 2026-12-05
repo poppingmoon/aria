@@ -45,6 +45,11 @@ class _Translations$aria$ru_RU extends Translations$aria$en_US {
 	final TranslationsRuRu _root; // ignore: unused_field
 
 	// Translations
+	@override TextSpan cancelFollowRequestConfirm({required InlineSpan name}) => TextSpan(children: [
+		const TextSpan(text: 'Вы уверены, что хотите отменить запрос на подписку пользователю '),
+		name,
+		const TextSpan(text: '?'),
+	]);
 	@override TextSpan followConfirm({required InlineSpan name}) => TextSpan(children: [
 		const TextSpan(text: 'Подписаться на '),
 		name,
@@ -59,18 +64,34 @@ class _Translations$aria$ru_RU extends Translations$aria$en_US {
 		const TextSpan(text: 'Пользователей сейчас в сети: '),
 		n,
 	]);
+	@override TextSpan rejectFollowRequestConfirm({required InlineSpan name}) => TextSpan(children: [
+		const TextSpan(text: 'Отклонить запрос на подписку от '),
+		name,
+		const TextSpan(text: '?'),
+	]);
 	@override TextSpan renotedBy({required InlineSpan user}) => TextSpan(children: [
 		user,
 		const TextSpan(text: ' делает репост'),
 	]);
 	@override TextSpan unfollowConfirm({required InlineSpan name}) => TextSpan(children: [
-		const TextSpan(text: 'Удалить из подписок пользователя '),
+		const TextSpan(text: 'Отписаться от '),
 		name,
-		const TextSpan(text: '?'),
+		const TextSpan(text: ' ?'),
 	]);
 	@override TextSpan userSaysSomething({required InlineSpan name}) => TextSpan(children: [
 		name,
 		const TextSpan(text: ' что-то сообщает'),
+	]);
+	@override TextSpan userSaysSomethingAbout({required InlineSpan name, required InlineSpan word}) => TextSpan(children: [
+		name,
+		const TextSpan(text: ' что-то говорил о «'),
+		word,
+		const TextSpan(text: '»'),
+	]);
+	@override TextSpan userSaysSomethingSensitive({required InlineSpan name}) => TextSpan(children: [
+		const TextSpan(text: 'Заметка от '),
+		name,
+		const TextSpan(text: ' содержит NSFW контент'),
 	]);
 }
 

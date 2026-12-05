@@ -61,7 +61,7 @@ class _Translations$aria$cs_CZ extends Translations$aria$en_US {
 	]);
 	@override TextSpan renotedBy({required InlineSpan user}) => TextSpan(children: [
 		user,
-		const TextSpan(text: ' přeposla/a'),
+		const TextSpan(text: ' přeposlal*a'),
 	]);
 	@override TextSpan unfollowConfirm({required InlineSpan name}) => TextSpan(children: [
 		const TextSpan(text: 'Jste si jisti že už nechcete sledovat '),

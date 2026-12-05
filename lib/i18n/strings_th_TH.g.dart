@@ -45,6 +45,11 @@ class _Translations$aria$th_TH extends Translations$aria$en_US {
 	final TranslationsThTh _root; // ignore: unused_field
 
 	// Translations
+	@override TextSpan cancelFollowRequestConfirm({required InlineSpan name}) => TextSpan(children: [
+		const TextSpan(text: 'ยกเลิกคำขอติดตาม '),
+		name,
+		const TextSpan(text: ' ใช่ไหม?'),
+	]);
 	@override TextSpan followConfirm({required InlineSpan name}) => TextSpan(children: [
 		const TextSpan(text: 'ต้องการติดตาม '),
 		name,
@@ -58,6 +63,11 @@ class _Translations$aria$th_TH extends Translations$aria$en_US {
 		n,
 		const TextSpan(text: ' รายกำลังออนไลน์'),
 	]);
+	@override TextSpan rejectFollowRequestConfirm({required InlineSpan name}) => TextSpan(children: [
+		const TextSpan(text: 'ปฏิเสธคำขอติดตามจาก '),
+		name,
+		const TextSpan(text: ' ใช่ไหม?'),
+	]);
 	@override TextSpan renotedBy({required InlineSpan user}) => TextSpan(children: [
 		const TextSpan(text: 'รีโน้ตโดย '),
 		user,
@@ -70,6 +80,12 @@ class _Translations$aria$th_TH extends Translations$aria$en_US {
 	@override TextSpan userSaysSomething({required InlineSpan name}) => TextSpan(children: [
 		name,
 		const TextSpan(text: ' พูดอะไรบางอย่าง'),
+	]);
+	@override TextSpan userSaysSomethingAbout({required InlineSpan name, required InlineSpan word}) => TextSpan(children: [
+		name,
+		const TextSpan(text: ' พูดบางอย่างเกี่ยวกับ “'),
+		word,
+		const TextSpan(text: '”'),
 	]);
 	@override TextSpan userSaysSomethingSensitive({required InlineSpan name}) => TextSpan(children: [
 		const TextSpan(text: 'โพสต์ที่มีไฟล์เนื้อหาละเอียดอ่อนของ '),
