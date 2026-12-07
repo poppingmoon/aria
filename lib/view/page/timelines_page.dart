@@ -119,7 +119,9 @@ class const TimelinesPage({super.key}) extends HookConsumerWidget {
                 .reloadEmojis();
           }
           if (!nextAccount.isGuest) {
-            ref.invalidate(iNotifierProvider(nextAccount));
+            if (!ref.read(iNotifierProvider(nextAccount)).isLoading) {
+              ref.invalidate(iNotifierProvider(nextAccount));
+            }
           }
         }
         if (nextAccount.isGuest) {
