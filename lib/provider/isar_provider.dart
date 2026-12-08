@@ -14,11 +14,18 @@ part 'isar_provider.g.dart';
 FutureOr<Isar> isar(Ref ref) async {
   final directory = await getApplicationSupportDirectory();
 
-  return await Isar.open([
-    AiscriptStorageItemSchema,
-    CacheObjectSchema,
-    NoteDraftSchema,
-    QrReadHistorySchema,
-    RiverpodStorageItemSchema,
-  ], directory: directory.path);
+  return await Isar.open(
+    [
+      AiscriptStorageItemSchema,
+      CacheObjectSchema,
+      NoteDraftSchema,
+      QrReadHistorySchema,
+      RiverpodStorageItemSchema,
+    ],
+    directory: directory.path,
+    compactOnLaunch: const CompactCondition(
+      minFileSize: 100 * 1024 * 1024,
+      minRatio: 2.0,
+    ),
+  );
 }
