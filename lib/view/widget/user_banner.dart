@@ -15,6 +15,7 @@ class const UserBanner({
   required final UserDetailed user,
   final double height = 200,
   final bool expandOnTap = false,
+  final bool isRefreshing = false,
 }) extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
@@ -54,6 +55,7 @@ class const UserBanner({
                 account: account,
                 userId: user.id,
                 user: user,
+                isRefreshing: isRefreshing,
               ),
             ),
           ),
