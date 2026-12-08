@@ -35,6 +35,7 @@ import '../view/page/emoji_page.dart';
 import '../view/page/explore/explore_page.dart';
 import '../view/page/explore/explore_users_page.dart';
 import '../view/page/favorites_page.dart';
+import '../view/page/follow_requests_page.dart';
 import '../view/page/gallery/gallery_edit_page.dart';
 import '../view/page/gallery/gallery_page.dart';
 import '../view/page/gallery/gallery_post_page.dart';
@@ -481,6 +482,12 @@ GoRouter router(Ref ref) {
           GoRoute(
             path: 'favorites',
             builder: (_, state) => FavoritesPage(
+              account: Account.fromString(state.pathParameters['acct']!),
+            ),
+          ),
+          GoRoute(
+            path: 'follow-requests',
+            builder: (_, state) => FollowRequestsPage(
               account: Account.fromString(state.pathParameters['acct']!),
             ),
           ),

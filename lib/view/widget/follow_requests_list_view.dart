@@ -3,7 +3,6 @@ import 'dart:math';
 import 'package:collection/collection.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
-import 'package:go_router/go_router.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:material_ui/material_ui.dart' hide Notification;
 import 'package:misskey_dart/misskey_dart.dart' hide Clip;
@@ -13,25 +12,23 @@ import '../../constant/max_content_width.dart';
 import '../../extension/scroll_controller_extension.dart';
 import '../../i18n/strings.g.dart';
 import '../../model/account.dart';
+import '../../model/id.dart';
+import '../../model/pagination_state.dart';
 import '../../model/streaming/main_event.dart';
 import '../../provider/api/follow_requests_notifier_provider.dart';
 import '../../provider/general_settings_notifier_provider.dart';
 import '../../provider/streaming/main_stream_provider.dart';
 import '../../provider/streaming/web_socket_channel_provider.dart';
-import 'acct_widget.dart';
-import 'follow_request_action_button.dart';
+import 'follow_request_widget.dart';
 import 'haptic_feedback_refresh_indicator.dart';
 import 'pagination_bottom_widget.dart';
-import 'user_avatar.dart';
-import 'user_sheet.dart';
-import 'username_widget.dart';
 
 class const FollowRequestsListView({super.key, required final Account account})
     extends HookConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final requests = ref.watch(followRequestsNotifierProvider(account));
-    final nextRequests = useState(<UserLite>[]);
+    final nextRequests = useState(<({DateTime createdAt, UserLite user})>[]);
     final showPopup = ref.watch(
       generalSettingsNotifierProvider.select(
         (settings) => settings.showPopupOnNewNote,
@@ -93,10 +90,13 @@ class const FollowRequestsListView({super.key, required final Account account})
                     :final user?,
                   ),
                 )) {
-          if (nextRequests.value.any((u) => u.id == user.id)) {
+          if (nextRequests.value.any((request) => request.user.id == user.id)) {
             return;
           }
-          nextRequests.value = [...nextRequests.value, user];
+          nextRequests.value = [
+            ...nextRequests.value,
+            (createdAt: DateTime.now(), user: user),
+          ];
           if (keepAnimation.value) {
             if (controller.offset < 400.0) {
               WidgetsBinding.instance.addPostFrameCallback((_) {
@@ -182,9 +182,10 @@ class const FollowRequestsListView({super.key, required final Account account})
                               : Radius.zero,
                         ),
                         clipBehavior: Clip.hardEdge,
-                        child: _FollowRequestTile(
+                        child: FollowRequestWidget(
                           account: account,
-                          user: nextRequests.value[index],
+                          user: nextRequests.value[index].user,
+                          createdAt: nextRequests.value[index].createdAt,
                           onDone: () => nextRequests.value = nextRequests.value
                               .whereIndexed((i, _) => i != index)
                               .toList(),
@@ -214,28 +215,41 @@ class const FollowRequestsListView({super.key, required final Account account})
                   ),
                 SliverList.separated(
                   key: centerKey,
-                  itemBuilder: (context, index) => Center(
-                    child: Container(
-                      margin: EdgeInsets.only(
-                        top: index == 0 && nextRequests.value.isEmpty
-                            ? 8.0
-                            : 0.0,
-                        left: 8.0,
-                        right: 8.0,
-                        bottom: index == requests.value!.items.length - 1
-                            ? 8.0
-                            : 0.0,
-                      ),
-                      width: maxContentWidth,
-                      child: Material(
-                        color: theme.colorScheme.surface,
-                        child: _FollowRequestTile(
-                          account: account,
-                          user: requests.value!.items[index].follower,
+                  itemBuilder: (context, index) =>
+                      switch (requests.value?.items) {
+                        final requests? => Center(
+                          child: Container(
+                            margin: EdgeInsets.only(
+                              top: index == 0 && nextRequests.value.isEmpty
+                                  ? 8.0
+                                  : 0.0,
+                              left: 8.0,
+                              right: 8.0,
+                              bottom: index == requests.length - 1 ? 8.0 : 0.0,
+                            ),
+                            width: maxContentWidth,
+                            child: Material(
+                              color: theme.colorScheme.surface,
+                              borderRadius: BorderRadius.vertical(
+                                top: index == 0 && nextRequests.value.isEmpty
+                                    ? const Radius.circular(8.0)
+                                    : Radius.zero,
+                                bottom: index == requests.length - 1
+                                    ? const Radius.circular(8.0)
+                                    : Radius.zero,
+                              ),
+                              clipBehavior: Clip.hardEdge,
+                              child: FollowRequestWidget(
+                                account: account,
+                                user: requests[index].follower,
+                                createdAt: Id.tryParse(requests[index].id)
+                                    ?.date,
+                              ),
+                            ),
+                          ),
                         ),
-                      ),
-                    ),
-                  ),
+                        _ => null,
+                      },
                   separatorBuilder: (_, _) => Center(
                     child: Container(
                       margin: const EdgeInsets.symmetric(horizontal: 8.0),
@@ -245,26 +259,54 @@ class const FollowRequestsListView({super.key, required final Account account})
                   ),
                   itemCount: requests.value?.items.length ?? 0,
                 ),
-                SliverToBoxAdapter(
-                  child: Center(
-                    child: Container(
-                      margin: const EdgeInsets.symmetric(horizontal: 8.0),
-                      width: maxContentWidth,
-                      child: PaginationBottomWidget(
-                        paginationState: requests,
-                        noItemsLabel: nextRequests.value.isEmpty
-                            ? t.misskey.noFollowRequests
-                            : null,
-                        loadMore: () => ref
-                            .read(
-                              followRequestsNotifierProvider(account).notifier,
-                            )
-                            .loadMore(skipError: true),
-                        height: 120.0,
+                switch (requests) {
+                  AsyncValue(
+                    value: PaginationState(:final items, isLastLoaded: true),
+                    hasError: false,
+                  )
+                      when items.isEmpty && nextRequests.value.isEmpty =>
+                    SliverFillRemaining(
+                      hasScrollBody: false,
+                      child: Center(
+                        child: Padding(
+                          padding: const EdgeInsets.all(24.0),
+                          child: Text(t.misskey.noFollowRequests),
+                        ),
+                      ),
+                    ),
+                  AsyncValue(hasValue: false, hasError: false)
+                      when nextRequests.value.isEmpty =>
+                    const SliverFillRemaining(
+                      hasScrollBody: false,
+                      child: Center(
+                        child: Padding(
+                          padding: EdgeInsets.all(24.0),
+                          child: CircularProgressIndicator(),
+                        ),
+                      ),
+                    ),
+                  _ => SliverToBoxAdapter(
+                    child: Center(
+                      child: Container(
+                        margin: const EdgeInsets.symmetric(horizontal: 8.0),
+                        width: maxContentWidth,
+                        child: PaginationBottomWidget(
+                          paginationState: requests,
+                          noItemsLabel: nextRequests.value.isEmpty
+                              ? t.misskey.noFollowRequests
+                              : null,
+                          loadMore: () => ref
+                              .read(
+                                followRequestsNotifierProvider(account)
+                                    .notifier,
+                              )
+                              .loadMore(skipError: true),
+                          height: 120.0,
+                        ),
                       ),
                     ),
                   ),
-                ),
+                },
               ],
             ),
             if (hasUnread.value && showPopup)
@@ -287,70 +329,6 @@ class const FollowRequestsListView({super.key, required final Account account})
               ),
           ],
         ),
-      ),
-    );
-  }
-}
-
-class const _FollowRequestTile({
-  required final Account account,
-  required final User user,
-  final void Function()? onDone,
-}) extends ConsumerWidget {
-  @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    return InkWell(
-      onTap: () => context.push('/$account/users/${user.id}'),
-      onLongPress: () =>
-          showUserSheet(context: context, account: account, userId: user.id),
-      child: Row(
-        children: [
-          Padding(
-            padding: const EdgeInsets.all(8.0),
-            child: UserAvatar(
-              account: account,
-              user: user,
-              size: 50.0,
-              onTap: () => context.push('/$account/users/${user.id}'),
-            ),
-          ),
-          Expanded(
-            child: Align(
-              alignment: AlignmentDirectional.centerStart,
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  DefaultTextStyle.merge(
-                    style: const TextStyle(fontWeight: FontWeight.bold),
-                    child: UsernameWidget(account: account, user: user),
-                  ),
-                  AcctWidget(account: account, user: user),
-                ],
-              ),
-            ),
-          ),
-          const SizedBox(width: 8.0),
-          Padding(
-            padding: const EdgeInsets.symmetric(vertical: 8.0),
-            child: FollowRequestActionButton(
-              account: account,
-              user: user,
-              accept: true,
-              onDone: onDone,
-            ),
-          ),
-          const SizedBox(width: 8.0),
-          Padding(
-            padding: const EdgeInsets.symmetric(vertical: 8.0),
-            child: FollowRequestActionButton(
-              account: account,
-              user: user,
-              accept: false,
-              onDone: onDone,
-            ),
-          ),
-          const SizedBox(width: 8.0),
-        ],
       ),
     );
   }
