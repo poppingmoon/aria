@@ -19,6 +19,7 @@ class const FollowButton({
   required final Account account,
   required final String userId,
   final UserDetailed? user,
+  final bool isRefreshing = false,
 }) extends HookConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -34,8 +35,13 @@ class const FollowButton({
         ),
       ),
     };
+    ref.listen(userNotifierProvider(account, userId: userId), (_, next) {
+      if (next.hasValue) {
+        initialUser.value = null;
+      }
+    }, weak: true);
 
-    if (isLoading) {
+    if (!isRefreshing && isLoading) {
       final theme = Theme.of(context);
 
       return ElevatedButton(

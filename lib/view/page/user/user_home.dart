@@ -44,7 +44,7 @@ class const UserHome({
   final String? userId,
   final String? username,
   final String? host,
-}) extends ConsumerWidget {
+}) extends HookConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final user = ref.watch(
@@ -55,20 +55,29 @@ class const UserHome({
         host: host,
       ),
     );
+    final isRefreshing = useState(false);
 
     return HapticFeedbackRefreshIndicator(
-      onRefresh: () => ref.refresh(
-        userNotifierProvider(
-          account,
-          userId: userId,
-          username: username,
-          host: host,
-        ).future,
-      ),
+      onRefresh: () async {
+        isRefreshing.value = true;
+        try {
+          final _ = await ref.refresh(
+            userNotifierProvider(
+              account,
+              userId: userId,
+              username: username,
+              host: host,
+            ).future,
+          );
+        } finally {
+          isRefreshing.value = false;
+        }
+      },
       child: switch (user) {
         AsyncValue(value: final user?) => _UserHome(
           account: account,
           user: user,
+          isRefreshing: isRefreshing.value,
         ),
         AsyncValue(:final error?, :final stackTrace) => SingleChildScrollView(
           physics: const AlwaysScrollableScrollPhysics(),
@@ -92,6 +101,7 @@ class const UserHome({
 class const _UserHome({
   required final Account account,
   required final UserDetailed user,
+  required final bool isRefreshing,
 }) extends HookConsumerWidget {
   int? _calcAge(String birthday) {
     final date = switch (DateTime.tryParse(birthday)) {
@@ -160,7 +170,12 @@ class const _UserHome({
             children: [
               Column(
                 children: [
-                  UserBanner(account: account, user: user, expandOnTap: true),
+                  UserBanner(
+                    account: account,
+                    user: user,
+                    expandOnTap: true,
+                    isRefreshing: isRefreshing,
+                  ),
                   Container(
                     width: maxContentWidth,
                     height: 50.0,
