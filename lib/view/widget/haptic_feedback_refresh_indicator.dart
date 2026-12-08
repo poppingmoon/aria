@@ -3,8 +3,8 @@ import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../model/sound_settings.dart';
-import '../../provider/general_settings_notifier_provider.dart';
 import '../../provider/misskey_sfx_notifier_provider.dart';
+import '../../provider/sound_settings_notifier_provider.dart';
 
 class const HapticFeedbackRefreshIndicator({
   super.key,
@@ -15,9 +15,21 @@ class const HapticFeedbackRefreshIndicator({
 }) extends HookConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final enableHapticFeedback = ref.watch(
-      generalSettingsNotifierProvider.select(
-        (settings) => settings.enableHapticFeedback,
+    final enableReloadHoldFeedback = ref.watch(
+      soundSettingsNotifierProvider.select(
+        (settings) => switch (settings) {
+          SoundSettings(
+            notUseSound: false,
+            masterVolume: > 0.0,
+            sounds: {
+              OperationType.reloadHold: SoundStore(type: _?, volume: > 0.0),
+            },
+          ) ||
+          SoundSettings(
+            sounds: {OperationType.reloadHold: SoundStore(vibrate: true)},
+          ) => true,
+          _ => false,
+        },
       ),
     );
     final dragOffset = useState(0.0);
@@ -32,7 +44,7 @@ class const HapticFeedbackRefreshIndicator({
             .play()
             .ignore();
       },
-      notificationPredicate: enableHapticFeedback
+      notificationPredicate: enableReloadHoldFeedback
           ? (notification) {
               if (!notificationPredicate(notification)) {
                 return false;
