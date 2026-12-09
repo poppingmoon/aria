@@ -165,6 +165,11 @@ class const _TimelineDrawerExpansionTile({
           title: Text(t.misskey.drive),
           onTap: () => context.push('/$account/drive'),
         ),
+        ListTile(
+          leading: const Icon(Icons.person_add),
+          title: Text(t.misskey.followRequests),
+          onTap: () => context.push('/$account/follow-requests'),
+        ),
         if (i?.policies?.chatAvailability != ChatAvailability.unavailable &&
             (endpoints?.contains('chat/history') ?? true))
           ListTile(

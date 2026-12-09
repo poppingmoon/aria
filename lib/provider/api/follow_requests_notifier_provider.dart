@@ -22,7 +22,7 @@ class FollowRequestsNotifier extends _$FollowRequestsNotifier {
 
   Future<Iterable<FollowRequest>> _fetchRequests({String? untilId}) async {
     final requests = await _misskey.following.requests.list(
-      FollowingRequestsListRequest(untilId: untilId),
+      FollowingRequestsListRequest(untilId: untilId, limit: 20),
     );
     if (untilId != null) {
       return requests.where((request) => request.id.compareTo(untilId) < 0);
