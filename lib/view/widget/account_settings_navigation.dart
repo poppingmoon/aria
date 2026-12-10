@@ -2,10 +2,12 @@ import 'package:collection/collection.dart';
 import 'package:go_router/go_router.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:misskey_dart/misskey_dart.dart';
 
 import '../../i18n/strings.g.dart';
 import '../../model/account.dart';
 import '../../provider/accounts_notifier_provider.dart';
+import '../../provider/api/misskey_provider.dart';
 import '../../provider/push_subscription_notifier_provider.dart';
 import '../../provider/timeline_tabs_notifier_provider.dart';
 import '../../util/future_with_dialog.dart';
@@ -66,6 +68,7 @@ class const AccountSettingsNavigation({
       );
       if (!confirmed) return;
       if (!ref.context.mounted) return;
+
       await futureWithDialog(
         ref.context,
         ref
@@ -73,8 +76,14 @@ class const AccountSettingsNavigation({
             .unsubscribe()
             .then((_) => true),
       );
+      if (!ref.context.mounted) return;
+
+      // Keep the token for later revocation.
+      final misskey = ref.read(misskeyProvider(account));
+
       await ref.read(accountsNotifierProvider.notifier).remove(account);
       if (!ref.context.mounted) return;
+
       final tabs = ref
           .read(timelineTabsNotifierProvider)
           .where((tab) => tab.account == account);
@@ -90,6 +99,40 @@ class const AccountSettingsNavigation({
         }
       }
       if (!ref.context.mounted) return;
+
+      final isRevokeTokenSupported = await futureWithDialog(
+        ref.context,
+        Future.sync(() async {
+          try {
+            await misskey.i.revokeToken(const IRevokeTokenRequest(token: null));
+            return true;
+          } on MisskeyException catch (e) {
+            if (e.code == 'ACCESS_DENIED') {
+              return false;
+            }
+            rethrow;
+          }
+        }),
+      );
+      if (!ref.context.mounted) return;
+      if (isRevokeTokenSupported ?? false) {
+        final confirmed = await confirm(
+          ref.context,
+          message: t.aria.revokeTokenConfirm,
+        );
+        if (!ref.context.mounted) return;
+        if (confirmed) {
+          await futureWithDialog(
+            ref.context,
+            misskey.i.revokeToken(
+              IRevokeTokenRequest(token: misskey.apiService.token),
+            ),
+            message: t.aria.accessTokenRevoked,
+          );
+        }
+      }
+      if (!ref.context.mounted) return;
+
       ref.context.pop();
       if (selectedDestination != null && ref.context.canPop()) {
         ref.context.pop();
