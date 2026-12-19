@@ -469,32 +469,42 @@ class PostNotifier extends _$PostNotifier {
         ref.read(notesNotifierProvider(account).notifier).add(response);
         return response;
       }
-    } else {
-      if (state.scheduledAt != null) {
-        MeDetailed? i = _i;
-        try {
-          // ignore: riverpod_lint/only_use_keep_alive_inside_keep_alive
-          i ??= await ref.read(iNotifierProvider(account).future);
-        } catch (_) {}
-        if (i?.policies?.canScheduleNote ?? false) {
-          await _misskey.notes.create(state.toNotesCreateRequest());
-          unawaited(reset(keepHashtag: true));
-          return state.toNote();
-        } else if (i?.policies?.scheduleNoteMax case final scheduleNoteMax?
-            when scheduleNoteMax > 0) {
+    } else if (state.scheduledAt != null) {
+      List<String>? endpoints;
+      try {
+        // ignore: riverpod_lint/only_use_keep_alive_inside_keep_alive
+        endpoints = await ref.read(
+          endpointsNotifierProvider(account.host).future,
+        );
+      } catch (_) {}
+      if (endpoints != null && !endpoints.contains('notes/drafts/create')) {
+        if (endpoints.contains('notes/schedule/create')) {
           await _misskey.notes.schedule.create(
             state.toNotesScheduleCreateRequest(),
           );
+          final note = state.toNote();
           unawaited(reset(keepHashtag: true));
-          return state.toNote();
+          return note;
         } else {
-          final response = await _misskey.notes.drafts.create(
-            state.toNotesDraftsCreateRequest(),
-          );
-          unawaited(reset(keepHashtag: true));
-          return response.createdDraft.toNote();
+          MeDetailed? i = _i;
+          try {
+            // ignore: riverpod_lint/only_use_keep_alive_inside_keep_alive
+            i ??= await ref.read(iNotifierProvider(account).future);
+          } catch (_) {}
+          if (i?.policies?.canScheduleNote ?? false) {
+            await _misskey.notes.create(state.toNotesCreateRequest());
+            final note = state.toNote();
+            unawaited(reset(keepHashtag: true));
+            return note;
+          }
         }
       }
+      final response = await _misskey.notes.drafts.create(
+        state.toNotesDraftsCreateRequest(),
+      );
+      unawaited(reset(keepHashtag: true));
+      return response.createdDraft.toNote();
+    } else {
       final response = await _misskey.notes.create(
         state.toNotesCreateRequest(),
       );

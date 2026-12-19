@@ -23,7 +23,7 @@ class NoteDraftsNotifier extends _$NoteDraftsNotifier {
 
   Future<Iterable<NoteDraft>> _fetchDrafts({String? untilId}) async {
     final drafts = await _misskey.notes.drafts.list(
-      NotesDraftsListRequest(untilId: untilId),
+      NotesDraftsListRequest(untilId: untilId, scheduled: false),
     );
     ref.read(notesNotifierProvider(account).notifier).addAll([
       for (final draft in drafts) ...[?draft.reply, ?draft.renote],

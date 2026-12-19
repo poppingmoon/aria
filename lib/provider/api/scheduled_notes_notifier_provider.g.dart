@@ -56,7 +56,7 @@ final class ScheduledNotesNotifierProvider
 }
 
 String _$scheduledNotesNotifierHash() =>
-    r'8bf75a3a5d5fe336150c96fc0620f4e4942f835e';
+    r'7f7659840118689b0332008058782facefe7868f';
 
 final class ScheduledNotesNotifierFamily extends $Family
     with

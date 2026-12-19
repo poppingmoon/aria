@@ -55,7 +55,7 @@ final class NoteDraftsNotifierProvider
 }
 
 String _$noteDraftsNotifierHash() =>
-    r'c906225065a92f0977ef0c3ce2b1bb5e1a1c5dce';
+    r'980e57f62640d2be8f4ce3870db2bb0cfdf78fba';
 
 final class NoteDraftsNotifierFamily extends $Family
     with
