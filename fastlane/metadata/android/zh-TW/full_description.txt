@@ -1,13 +1,13 @@
-Aria is a client app for Misskey, a federated social media platform.
+Aria 是 Misskey 的用戶端應用程式，Misskey 是一個聯邦式社群媒體平台。
 
-Supports most of Misskey's features
-Aria supports most of the functions available in Misskey, including viewing various types of timelines, posting notes, editing clips, lists or antennas, etc.
+支援 Misskey 的大部分功能
+Aria 支援 Misskey 提供的大部分功能，包括瀏覽各種時間軸、發布貼文，以及編輯摘錄、清單或天線等。
 
-Swipe to switch between multiple accounts (of multiple servers)
-Aria makes it easy to view different timelines by saving the timelines you want to view as tabs. Adding any account's timeline to a tab makes it easy to follow topics across servers.
+滑動即可在多個帳戶（包含不同伺服器的帳戶）之間切換
+Aria 可將你想看的時間軸儲存為分頁，輕鬆瀏覽各種時間軸。只要將任何帳戶的時間軸加入分頁，就能輕鬆跨伺服器追蹤各種話題。
 
-Based on the design of the official Misskey Web client
-The user interface is designed to look familiar, similar to the official Misskey front-end. It also supports note decoration with MFM.
+以 Misskey 官方網頁版用戶端的設計為基礎
+使用者介面的設計與 Misskey 官方前端相似，讓你一上手就感到熟悉，並支援以 MFM 裝飾貼文。
 
-Highly customizable
-Numerous settings, such as reaction display size and display of user icons, can be changed and adjusted to your liking. Also, you can change the theme to decorate the application with your favorite colors.
+高度可自訂
+反應的顯示大小、使用者圖示的顯示方式等眾多設定，都能依你的喜好調整。你也可以更換主題，用喜愛的色彩裝飾應用程式。
