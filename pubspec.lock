@@ -1438,8 +1438,8 @@ packages:
     dependency: "direct main"
     description:
       path: "."
-      ref: "6c08693661ef9d1b5032d590cd05152e57eaff6c"
-      resolved-ref: "6c08693661ef9d1b5032d590cd05152e57eaff6c"
+      ref: e87d5819aa585e7d45cc263b314794450569d0ab
+      resolved-ref: e87d5819aa585e7d45cc263b314794450569d0ab
       url: "https://github.com/poppingmoon/misskey_dart"
     source: git
     version: "1.0.0"

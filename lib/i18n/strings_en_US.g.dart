@@ -59,6 +59,9 @@ class Translations$aria$en_US {
 		const TextSpan(text: '?'),
 	]);
 
+	/// en-US: 'Successfully revoked the access token'
+	String get accessTokenRevoked => 'Successfully revoked the access token';
+
 	/// en-US: 'Successfully updated an access token'
 	String get accessTokenUpdated => 'Successfully updated an access token';
 
@@ -499,6 +502,9 @@ class Translations$aria$en_US {
 
 	/// en-US: 'Reset'
 	String get reset => 'Reset';
+
+	/// en-US: 'Would you like to invalidate the access token?'
+	String get revokeTokenConfirm => 'Would you like to invalidate the access token?';
 
 	/// en-US: 'Rotate'
 	String get rotate => 'Rotate';
