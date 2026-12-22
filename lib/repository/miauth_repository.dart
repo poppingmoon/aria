@@ -66,6 +66,7 @@ class const MiAuthRepository(final Dio dio) {
   ) async {
     final response = await dio.postUri<Map<String, dynamic>>(
       serverUrl.replace(pathSegments: ['api', 'miauth', sessionId, 'check']),
+      data: {},
     );
     if (response.data case {
       'ok': true,
