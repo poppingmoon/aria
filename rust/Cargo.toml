@@ -10,7 +10,7 @@ crate-type = ["cdylib", "staticlib"]
 unexpected_cfgs = { level = "warn", check-cfg = ['cfg(frb_expand)'] }
 
 [dependencies]
-aiscript = { git = "https://github.com/poppingmoon/aiscript-rs", rev = "d7a136d0140e53c2bb032c1e02163e358896e202" }
+aiscript = { git = "https://github.com/poppingmoon/aiscript-rs", rev = "cce43a1104183f12da597f932be76d6bc4e60c7e" }
 flutter_rust_bridge = "=2.13.0"
 futures = "0.3"
 indexmap = "2.3"

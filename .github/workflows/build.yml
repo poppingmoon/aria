@@ -80,9 +80,16 @@ jobs:
       - name: Remove unused files
         run: rm -rf /opt/hostedtoolcache
 
-      - name: Set local_build to true
+      - name: Set user_defines
         run: >
-          sed -i 's/local_build: false/local_build: true/' pubspec.yaml
+          echo
+          'hooks:
+            user_defines:
+              boring:
+                buildMode: checkout
+              isar_community:
+                local_build: true
+          ' >> pubspec.yaml
 
       - name: Copy files to env.APK_BUILD_DIR
         run: |
@@ -90,7 +97,7 @@ jobs:
           cp -r . ${{ env.APK_BUILD_DIR }}
 
       - name: Install Flutter
-        uses: subosito/flutter-action@v2.23.0
+        uses: subosito/flutter-action@v2.24.0
         with:
           channel: stable
           flutter-version-file: .fvmrc
@@ -172,7 +179,7 @@ jobs:
           persist-credentials: false
 
       - name: Install Flutter
-        uses: subosito/flutter-action@v2.23.0
+        uses: subosito/flutter-action@v2.24.0
         with:
           channel: stable
           flutter-version-file: .fvmrc
@@ -228,7 +235,7 @@ jobs:
           persist-credentials: false
 
       - name: Install Flutter
-        uses: subosito/flutter-action@v2.23.0
+        uses: subosito/flutter-action@v2.24.0
         with:
           channel: stable
           flutter-version-file: .fvmrc
@@ -324,7 +331,7 @@ jobs:
           persist-credentials: false
 
       - name: Install Flutter
-        uses: subosito/flutter-action@v2.23.0
+        uses: subosito/flutter-action@v2.24.0
         with:
           channel: stable
           flutter-version-file: .fvmrc
@@ -383,7 +390,7 @@ jobs:
         run: rustup update
 
       - name: Install Flutter
-        uses: subosito/flutter-action@v2.23.0
+        uses: subosito/flutter-action@v2.24.0
         with:
           channel: stable
           flutter-version-file: .fvmrc
@@ -494,7 +501,7 @@ jobs:
           persist-credentials: false
 
       - name: Install Flutter
-        uses: subosito/flutter-action@v2.23.0
+        uses: subosito/flutter-action@v2.24.0
         with:
           channel: master
           flutter-version-file: .fvmrc
@@ -550,7 +557,7 @@ jobs:
           skip-decompress: true
 
       - name: Release
-        uses: softprops/action-gh-release@v3.0.5
+        uses: softprops/action-gh-release@v3.1.1
         with:
           files: aria-${{ github.ref_name }}*
           draft: true
@@ -574,7 +581,7 @@ jobs:
 
       - name: Authenticate to Google Cloud
         id: auth
-        uses: google-github-actions/auth@v3.0.0
+        uses: google-github-actions/auth@v3.1.0
         with:
           workload_identity_provider: ${{ secrets.WORKLOAD_IDENTITY_PROVIDER }}
           service_account: ${{ secrets.SERVICE_ACCOUNT }}
