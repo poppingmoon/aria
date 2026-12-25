@@ -28,7 +28,6 @@ import 'extension/user_extension.dart';
 import 'gen/assets.gen.dart';
 import 'i18n/strings.g.dart';
 import 'model/account.dart';
-import 'model/id.dart';
 import 'provider/apns_push_connector_provider.dart';
 import 'provider/cache_manager_provider.dart';
 import 'provider/general_settings_notifier_provider.dart';
@@ -43,6 +42,7 @@ import 'provider/web_push_key_set_notifier_provider.dart';
 import 'repository/window_position_repository.dart';
 import 'repository/window_size_repository.dart';
 import 'router/router.dart';
+import 'util/fast_hash.dart';
 import 'util/get_retry_delay.dart';
 import 'util/twemoji.dart';
 import 'view/dialog/error_message_dialog.dart';
@@ -711,7 +711,18 @@ class const Aria({super.key}) extends HookConsumerWidget {
           }
 
           await flutterLocalNotificationsPlugin.show(
-            id: DateTime.now().millisecondsSinceEpoch & 0x7fffffff,
+            id:
+                switch (notification) {
+                  NotificationPushNotification(
+                    body: PushNotificationBody(:final id),
+                  ) ||
+                  NewChatMessagePushNotification(
+                    body: ChatMessage(:final id),
+                  ) => fastHash(id),
+                  ReadAllNotificationsPushNotification(:final dateTime) =>
+                    (dateTime ?? DateTime.now()).millisecondsSinceEpoch,
+                } &
+                0x7fffffff,
             title: title,
             body: body,
             notificationDetails: NotificationDetails(
@@ -741,12 +752,13 @@ class const Aria({super.key}) extends HookConsumerWidget {
             payload: jsonEncode(notification),
           );
 
-          final userId = notification.userId;
-          final summaryId = userId != null
-              ? Id.tryParse(userId)?.date.millisecondsSinceEpoch
-              : null;
           await flutterLocalNotificationsPlugin.show(
-            id: (summaryId ?? 0) & 0x7fffffff,
+            id:
+                switch (notification.userId) {
+                  final userId? => fastHash(userId),
+                  _ => 0,
+                } &
+                0x7fffffff,
             title: title,
             body: body,
             notificationDetails: NotificationDetails(
