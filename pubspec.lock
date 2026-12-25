@@ -29,10 +29,10 @@ packages:
     dependency: transitive
     description:
       name: android_file_picker
-      sha256: a4231d430c2d4f21a5024b69e7830309db79eac8ad20ddad03e7e721db42acb4
+      sha256: f7f2815a7da15596137b59ab398475d03d3f85f498b505432dce09fce0a942da
       url: "https://pub.dev"
     source: hosted
-    version: "2.2.2"
+    version: "2.4.1"
   animated_image:
     dependency: "direct main"
     description:
@@ -110,10 +110,10 @@ packages:
     dependency: "direct main"
     description:
       name: audio_video_progress_bar
-      sha256: "552b1f73c56c4c88407999e0a8507176f60c56de3e6d63bc20a0eab48467d4c9"
+      sha256: "4f0035addaf88da58d945f02c3a208f53296792a5f600b9172446276d2038a04"
       url: "https://pub.dev"
     source: hosted
-    version: "2.0.3"
+    version: "3.0.0"
   audioplayers:
     dependency: "direct main"
     description:
@@ -178,6 +178,14 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "2.1.2"
+  boring:
+    dependency: transitive
+    description:
+      name: boring
+      sha256: "4dec1614ca21785a7ff7311ad201a93433f9ef59fdc1bd09f1ecf22ebe26a369"
+      url: "https://pub.dev"
+    source: hosted
+    version: "0.6.0"
   build:
     dependency: transitive
     description:
@@ -214,10 +222,10 @@ packages:
     dependency: "direct dev"
     description:
       name: build_runner
-      sha256: "96b9da39a3a8d4365aa1ca6f7655437d80f514ba13d4c21d8408cc8aacb94681"
+      sha256: "0a1f99cc630ab049f469369eec077635b28bab29e8d053bde61c8ad0c9b67d65"
       url: "https://pub.dev"
     source: hosted
-    version: "2.17.1"
+    version: "2.17.2"
   built_collection:
     dependency: transitive
     description:
@@ -238,10 +246,10 @@ packages:
     dependency: "direct main"
     description:
       name: cached_network_image
-      sha256: "0becf4bda824759d5e1a0b3b6a7cdd5e195fa22ddd44a0ec4aa6665059f5928c"
+      sha256: b7791a38ad1ad9ff36f8fb732f7a2c27068639996de5f81f94af090defa102b7
       url: "https://pub.dev"
     source: hosted
-    version: "4.1.1"
+    version: "4.1.2"
   cached_network_image_platform_interface:
     dependency: transitive
     description:
@@ -490,14 +498,6 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "2.1.0"
-  equatable:
-    dependency: transitive
-    description:
-      name: equatable
-      sha256: "3bce007a596ff8b3119c45d68aaef631272537c03d30e5d4534dd24bf4c5eaa2"
-      url: "https://pub.dev"
-    source: hosted
-    version: "2.1.0"
   extended_image:
     dependency: "direct main"
     description:
@@ -550,42 +550,42 @@ packages:
     dependency: "direct main"
     description:
       name: file_picker
-      sha256: "5b99250437a4d34ee2cdc0686924452103540eaa1c248094b63f07f9d7216f6c"
+      sha256: "97854995ab7735490bb57036332a65f035810141d370676ddec816fd361b2e38"
       url: "https://pub.dev"
     source: hosted
-    version: "13.4.1"
+    version: "13.6.3"
   file_picker_darwin:
     dependency: transitive
     description:
       name: file_picker_darwin
-      sha256: "34e3344225bccfa1d45a8af025da58702f13efecad67b763dc0eb2691f388afb"
+      sha256: aaba39cfab1d393faeb2ab1dd7acbf5e7e0ec72d5dda536fced126a3a34a4e18
       url: "https://pub.dev"
     source: hosted
-    version: "2.5.2"
+    version: "2.7.1"
   file_picker_linux:
     dependency: transitive
     description:
       name: file_picker_linux
-      sha256: cf3889644e8e54551f5c3a4f98b6b6ef5f0ef85c07d2a0c1a969538983be2f9b
+      sha256: bb50ad23ba926b90b572705a7d13e1db4d84261e841d09d72218a749b292b678
       url: "https://pub.dev"
     source: hosted
-    version: "2.0.5"
+    version: "2.1.0"
   file_picker_platform_interface:
     dependency: transitive
     description:
       name: file_picker_platform_interface
-      sha256: a2ef71c4628f92a4471d424576e3bf7042b40a2683c9f9a0e3033a7fc7f7763c
+      sha256: "9d94eb4c82bb1cc49a986fe8c463f320c65b429c0b47caa1d3e857645babb8d4"
       url: "https://pub.dev"
     source: hosted
-    version: "4.3.0"
+    version: "4.5.0"
   file_picker_web:
     dependency: transitive
     description:
       name: file_picker_web
-      sha256: "97f7085e3c4f5724595bbd94e8f380f7a690e9066140a5fb711e97ac45a02008"
+      sha256: "8a1ed3d12401f10ec42a91a568b30207e7937a5a116956b83ba9301344c6da59"
       url: "https://pub.dev"
     source: hosted
-    version: "4.2.2"
+    version: "4.4.0"
   fixnum:
     dependency: transitive
     description:
@@ -620,10 +620,10 @@ packages:
     dependency: "direct main"
     description:
       name: flutter_cache_manager
-      sha256: a42024cf8bbb7e1f4d2875301660f62543601a4c3b20119ea9a683e4d191d0f4
+      sha256: d2be040b4d61122ad05b9d27c3f916d1e8cc9b22d04be9fcc58c52c4b80a3677
       url: "https://pub.dev"
     source: hosted
-    version: "3.5.0"
+    version: "3.6.0"
   flutter_driver:
     dependency: transitive
     description: flutter
@@ -649,11 +649,11 @@ packages:
     dependency: "direct main"
     description:
       path: flutter_highlighting
-      ref: d4787ea8603e9176cb1c22ba7ca23fe4ccdc0433
-      resolved-ref: d4787ea8603e9176cb1c22ba7ca23fe4ccdc0433
+      ref: "04bb9e51290a08093f97cd3fc576d0fc109a6331"
+      resolved-ref: "04bb9e51290a08093f97cd3fc576d0fc109a6331"
       url: "https://github.com/poppingmoon/dart-highlighting"
     source: git
-    version: "0.9.1+11.8.0"
+    version: "0.9.1+11.11.1"
   flutter_hooks:
     dependency: "direct main"
     description:
@@ -797,10 +797,10 @@ packages:
     dependency: "direct main"
     description:
       name: flutter_local_notifications
-      sha256: "2b7579556c117b535ef83835798a7f3c4003dc892a888a4a99f2107bca7b6675"
+      sha256: cc29d7a6fd2487ae9e62f8f8bfe1a57a38cf7fa929b15bcbf6caed760c07829f
       url: "https://pub.dev"
     source: hosted
-    version: "23.0.4"
+    version: "23.2.0"
   flutter_local_notifications_linux:
     dependency: transitive
     description:
@@ -821,18 +821,18 @@ packages:
     dependency: transitive
     description:
       name: flutter_local_notifications_web
-      sha256: ef117694fbfcd82308ab0e324cfc9282fa50c192e24ec54a58173ae327ebc544
+      sha256: "6643bc279ad092f27e1cbb036efd38de7e836709a679cbd876f7dda65ab9f278"
       url: "https://pub.dev"
     source: hosted
-    version: "2.0.0"
+    version: "2.1.1"
   flutter_local_notifications_windows:
     dependency: transitive
     description:
       name: flutter_local_notifications_windows
-      sha256: "8e80ac29433c71e267493b397457e3a8430c5c1d9c76bb58a6971c016cdba3d7"
+      sha256: b020302f4163596b3896284e9b92832bb18b3cf66d38f18d563a9c341c9e7e55
       url: "https://pub.dev"
     source: hosted
-    version: "4.0.1"
+    version: "4.1.0"
   flutter_localizations:
     dependency: "direct main"
     description: flutter
@@ -922,10 +922,10 @@ packages:
     dependency: "direct main"
     description:
       name: flutter_svg
-      sha256: "5b0dd02de78d110e4acaca042e3be80c9b2ec04c1f41a83ca39a717497c7e2d2"
+      sha256: "3122d9b4bca546250b635096913d35a5e7ffd646a71fc31f83460a74d6132ac8"
       url: "https://pub.dev"
     source: hosted
-    version: "2.5.1"
+    version: "2.6.0"
   flutter_test:
     dependency: "direct dev"
     description: flutter
@@ -969,19 +969,19 @@ packages:
     dependency: "direct main"
     description:
       path: "."
-      ref: "5ab2dbee10f7105177b618e702ebeb41eac15ae1"
-      resolved-ref: "5ab2dbee10f7105177b618e702ebeb41eac15ae1"
+      ref: "5ef5fe53cf8dca1c96a12f0be041c1fb1f41b4a8"
+      resolved-ref: "5ef5fe53cf8dca1c96a12f0be041c1fb1f41b4a8"
       url: "https://github.com/poppingmoon/fvp"
     source: git
-    version: "0.40.0"
+    version: "0.41.0"
   gal:
     dependency: "direct main"
     description:
       name: gal
-      sha256: "5bd6542d6a387b76b50a803ad87573f3f505baea7c7153054f6d8fac7fc46d98"
+      sha256: "9351ffa766dc7c53604767f77220452566849c200b3b4bbf2832a4aaffba7294"
       url: "https://pub.dev"
     source: hosted
-    version: "3.0.1"
+    version: "3.0.2"
   gal_linux:
     dependency: "direct main"
     description:
@@ -1003,10 +1003,10 @@ packages:
     dependency: "direct main"
     description:
       name: go_router
-      sha256: "63582ac4bb8a81800633d3db895d1435adc3dfae5972da9830fb6cd21cd0b35a"
+      sha256: e6a22be350fee0b36b17cbb9f786fec804d314b9187149353877a575ef25ef2c
       url: "https://pub.dev"
     source: hosted
-    version: "18.1.5"
+    version: "18.2.1"
   google_fonts:
     dependency: "direct main"
     description:
@@ -1035,11 +1035,11 @@ packages:
     dependency: "direct main"
     description:
       path: highlighting
-      ref: d4787ea8603e9176cb1c22ba7ca23fe4ccdc0433
-      resolved-ref: d4787ea8603e9176cb1c22ba7ca23fe4ccdc0433
+      ref: "04bb9e51290a08093f97cd3fc576d0fc109a6331"
+      resolved-ref: "04bb9e51290a08093f97cd3fc576d0fc109a6331"
       url: "https://github.com/poppingmoon/dart-highlighting"
     source: git
-    version: "0.9.1+11.8.0"
+    version: "0.9.1+11.11.1"
   hooks:
     dependency: transitive
     description:
@@ -1060,10 +1060,10 @@ packages:
     dependency: "direct main"
     description:
       name: html
-      sha256: "43b67b8f43321ab066817dfac5619596c98bb1b61624e77203bb4351785f9699"
+      sha256: "14b94413ed6af755e3df5780fb148bb3280e2062fbe68864a9b7ca5f88bc89c8"
       url: "https://pub.dev"
     source: hosted
-    version: "0.15.7"
+    version: "0.15.8"
   http:
     dependency: transitive
     description:
@@ -1108,10 +1108,10 @@ packages:
     dependency: "direct main"
     description:
       name: image
-      sha256: bc13f61f0f5cb77936e78ae5dae3800f442718dac5d2bc4654f03c239230ed0c
+      sha256: c67d4eaad33702d3f0a9fb4becd90bc770ef2b9ffd10410a73335d8ce00b0b05
       url: "https://pub.dev"
     source: hosted
-    version: "4.13.1"
+    version: "4.14.0"
   image_compression:
     dependency: "direct main"
     description:
@@ -1186,8 +1186,8 @@ packages:
     dependency: "direct main"
     description:
       path: "packages/isar_community"
-      ref: eff259ff1d6d2335c90a08edb9c026846e3096e3
-      resolved-ref: eff259ff1d6d2335c90a08edb9c026846e3096e3
+      ref: b2b1dab69e117adbc7f6ce7f9890b0231a5f7612
+      resolved-ref: b2b1dab69e117adbc7f6ce7f9890b0231a5f7612
       url: "https://github.com/poppingmoon/isar-community"
     source: git
     version: "3.4.1"
@@ -1195,8 +1195,8 @@ packages:
     dependency: "direct dev"
     description:
       path: "packages/isar_community_generator"
-      ref: eff259ff1d6d2335c90a08edb9c026846e3096e3
-      resolved-ref: eff259ff1d6d2335c90a08edb9c026846e3096e3
+      ref: b2b1dab69e117adbc7f6ce7f9890b0231a5f7612
+      resolved-ref: b2b1dab69e117adbc7f6ce7f9890b0231a5f7612
       url: "https://github.com/poppingmoon/isar-community"
     source: git
     version: "3.4.1"
@@ -1397,10 +1397,10 @@ packages:
     dependency: "direct main"
     description:
       name: material_ui
-      sha256: "222670e8b0340f8dd873b21e7a5fcc7fd1872402faa3b21848cd6d96366a3c88"
+      sha256: "78e38fa3f51c5210da9f4880a5ced6104286d03bec9852bc36339f204e80c626"
       url: "https://pub.dev"
     source: hosted
-    version: "1.12.0"
+    version: "1.14.0"
   matrix2d:
     dependency: transitive
     description:
@@ -1471,20 +1471,19 @@ packages:
   native_toolchain_cmake:
     dependency: transitive
     description:
-      path: "."
-      ref: "7d226f73d048e1c0e634242613b9f82bc666192a"
-      resolved-ref: "7d226f73d048e1c0e634242613b9f82bc666192a"
-      url: "https://github.com/poppingmoon/native_toolchain_cmake"
-    source: git
-    version: "0.3.3"
+      name: native_toolchain_cmake
+      sha256: "86748a3c54f15a332100deeb1e2f33f6286d2727f39876f5b60d1bd04510705a"
+      url: "https://pub.dev"
+    source: hosted
+    version: "0.3.4"
   native_toolchain_rust:
     dependency: "direct main"
     description:
       name: native_toolchain_rust
-      sha256: "4ebc247bc86c687e7f1a3eaff359cba9d9f9e6fcb9305da04c0c51dd2c751064"
+      sha256: "4276c24640457dfa5bffbac235067f79e5cfe48744bd589e012ef8877da77e49"
       url: "https://pub.dev"
     source: hosted
-    version: "1.1.2"
+    version: "1.2.0"
   nativeapi:
     dependency: "direct main"
     description:
@@ -1577,10 +1576,10 @@ packages:
     dependency: "direct main"
     description:
       name: path_provider
-      sha256: a7f4874f987173da295a61c181b8ee71dab59b332a486b391babf26a1b884825
+      sha256: "0c96a414722bb63f2aa059adef62ff675bb019630b02d45813aedd09669fd413"
       url: "https://pub.dev"
     source: hosted
-    version: "2.1.6"
+    version: "2.1.7"
   path_provider_android:
     dependency: transitive
     description:
@@ -1983,10 +1982,10 @@ packages:
     dependency: "direct main"
     description:
       name: slang
-      sha256: "4dc638afbcbb95392dbad4ae1d89d8fac568a1a9651c0c546a28856d10438698"
+      sha256: b61123cf906837a2b99d0ad330ec7f4da1b64affb729ca5d3752d05cdd24ffc4
       url: "https://pub.dev"
     source: hosted
-    version: "4.19.3"
+    version: "4.19.4"
   slang_build_runner:
     dependency: "direct dev"
     description:
@@ -2160,11 +2159,11 @@ packages:
     dependency: "direct main"
     description:
       path: "."
-      ref: "030e8d5f6167071016ebc9fe7359003a4f78dcc3"
-      resolved-ref: "030e8d5f6167071016ebc9fe7359003a4f78dcc3"
+      ref: e153a0e234eec6d80c53b04ae3c0c9f2b864210a
+      resolved-ref: e153a0e234eec6d80c53b04ae3c0c9f2b864210a
       url: "https://github.com/poppingmoon/tinycolor2"
     source: git
-    version: "3.0.1"
+    version: "3.2.1"
   toml:
     dependency: transitive
     description:
@@ -2310,10 +2309,10 @@ packages:
     dependency: "direct main"
     description:
       name: uuid
-      sha256: "9b129329f58692f6e6578329498a8fe9fbe98f090beb764ffbb8ee2eadd01dcd"
+      sha256: "83dbef912bd344d484f1fabbde8e38e83c81b1a78d77f15d22017325e12ba013"
       url: "https://pub.dev"
     source: hosted
-    version: "4.6.0"
+    version: "4.7.0"
   vector_graphics:
     dependency: transitive
     description:
@@ -2443,14 +2442,13 @@ packages:
     source: hosted
     version: "3.0.3"
   webcrypto:
-    dependency: "direct overridden"
+    dependency: transitive
     description:
-      path: "."
-      ref: "390a592e46e91ee5efc3b623bf5f0bcbd248f05b"
-      resolved-ref: "390a592e46e91ee5efc3b623bf5f0bcbd248f05b"
-      url: "https://github.com/poppingmoon/webcrypto.dart"
-    source: git
-    version: "0.6.2"
+      name: webcrypto
+      sha256: "218a9848047b56785bbd97369cb62449b29da8a14b65fd993fcb173b340226ae"
+      url: "https://pub.dev"
+    source: hosted
+    version: "0.6.4"
   webdriver:
     dependency: transitive
     description:
@@ -2463,8 +2461,8 @@ packages:
     dependency: "direct main"
     description:
       path: "."
-      ref: a6772ec882769a1a0fa67204d992ee45d1fa6714
-      resolved-ref: a6772ec882769a1a0fa67204d992ee45d1fa6714
+      ref: c506a193608236a10a6ef2d31cbdff72ef86e0c5
+      resolved-ref: c506a193608236a10a6ef2d31cbdff72ef86e0c5
       url: "https://github.com/poppingmoon/webfont_list"
     source: git
     version: "1.0.0"
@@ -2504,10 +2502,10 @@ packages:
     dependency: transitive
     description:
       name: windows_file_picker
-      sha256: cd1be37ada0abcfaa55bddb7410e8515844e35cd77669c35d9a28a15722299d8
+      sha256: b71e85917b0ec2bae23c2c08336c22384590231e6572cc61b6e1060eff66c892
       url: "https://pub.dev"
     source: hosted
-    version: "2.0.2"
+    version: "2.2.0"
   xdg_directories:
     dependency: transitive
     description:

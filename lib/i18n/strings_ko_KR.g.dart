@@ -1563,6 +1563,7 @@ class Translations$misskey$ko_KR extends Translations$misskey$en_US {
 	@override String get cannotSelectSensitiveMedia => '민감한 미디어는 선택할 수 없습니다.';
 	@override String get cannotSelectSensitiveMediaDescription => '자신이 민감함 설정을 하고 있지 않음에도 이 에러가 나온 경우, 자동 판정에 의해 민감한 미디어로 간주됐을 수 있습니다.\n서버의 규칙과 대조했을 때 불필요한 경우에는 파일의 민감함 설정을 해제하고 한 번 더 시도해 주십시오.';
 	@override String get noDescription => '설명문이 없습니다';
+	@override String driveFileSelectionLimitReached({required Object max}) => '한 번에 선택 가능한 파일은 ${max}개까지입니다';
 	@override String get alwaysConfirmFollow => '팔로우일 때 항상 확인하기';
 	@override String get inquiry => '문의하기';
 	@override String get tryAgain => '다시 시도해 주세요.';
@@ -1828,6 +1829,7 @@ class Translations$misskey$imageFrameEditor_$ko_KR extends Translations$misskey$
 	@override String get header => '헤더';
 	@override String get footer => '꼬리말';
 	@override String get borderThickness => '테두리의 폭';
+	@override String get borderRadius => '모서리 둥글게';
 	@override String get labelThickness => '라벨의 폭';
 	@override String get labelScale => '라벨의 스케일';
 	@override String get centered => '중앙 정렬';
@@ -5019,6 +5021,8 @@ class Translations$misskey$imageEffector_$fxs_$ko_KR extends Translations$misske
 	@override String get grayscale => '흑백';
 	@override String get blur => '흐림 효과';
 	@override String get pixelate => '모자이크';
+	@override String get vignette => '비네트 효과';
+	@override String get bloom => '번짐 효과';
 	@override String get colorAdjust => '색조 보정';
 	@override String get colorClamp => '색 압축';
 	@override String get colorClampAdvanced => '색 압축(고급)';
@@ -5048,6 +5052,7 @@ class Translations$misskey$imageEffector_$fxProps_$ko_KR extends Translations$mi
 	@override String get offset => '위치';
 	@override String get color => '색';
 	@override String get opacity => '불투명도';
+	@override String get additiveBlend => '추가 합성';
 	@override String get normalize => '노멀라이즈';
 	@override String get amount => '양';
 	@override String get lightness => '밝음';

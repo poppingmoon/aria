@@ -8,17 +8,17 @@ workflows:
         - 'actions/download-artifact@v8.0.2'
         - 'actions/setup-java@v6.3.0'
         - 'actions/upload-artifact@v7.0.2'
-        - 'google-github-actions/auth@v3.0.0'
+        - 'google-github-actions/auth@v3.1.0'
         - 'r0adkll/upload-google-play@v1.1.5'
-        - 'softprops/action-gh-release@v3.0.5'
-        - 'subosito/flutter-action@v2.23.0'
+        - 'softprops/action-gh-release@v3.1.1'
+        - 'subosito/flutter-action@v2.24.0'
         - 'timheuer/base64-to-file@v2.0.0'
     '.github/workflows/ci.yml':
         - 'actions/checkout@v7.0.1'
         - 'futureware-tech/simulator-action@v6'
         - 'nick-fields/retry@v4.0.0'
         - 'reviewdog/action-suggester@v1.27.1'
-        - 'subosito/flutter-action@v2.23.0'
+        - 'subosito/flutter-action@v2.24.0'
 dependencies:
     'actions/cache@v5':
         ref: 'v5'
@@ -50,9 +50,9 @@ dependencies:
         commit: 'sha1-c768f52966d5f70335ec77881f9806b24a52f80e'
         owner_id: 15038798
         repo_id: 356594772
-    'google-github-actions/auth@v3.0.0':
-        ref: 'v3.0.0'
-        commit: 'sha1-7c6bc770dae815cd3e89ee6cdf493a5fab2cc093'
+    'google-github-actions/auth@v3.1.0':
+        ref: 'v3.1.0'
+        commit: 'sha1-9f7340860df7cdfaba9f643d21e26ff0024a5e77'
         owner_id: 71461757
         repo_id: 407242578
     'nick-fields/retry@v4.0.0':
@@ -77,14 +77,14 @@ dependencies:
         repo_id: 284627247
         uses:
             - 'reviewdog/action-setup@d8a7baabd7f3e8544ee4dbde3ee41d0011c3a93f'
-    'softprops/action-gh-release@v3.0.5':
-        ref: 'v3.0.5'
-        commit: 'sha1-88b783939ccdbabad21b9a37510aed7fad5f2e60'
+    'softprops/action-gh-release@v3.1.1':
+        ref: 'v3.1.1'
+        commit: 'sha1-4b16ca36ffa01f3b44351ceb81325d21f48602d5'
         owner_id: 2242
         repo_id: 204253808
-    'subosito/flutter-action@v2.23.0':
-        ref: 'v2.23.0'
-        commit: 'sha1-1a449444c387b1966244ae4d4f8c696479add0b2'
+    'subosito/flutter-action@v2.24.0':
+        ref: 'v2.24.0'
+        commit: 'sha1-65e5822761c45b7f5db6a348c78e39e77e3ff2dc'
         owner_id: 73028
         repo_id: 202116560
         uses:

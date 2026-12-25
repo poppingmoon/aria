@@ -2179,6 +2179,12 @@
             "state": "translated",
             "value": "帖子已定时"
           }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "貼文已排程"
+          }
         }
       }
     },

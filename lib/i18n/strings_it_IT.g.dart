@@ -1544,13 +1544,13 @@ class _Translations$misskey$it_IT extends Translations$misskey$en_US {
 	@override String get externalServices => 'Servizi esterni';
 	@override String get sourceCode => 'Codice sorgente';
 	@override String get sourceCodeIsNotYetProvided => '';
-	@override String get repositoryUrl => 'URL della repository';
+	@override String get repositoryUrl => 'URL del codice sorgente';
 	@override String get repositoryUrlDescription => 'Se esiste un repository il cui il codice sorgente è disponibile pubblicamente, inserisci il suo URL. Se stai utilizzando Misskey così com\'è (senza alcuna modifica al codice sorgente), inserisci https://github.com/misskey-dev/misskey.';
 	@override String get repositoryUrlOrTarballRequired => 'Se non disponi di un repository pubblico, dovrai fornire un file tarball (tar). Vedere .config/example.yml per i dettagli.';
 	@override String get feedback => 'Feedback';
 	@override String get feedbackUrl => 'URL di feedback';
 	@override String get impressum => 'Dichiarazione di proprietà';
-	@override String get impressumUrl => 'URL della dichiarazione di proprietà';
+	@override String get impressumUrl => 'URL con le informazioni sull\'operatore';
 	@override String get impressumDescription => 'La dichiarazione di proprietà, è obbligatoria in alcuni paesi come la Germania (Impressum).';
 	@override String get privacyPolicy => 'Informativa ai sensi del Reg. UE 2016/679 (GDPR)';
 	@override String get privacyPolicyUrl => 'URL della informativa privacy';
@@ -1605,6 +1605,7 @@ class _Translations$misskey$it_IT extends Translations$misskey$en_US {
 	@override String get cannotSelectSensitiveMedia => 'Impossibile selezionare il media esplicito';
 	@override String get cannotSelectSensitiveMediaDescription => 'Se si ottiene questo errore senza aver contrassegnato il contenuto come sensibile, il file potrebbe essere stato automaticamente classificato come tale.\nConsiderando il regolamento del server, valutare se rimuovere l\'attributo "contenuto esplicito" e riprovare.';
 	@override String get noDescription => 'Manca la descrizione';
+	@override String driveFileSelectionLimitReached({required Object max}) => 'Puoi scegliere fino a ${max} file alla volta';
 	@override String get alwaysConfirmFollow => 'Richiedi conferma per i Follow';
 	@override String get inquiry => 'Contattaci';
 	@override String get tryAgain => 'Per favore riprova';
@@ -2221,7 +2222,7 @@ class _Translations$misskey$serverRules_$it_IT extends Translations$misskey$serv
 	final TranslationsItIt _root; // ignore: unused_field
 
 	// Translations
-	@override String get description => 'In Europa è necessario mostrare l\'informativa sul trattamento dei dati personali, prima della registrazione al servizio.';
+	@override String get description => 'Indicare le regole per partecipare, che verranno visualizzate prima delle nuove iscrizioni. Ti consigliamo di scrivere anche un riepilogo delle Condizioni d\'uso.';
 }
 
 // Path: misskey.serverSettings_
@@ -5035,6 +5036,8 @@ class _Translations$misskey$imageEffector_$fxs_$it_IT extends Translations$missk
 	@override String get grayscale => 'Bianco e nero';
 	@override String get blur => 'Sfocatura';
 	@override String get pixelate => 'Mosaico';
+	@override String get vignette => 'Vignettatura';
+	@override String get bloom => 'Colorito';
 	@override String get colorAdjust => 'Correzione Colore';
 	@override String get colorClamp => 'Compressione del colore';
 	@override String get colorClampAdvanced => 'Compressione del colore (avanzata)';
@@ -5064,6 +5067,7 @@ class _Translations$misskey$imageEffector_$fxProps_$it_IT extends Translations$m
 	@override String get offset => 'Posizione';
 	@override String get color => 'Colore';
 	@override String get opacity => 'Opacità';
+	@override String get additiveBlend => 'Sintesi aggiuntiva';
 	@override String get normalize => 'Normalizza';
 	@override String get amount => 'Quantità';
 	@override String get lightness => 'Chiaro';
