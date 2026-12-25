@@ -1408,6 +1408,7 @@ class _Translations$misskey$ca_ES extends Translations$misskey$en_US {
 	@override String get cannotSelectSensitiveMedia => 'No podeu seleccionar mitjans sensibles';
 	@override String get cannotSelectSensitiveMediaDescription => 'Si aquest error apareix tot i que no heu marcat el contingut com a sensible vosaltres mateixos, pot ser que s\'hagi considerat un mitjà sensible per una detecció automàtica.\nSi, d\'acord amb les normes del servidor, no cal que ho sigui, desactiveu la configuració de contingut sensible del fitxer i torneu-ho a provar.';
 	@override String get noDescription => 'No hi ha una descripció ';
+	@override String driveFileSelectionLimitReached({required Object max}) => 'Podeu seleccionar fins a ${max} fitxers alhora.';
 	@override String get alwaysConfirmFollow => 'Confirma sempre els seguiments';
 	@override String get inquiry => 'Contacte';
 	@override String get tryAgain => 'Intenta-ho més tard.';
@@ -1663,6 +1664,7 @@ class _Translations$misskey$imageFrameEditor_$ca_ES extends Translations$misskey
 	@override String get header => 'Capçalera';
 	@override String get footer => 'Peu de pàgina ';
 	@override String get borderThickness => 'Amplada de la vora';
+	@override String get borderRadius => 'Rondat';
 	@override String get labelThickness => 'Amplada de l\'etiqueta ';
 	@override String get labelScale => 'Mida de l\'etiqueta ';
 	@override String get centered => 'Alinea al centre';
@@ -4838,6 +4840,8 @@ class _Translations$misskey$imageEffector_$fxs_$ca_ES extends Translations$missk
 	@override String get grayscale => 'Monocrom ';
 	@override String get blur => 'Desenfocament';
 	@override String get pixelate => 'Mosaic';
+	@override String get vignette => 'Vinyeta';
+	@override String get bloom => 'Florir';
 	@override String get colorAdjust => 'Correcció de color';
 	@override String get colorClamp => 'Compressió cromàtica ';
 	@override String get colorClampAdvanced => 'Compressió de cromàtica avançada ';
@@ -4867,6 +4871,7 @@ class _Translations$misskey$imageEffector_$fxProps_$ca_ES extends Translations$m
 	@override String get offset => 'Posició ';
 	@override String get color => 'Color';
 	@override String get opacity => 'Opacitat';
+	@override String get additiveBlend => 'Síntesi additiva';
 	@override String get normalize => 'Normalitzar';
 	@override String get amount => 'Quantitat';
 	@override String get lightness => 'Brillantor';

@@ -51,54 +51,260 @@ class Translations$aria$zh_TW extends Translations$aria$en_US {
 		name,
 		const TextSpan(text: ' 的追隨請求嗎？'),
 	]);
-	@override String get accessTokenUpdated => '成功更新存取權杖';
-	@override String get accountAdded => '成功添加帳戶';
+	@override String get accessTokenUpdated => '已成功更新存取權杖';
+	@override String get accountAdded => '已成功新增帳號';
 	@override TextSpan acknowledgements({required InlineSpan miria, required InlineSpan misskey}) => TextSpan(children: [
 		const TextSpan(text: 'Aria 是 '),
 		miria,
-		const TextSpan(text: ' 的一個分支項目。\nAria 的本地化是基於 '),
+		const TextSpan(text: ' 的衍生專案。\nAria 的在地化是以 '),
 		misskey,
-		const TextSpan(text: ' 的本地化檔案。\n我們想對這些專案的所有貢獻者表示感謝。'),
+		const TextSpan(text: ' 的在地化檔案為基礎。\n我們由衷感謝這些專案的所有貢獻者。'),
 	]);
-	@override String get addTab => '添加標籤';
-	@override String get alwaysExpandCw => '始終展開敏感的媒體內容';
-	@override String get alwaysExpandLongNote => '始終展開長貼文';
+	@override String get addTab => '新增分頁';
+	@override String get alwaysExpandCw => '一律展開內容警告';
+	@override String get alwaysExpandLongNote => '一律展開長貼文';
+	@override String get alwaysExpandMediaInSubNote => '一律展開子貼文中的媒體';
+	@override String get alwaysShowAllReactions => '一律顯示所有反應';
+	@override String get alwaysShowTabHeader => '一律顯示分頁資訊';
+	@override String get authenticate => '驗證';
+	@override String get authenticated => '已驗證';
+	@override String get avatarSize => '大頭貼大小';
+	@override String get background => '背景';
+	@override String get buttonTypes => '按鈕類型';
+	@override String get cache => '快取';
+	@override String get calculating => '計算中...';
 	@override TextSpan cancelFollowRequestConfirm({required InlineSpan name}) => TextSpan(children: [
-		const TextSpan(text: '要取消向 '),
+		const TextSpan(text: '確定要取消對 '),
 		name,
-		const TextSpan(text: ' 送出的追隨申請嗎？'),
+		const TextSpan(text: ' 送出的追隨請求嗎？'),
 	]);
+	@override String get clientInfo => '用戶端資訊';
+	@override String get confirmBeforeFollow => '追隨前先確認';
+	@override String get confirmBeforePost => '發布前先確認';
+	@override String get confirmBeforePostingMediaWithoutComment => '發布未附替代文字的媒體前先確認';
+	@override String get confirmBeforeReact => '送出反應前先確認';
+	@override String get confirmBeforeRenote => '轉發前先確認';
+	@override String get copied => '已複製到剪貼簿';
+	@override String get copyName => '複製名稱';
+	@override String get crop => '裁剪';
+	@override String get custom => '自訂';
+	@override String get defaultReaction => '預設反應';
+	@override String deleteAccountTabsConfirm({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('zh'))(n,
+		one: '要刪除與此帳號相關的 ${n} 個分頁嗎？',
+		other: '要刪除與此帳號相關的 ${n} 個分頁嗎？',
+	);
+	@override String deleteFilesConfirm({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('zh'))(n,
+		one: '確定要刪除 ${n} 個檔案嗎？',
+		other: '確定要刪除 ${n} 個檔案嗎？',
+	);
+	@override String get deleteTabConfirm => '確定要刪除此分頁嗎？';
+	@override String get device => '裝置';
+	@override String get disableDataSaverWhenOnWifi => '連上 Wi-Fi 時停用數據節省模式';
+	@override String get disableStreamingTimeline => '停用時間軸即時更新';
+	@override String get disableSubscribingNotes => '停用反應即時更新';
+	@override String get discardChangesConfirm => '確定要捨棄變更並返回嗎？';
+	@override String get displayOfThumbnail => '縮圖顯示方式';
+	@override String get doubleTapToShow => '點兩下以顯示';
+	@override String get draw => '繪圖';
+	@override String get editImage => '編輯圖片';
+	@override String get emojiPickerAutofocus => '開啟表情符號選擇器時自動展開鍵盤';
+	@override String get emojiPickerScale => '表情符號選擇器縮放比例';
+	@override String get emojiPickerUseDialog => '以對話方塊顯示表情符號選擇器';
+	@override String get enableEmojiFadeIn => '為自訂表情符號啟用淡入動畫';
+	@override String get enableFederation => '啟用聯邦宇宙';
+	@override String get enableHapticFeedback => '啟用觸覺回饋';
+	@override String get enablePredictiveBack => '啟用預測返回動畫';
+	@override String get enableSpellCheck => '啟用拼字檢查';
+	@override String get endpoint => '端點';
+	@override String get exitPlayConfirm => '確定要離開 Play 嗎？';
+	@override String get expandNote => '展開貼文';
+	@override String get expandUser => '展開使用者';
+	@override String get extraMentionsWarning => '此貼文包含了回覆對象貼文中未提及的使用者';
+	@override String get fileNotFound => '找不到檔案';
+	@override String get findServer => '尋找 Misskey 伺服器';
 	@override TextSpan followConfirm({required InlineSpan name}) => TextSpan(children: [
-		const TextSpan(text: '你真的要追隨'),
+		const TextSpan(text: '確定要追隨 '),
 		name,
-		const TextSpan(text: '嗎？'),
+		const TextSpan(text: ' 嗎？'),
 	]);
+	@override String get font => '字型';
+	@override String get fromDevice => '從裝置選取';
+	@override String get guest => '訪客';
+	@override String get hidePostFormAfterPost => '發文後隱藏發文表單';
 	@override TextSpan i18nInfo({required InlineSpan link}) => TextSpan(children: [
-		const TextSpan(text: 'Aria 已被志願者們翻譯成各種語言版本。您可以前往 '),
+		const TextSpan(text: 'Aria 由志工翻譯成多種語言，歡迎你前往 '),
 		link,
-		const TextSpan(text: ' 以協助翻譯。'),
+		const TextSpan(text: ' 一同協助翻譯。'),
 	]);
+	@override TextSpan iconAttribution({required InlineSpan sevenc_nanashi, required InlineSpan cc_by}) => TextSpan(children: [
+		const TextSpan(text: 'Aria 的圖示由 '),
+		sevenc_nanashi,
+		const TextSpan(text: ' 製作，並以 '),
+		cc_by,
+		const TextSpan(text: ' 授權。'),
+	]);
+	@override String get importCompleted => '匯入完成';
+	@override String get importConfirm => '確定要匯入設定嗎？現有的設定將會被覆寫。';
+	@override String get invalidEndpoint => '端點無效';
+	@override String get invalidEndpointDescription => '回應中的端點無效。請確認你執行的程式碼與應用程式中提供的相同。';
+	@override String get invalidListFormat => '清單格式無效';
+	@override String jumpTo({required Object x}) => '跳至 ${x}';
+	@override String get keepOpen => '保持開啟';
+	@override String get keepTimelinePosition => '保留時間軸位置';
+	@override String get lineHeight => '行高';
+	@override String get loadFromDrive => '從雲端硬碟載入';
+	@override String get loginWithAccessToken => '使用存取權杖登入';
+	@override String get margin => '邊距';
+	@override String get media => '媒體';
+	@override String get mediaSaveLocation => '媒體儲存位置';
+	@override String get mentionToRemoteWarning => '此貼文提及了遠端使用者';
+	@override String get mergeReactionsByName => '合併名稱相同的反應';
+	@override String get missingFileCommentWarning => '此檔案缺少替代文字，要新增嗎？';
+	@override String get moved => '已遷移';
+	@override String get muted => '已靜音';
+	@override String get mutedEmojis => '已靜音的表情符號';
+	@override String nFiles({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('zh'))(n,
+		one: '${n} 個檔案',
+		other: '${n} 個檔案',
+	);
+	@override String get newFollowRequestReceived => '有新的追隨請求';
+	@override String get newNotes => '新貼文';
+	@override String get newNotificationReceived => '有新的通知';
+	@override String get newNotifications => '新通知';
+	@override String get noAccounts => '沒有帳號';
+	@override String get noTabs => '沒有分頁';
+	@override String get noThemes => '沒有主題';
+	@override String get noteDoubleTapAction => '點兩下貼文的動作';
+	@override String get noteFooterSize => '貼文動作按鈕大小';
+	@override String get noteLongPressAction => '長按貼文的動作';
+	@override String get noteScheduled => '貼文已排程';
+	@override String get noteTapAction => '點一下貼文的動作';
+	@override String get notesAfterRenotes => '轉發之後的貼文';
 	@override TextSpan onlineUsersCount({required InlineSpan n}) => TextSpan(children: [
 		n,
-		const TextSpan(text: ' 人上線'),
+		const TextSpan(text: ' 人在線上'),
 	]);
+	@override String get opacity => '不透明度';
+	@override String get openAsGuest => '以訪客身分開啟';
+	@override String get openInAnotherAccount => '以其他帳號開啟';
+	@override String get openInBrowser => '在瀏覽器中開啟';
+	@override String get openInExternalBrowser => '在外部瀏覽器中開啟';
+	@override String get openInInternalBrowser => '在內建瀏覽器中開啟';
+	@override String get openMenu => '開啟選單';
+	@override String get openNote => '展開貼文';
+	@override String get openNotificationSettings => '開啟通知設定';
+	@override TextSpan openScratchpadAndRunCode({required InlineSpan scratchpad}) => TextSpan(children: [
+		const TextSpan(text: '請在瀏覽器中開啟 '),
+		scratchpad,
+		const TextSpan(text: '，然後輸入下列程式碼並執行。'),
+	]);
+	@override String get openSensitiveMediaOnDoubleTap => '點兩下以開啟敏感媒體';
+	@override String get owner => '擁有者';
+	@override String get parameters => '參數';
+	@override String get paste => '貼上';
+	@override TextSpan pastePinnedEmojisDescription({required InlineSpan url}) => TextSpan(children: [
+		const TextSpan(text: '貼上表情符號清單即可釘選這些表情符號。\n你可以從 '),
+		url,
+		const TextSpan(text: ' 複製 Misskey 網頁版中已釘選的表情符號。'),
+	]);
+	@override String get pasteResponseBelow => '請將回應貼在下方。';
+	@override String get permissionDeniedErrorDescription => '存取權杖沒有執行此操作的權限，請重新登入。';
+	@override String get pin => '置頂';
+	@override String get pinToEmojiPicker => '釘選到表情符號選擇器';
+	@override String get pinned => '已置頂';
+	@override String get pinnedDraft => '置頂草稿';
+	@override String get playAudio => '播放音訊';
+	@override String get playVideo => '播放影片';
+	@override String get pleaseCopyResponse => '請複製此回應';
+	@override String pleaseLoginAs({required Object user}) => '請以 ${user} 登入';
+	@override String get postConfirm => '確定要發布這則貼文嗎？';
+	@override String get reactionConfirm => '確定要送出反應嗎？';
+	@override String get recentlyUsedEmojis => '最近使用的表情符號';
 	@override TextSpan rejectFollowRequestConfirm({required InlineSpan name}) => TextSpan(children: [
-		const TextSpan(text: '要拒絕來自 '),
+		const TextSpan(text: '確定要拒絕 '),
 		name,
-		const TextSpan(text: ' 的追隨申請嗎？'),
+		const TextSpan(text: ' 的追隨請求嗎？'),
 	]);
+	@override String get renoteConfirm => '確定要轉發這則貼文嗎？';
+	@override String get renoteToChannel => '轉發到頻道';
 	@override TextSpan renotedBy({required InlineSpan user}) => TextSpan(children: [
 		user,
 		const TextSpan(text: ' 轉發了'),
 	]);
-	@override TextSpan unfollowConfirm({required InlineSpan name}) => TextSpan(children: [
-		const TextSpan(text: '確定要取消追隨'),
-		name,
-		const TextSpan(text: '嗎？'),
+	@override String get reset => '重設';
+	@override String get rotate => '旋轉';
+	@override String get saveToDrive => '儲存到雲端硬碟';
+	@override String get selectIcon => '選擇圖示';
+	@override TextSpan selfRenotedBy({required InlineSpan user}) => TextSpan(children: [
+		user,
+		const TextSpan(text: ' 轉發了自己的貼文'),
 	]);
+	@override String get sendMessageConfirm => '確定要傳送這則訊息嗎？';
+	@override String get server => '伺服器';
+	@override String get serverUrl => '伺服器網址';
+	@override String get settingsFileForAria => 'Aria 設定檔';
+	@override TextSpan settingsForUser({required InlineSpan user}) => TextSpan(children: [
+		user,
+		const TextSpan(text: ' 的設定'),
+	]);
+	@override String get showAvatarsInNote => '在貼文中顯示大頭貼';
+	@override String get showAvatarsInSubNote => '在子貼文中顯示大頭貼';
+	@override String get showCaption => '顯示替代文字';
+	@override String get showCharacterCount => '顯示字數';
+	@override String get showEmojiInReactionNotification => '在反應通知中顯示表情符號';
+	@override String get showEntireImage => '顯示完整圖片';
+	@override String get showExpandedImage => '顯示展開的圖片';
+	@override String get showGapBetweenNotesInTimeline => '在時間軸的貼文之間顯示間距';
+	@override String get showImage => '顯示圖片';
+	@override String get showImageInNotification => '在通知中顯示圖片';
+	@override String get showLikeButtonInNoteFooter => '在貼文動作選單中加入「喜歡」';
+	@override String get showMenuButtonInTabBar => '在分頁列顯示選單按鈕';
+	@override String get showNote => '顯示貼文';
+	@override String get showNoteCreatedAt => '顯示貼文的建立日期';
+	@override String get showNoteFooter => '在貼文中顯示動作按鈕';
+	@override String get showNoteReactionsViewer => '在貼文中顯示反應列';
+	@override String get showOnlineStatus => '顯示線上狀態';
+	@override String get showPopupOnNewNote => '有新貼文時顯示快顯視窗';
+	@override String get showQuoteButtonInNoteFooter => '在貼文動作選單中加入「引用」';
+	@override String get showReactionsCountForEachTypes => '顯示每種反應的數量';
+	@override String get showRenotesCount => '顯示貼文的轉發數';
+	@override String get showRepliesCount => '顯示貼文的回覆數';
+	@override String get showSelfRenotes => '顯示自己的轉發';
+	@override String get showSmallButtons => '顯示小型按鈕';
+	@override String get showSquaredButtons => '顯示方形按鈕';
+	@override String get showStackTrace => '顯示堆疊追蹤';
+	@override String get showSubNoteFooter => '在子貼文中顯示動作按鈕';
+	@override String get showSubNoteReactionsViewer => '在子貼文中顯示反應列';
+	@override String get showTabHeaderInOneLine => '以單行顯示分頁資訊';
+	@override String get showTimelineLastViewedAt => '顯示時間軸上次瀏覽時間';
+	@override String get showTimelineTabBarAtBottom => '將時間軸分頁列顯示在底部';
+	@override String get showTranslateButtonInNoteFooter => '在貼文動作選單中加入「翻譯」';
+	@override String get sinceDate => '自';
+	@override String get springStiffness => '彈簧剛性';
+	@override String get stackTrace => '堆疊追蹤';
+	@override String get streamingChannel => '串流頻道';
+	@override String get swapCw => '將內容警告與本文對調';
+	@override String get swipeSensitivity => '滑動靈敏度';
+	@override String get tabName => '分頁名稱';
+	@override String get tabSwitching => '分頁切換';
+	@override String get tabType => '分頁類型';
+	@override String get tabs => '分頁';
+	@override String get tapToShow => '點一下以顯示';
+	@override String get timeMachine => '時光機';
+	@override String get timelinesPageButtons => '時間軸頁面按鈕';
+	@override String get trigger => '觸發條件';
+	@override String get unfavorited => '已從我的最愛移除';
+	@override TextSpan unfollowConfirm({required InlineSpan name}) => TextSpan(children: [
+		const TextSpan(text: '確定要取消追隨 '),
+		name,
+		const TextSpan(text: ' 嗎？'),
+	]);
+	@override String get untilDate => '至';
+	@override String get uploaded => '已上傳';
+	@override String get useThisEmoji => '使用此表情符號';
 	@override TextSpan userSaysSomething({required InlineSpan name}) => TextSpan(children: [
 		name,
-		const TextSpan(text: '說了什麼'),
+		const TextSpan(text: ' 說了些什麼'),
 	]);
 	@override TextSpan userSaysSomethingAbout({required InlineSpan name, required InlineSpan word}) => TextSpan(children: [
 		name,
@@ -107,10 +313,11 @@ class Translations$aria$zh_TW extends Translations$aria$en_US {
 		const TextSpan(text: '」的話'),
 	]);
 	@override TextSpan userSaysSomethingSensitive({required InlineSpan name}) => TextSpan(children: [
-		const TextSpan(text: '包含 '),
 		name,
-		const TextSpan(text: ' 敏感檔案的貼文'),
+		const TextSpan(text: ' 的貼文包含敏感內容'),
 	]);
+	@override String get vibration => '震動';
+	@override String get webBrowser => '網頁瀏覽器';
 }
 
 // Path: misskey
@@ -131,7 +338,7 @@ class Translations$misskey$zh_TW extends Translations$misskey$en_US {
 	@override String get username => '使用者名稱';
 	@override String get password => '密碼';
 	@override String get initialPasswordForSetup => '啟動初始設定的密碼';
-	@override String get initialPasswordIsIncorrect => '啟動初始設定密碼錯誤。';
+	@override String get initialPasswordIsIncorrect => '啟動初始設定的密碼錯誤。';
 	@override String get initialPasswordForSetupDescription => '如果您自己安裝了 Misskey，請使用您在設定檔中輸入的密碼。\n如果您使用 Misskey 的託管服務之類的服務，請使用提供的密碼。\n如果您尚未設定密碼，請將其留空並繼續。';
 	@override String get forgotPassword => '忘記密碼';
 	@override String get fetchingAsApObject => '從聯邦宇宙取得中...';
@@ -1426,6 +1633,7 @@ class Translations$misskey$zh_TW extends Translations$misskey$en_US {
 	@override String get cannotSelectSensitiveMedia => '無法選擇敏感媒體內容';
 	@override String get cannotSelectSensitiveMediaDescription => '如果你自己冇設定過敏感內容，但都出現呢個錯誤，咁可能係系統自動判斷呢個媒體係敏感內容。\n如果根據伺服器嘅規則，其實唔需要標記為敏感內容，請解除呢個檔案嘅敏感設定，然後再試多次。';
 	@override String get noDescription => '沒有說明文字';
+	@override String driveFileSelectionLimitReached({required Object max}) => '一次最多可以選擇${max}個檔案';
 	@override String get alwaysConfirmFollow => '追隨時總是確認';
 	@override String get inquiry => '聯絡我們';
 	@override String get tryAgain => '請再試一次。';
@@ -1681,6 +1889,7 @@ class Translations$misskey$imageFrameEditor_$zh_TW extends Translations$misskey$
 	@override String get header => '標題';
 	@override String get footer => '頁尾';
 	@override String get borderThickness => '邊框寬度';
+	@override String get borderRadius => '圓角半徑\n';
 	@override String get labelThickness => '標籤寬度';
 	@override String get labelScale => '標籤縮放比例';
 	@override String get centered => '置中對齊';
@@ -4856,6 +5065,8 @@ class Translations$misskey$imageEffector_$fxs_$zh_TW extends Translations$misske
 	@override String get grayscale => '黑白';
 	@override String get blur => '模糊';
 	@override String get pixelate => '馬賽克';
+	@override String get vignette => '暈映';
+	@override String get bloom => '泛光';
 	@override String get colorAdjust => '色彩校正';
 	@override String get colorClamp => '壓縮色彩';
 	@override String get colorClampAdvanced => '壓縮色彩（進階）';
@@ -4885,6 +5096,7 @@ class Translations$misskey$imageEffector_$fxProps_$zh_TW extends Translations$mi
 	@override String get offset => '位置';
 	@override String get color => '顏色';
 	@override String get opacity => '透明度';
+	@override String get additiveBlend => '相加混合';
 	@override String get normalize => '正規化';
 	@override String get amount => '數量';
 	@override String get lightness => '亮度';

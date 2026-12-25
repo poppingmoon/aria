@@ -51,6 +51,7 @@ class Translations$aria$ja_KS extends Translations$aria$en_US {
 		name,
 		const TextSpan(text: 'からのフォロー申請を許可してええか？'),
 	]);
+	@override String get accessTokenRevoked => 'アクセストークンを失効させたで';
 	@override String get accessTokenUpdated => 'アクセストークンを更新したで';
 	@override String get accountAdded => 'アカウントを追加したで';
 	@override TextSpan acknowledgements({required InlineSpan miria, required InlineSpan misskey}) => TextSpan(children: [
@@ -229,6 +230,7 @@ class Translations$aria$ja_KS extends Translations$aria$en_US {
 		const TextSpan(text: 'がリノートしたで'),
 	]);
 	@override String get reset => 'リセット';
+	@override String get revokeTokenConfirm => 'アクセストークンを失効させますか？';
 	@override String get rotate => '回転';
 	@override String get saveToDrive => 'ドライブに保存';
 	@override String get selectIcon => 'アイコンを選ぶ';
@@ -1629,6 +1631,7 @@ class Translations$misskey$ja_KS extends Translations$misskey$en_US {
 	@override String get cannotSelectSensitiveMedia => 'センシティブなメディアは選択できません';
 	@override String get cannotSelectSensitiveMediaDescription => '自分でセンシティブ設定を行っていないのにこのエラーが出ている場合、自動判定によりセンシティブなメディアとされている可能性があります。\nサーバーの規則に照らして不要な場合は、ファイルのセンシティブ設定を解除してもう一度お試しください。';
 	@override String get noDescription => '説明文はあらへんで';
+	@override String driveFileSelectionLimitReached({required Object max}) => '一度に選択できるファイルは${max}件までです';
 	@override String get alwaysConfirmFollow => 'フォローの際常に確認する';
 	@override String get inquiry => '問い合わせ';
 	@override String get tryAgain => 'もう一度試しいや。';
@@ -1894,6 +1897,7 @@ class Translations$misskey$imageFrameEditor_$ja_KS extends Translations$misskey$
 	@override String get header => 'ヘッダー';
 	@override String get footer => 'フッター';
 	@override String get borderThickness => 'フチの幅';
+	@override String get borderRadius => '角丸';
 	@override String get labelThickness => 'ラベルの幅';
 	@override String get labelScale => 'ラベルのスケール';
 	@override String get centered => '中央揃え';
@@ -5085,6 +5089,8 @@ class Translations$misskey$imageEffector_$fxs_$ja_KS extends Translations$misske
 	@override String get grayscale => '白黒';
 	@override String get blur => 'ぼかし';
 	@override String get pixelate => 'モザイク';
+	@override String get vignette => 'ビネット';
+	@override String get bloom => 'ブルーム';
 	@override String get colorAdjust => '色調補正';
 	@override String get colorClamp => '色の圧縮';
 	@override String get colorClampAdvanced => '色の圧縮(高度)';
@@ -5114,6 +5120,7 @@ class Translations$misskey$imageEffector_$fxProps_$ja_KS extends Translations$mi
 	@override String get offset => '位置';
 	@override String get color => '色';
 	@override String get opacity => '不透明度';
+	@override String get additiveBlend => '加算合成';
 	@override String get normalize => '正規化';
 	@override String get amount => '量';
 	@override String get lightness => '明るさ';

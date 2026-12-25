@@ -1590,6 +1590,7 @@ class _Translations$misskey$es_ES extends Translations$misskey$en_US {
 	@override String get cannotSelectSensitiveMedia => 'No se puede seleccionar contenido sensible';
 	@override String get cannotSelectSensitiveMediaDescription => 'Si te aparece este error sin haber marcado el contenido como sensible, es posible que el archivo se haya clasificado como tal de manera automática.\nSi no va en contra de las normas del servidor,  quita la marca de contenido sensible del archivo e inténtalo de nuevo.';
 	@override String get noDescription => 'No hay descripción';
+	@override String driveFileSelectionLimitReached({required Object max}) => 'Solo se pueden seleccionar hasta ${max} archivos a la vez.';
 	@override String get alwaysConfirmFollow => 'Confirmar siempre cuando se sigue a alguien';
 	@override String get inquiry => 'Contacto';
 	@override String get tryAgain => 'Por favor , inténtalo de nuevo';
@@ -1845,6 +1846,7 @@ class _Translations$misskey$imageFrameEditor_$es_ES extends Translations$misskey
 	@override String get header => 'Título';
 	@override String get footer => 'Pie de página';
 	@override String get borderThickness => 'Ancho del borde';
+	@override String get borderRadius => 'Esquinas redondeadas';
 	@override String get labelThickness => 'Ancho de la etiqueta';
 	@override String get labelScale => 'Escala de la Etiqueta';
 	@override String get centered => 'Alinear al centro';
@@ -5020,6 +5022,8 @@ class _Translations$misskey$imageEffector_$fxs_$es_ES extends Translations$missk
 	@override String get grayscale => 'Blanco y negro';
 	@override String get blur => 'Difuminar';
 	@override String get pixelate => 'Pixelar';
+	@override String get vignette => 'Viñeta';
+	@override String get bloom => 'Resplandor';
 	@override String get colorAdjust => 'Corrección de Color';
 	@override String get colorClamp => 'Ajuste de Tono';
 	@override String get colorClampAdvanced => 'Ajuste de Tono avanzado';
@@ -5049,6 +5053,7 @@ class _Translations$misskey$imageEffector_$fxProps_$es_ES extends Translations$m
 	@override String get offset => 'Posición';
 	@override String get color => 'Color';
 	@override String get opacity => 'Opacidad';
+	@override String get additiveBlend => 'Síntesis aditiva';
 	@override String get normalize => 'Normalización';
 	@override String get amount => 'Cantidad';
 	@override String get lightness => 'Brillo';

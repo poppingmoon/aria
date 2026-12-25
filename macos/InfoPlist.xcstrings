@@ -33,6 +33,12 @@
             "state" : "translated",
             "value" : "要拍摄照片或视频，请允许访问您的摄像头。"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "如要拍攝照片或影片，請允許存取相機。"
+          }
         }
       }
     },
@@ -67,6 +73,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "若要检测设备的方向，请允许访问您的传感器。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "如要偵測裝置的方向，請允許存取感測器。"
           }
         }
       }
@@ -109,6 +121,12 @@
             "state" : "translated",
             "value" : "要下载文件，请允许访问您的照片库。"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "如要下載檔案，請允許存取相簿。"
+          }
         }
       }
     },
@@ -149,6 +167,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "要上传文件，请允许访问您的照片库。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "如要上傳檔案，請允許存取相簿。"
           }
         }
       }

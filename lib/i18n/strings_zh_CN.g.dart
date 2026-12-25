@@ -1634,6 +1634,7 @@ class Translations$misskey$zh_CN extends Translations$misskey$en_US {
 	@override String get cannotSelectSensitiveMedia => '无法选择敏感媒体';
 	@override String get cannotSelectSensitiveMediaDescription => '若并未自行设为敏感媒体却仍出现此错误，则可能是自动判定将其归类为敏感媒体。如果依服务器规则其并非敏感媒体，则可解除设置再试一次。';
 	@override String get noDescription => '没有描述';
+	@override String driveFileSelectionLimitReached({required Object max}) => '一次最多可以选择 ${max} 个文件';
 	@override String get alwaysConfirmFollow => '在关注时始终确认';
 	@override String get inquiry => '联系我们';
 	@override String get tryAgain => '请再试一次';
@@ -1889,6 +1890,7 @@ class Translations$misskey$imageFrameEditor_$zh_CN extends Translations$misskey$
 	@override String get header => '顶栏';
 	@override String get footer => '页脚';
 	@override String get borderThickness => '边框宽度';
+	@override String get borderRadius => '圆角';
 	@override String get labelThickness => '标签宽度';
 	@override String get labelScale => '标签比例';
 	@override String get centered => '居中';
@@ -5064,6 +5066,8 @@ class Translations$misskey$imageEffector_$fxs_$zh_CN extends Translations$misske
 	@override String get grayscale => '黑白';
 	@override String get blur => '模糊';
 	@override String get pixelate => '马赛克';
+	@override String get vignette => '晕影';
+	@override String get bloom => '泛光';
 	@override String get colorAdjust => '色彩校正';
 	@override String get colorClamp => '颜色限制';
 	@override String get colorClampAdvanced => '颜色限制（高级）';
@@ -5093,6 +5097,7 @@ class Translations$misskey$imageEffector_$fxProps_$zh_CN extends Translations$mi
 	@override String get offset => '位置';
 	@override String get color => '颜色';
 	@override String get opacity => '不透明度';
+	@override String get additiveBlend => '叠加混合';
 	@override String get normalize => '标准化';
 	@override String get amount => '数量';
 	@override String get lightness => '浅色';
