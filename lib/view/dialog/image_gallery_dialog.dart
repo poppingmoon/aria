@@ -65,13 +65,13 @@ class const ImageGalleryDialog({
         final nextIndex = controller.page?.round() ?? 0;
         if (index.value != nextIndex) {
           index.value = nextIndex;
-          HapticFeedback.lightImpact();
+          if (enableHapticFeedback) {
+            HapticFeedback.lightImpact();
+          }
         }
       }
 
-      if (enableHapticFeedback) {
-        controller.addListener(callback);
-      }
+      controller.addListener(callback);
       return () => controller.removeListener(callback);
     }, [enableHapticFeedback]);
     final comment = files.elementAtOrNull(index.value)?.comment;
